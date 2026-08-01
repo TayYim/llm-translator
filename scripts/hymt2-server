@@ -1,0 +1,122 @@
+#!/bin/bash
+# hymt2-server — start/stop/status the Hy-MT2 translation server.
+#
+# Background, on-demand only: nothing auto-starts at login (user decision,
+# 2026-08-01, wayfinder ticket #6). Agents run this on the user's behalf.
+#
+#   scripts/hymt2-server start    bind 0.0.0.0:11435, warm the model (pinned)
+#   scripts/hymt2-server stop     SIGTERM the server, model unloads
+#   scripts/hymt2-server status   pid, port, resident model, health
+#
+# LunaTranslator connects to http://<mac-lan-ip>:11435/v1 (any API key,
+# model: hy-mt2-7b-q8). State (pid, log): ~/.local/state/llm-translator/.
+# The Ollama desktop app must stay installed (the `ollama` CLI is a symlink
+# into Ollama.app) but is never launched; port 11435 never collides with it.
+
+set -euo pipefail
+
+PORT=11435
+MODEL="hy-mt2-7b-q8"
+STATE_DIR="$HOME/.local/state/llm-translator"
+PID_FILE="$STATE_DIR/server.pid"
+LOG_FILE="$STATE_DIR/server.log"
+BASE="http://127.0.0.1:$PORT"
+
+mkdir -p "$STATE_DIR"
+
+pid_alive() { [[ -f "$PID_FILE" ]] && kill -0 "$(cat "$PID_FILE")" 2>/dev/null; }
+port_owner() { lsof -nP -iTCP:"$PORT" -sTCP:LISTEN -t 2>/dev/null | head -1 || true; }
+
+wait_ready() { # server process up and answering
+  for _ in $(seq 1 40); do
+    curl -sf --max-time 2 "$BASE/v1/models" >/dev/null 2>&1 && return 0
+    sleep 0.5
+  done
+  echo "error: server did not answer on $BASE within 20s — last log lines:" >&2
+  tail -5 "$LOG_FILE" >&2 || true
+  return 1
+}
+
+warm_model() { # load + pin the model so the first real request is warm
+  curl -sf --max-time 120 "$BASE/api/generate" -d \
+    "{\"model\":\"$MODEL\",\"prompt\":\"warm\",\"stream\":false,\"keep_alive\":-1,\"options\":{\"num_predict\":1}}" \
+    >/dev/null \
+  || { echo "error: server is up but model warm-up failed — see $LOG_FILE" >&2; return 1; }
+}
+
+cmd_start() {
+  if pid_alive; then
+    echo "already running (pid $(cat "$PID_FILE"))"
+  else
+    rm -f "$PID_FILE"
+    local owner; owner="$(port_owner)"
+    if [[ -n "$owner" ]]; then
+      if ps -p "$owner" -o command= | grep -q "ollama serve"; then
+        echo "$owner" > "$PID_FILE"
+        echo "adopted existing ollama serve on :$PORT (pid $owner)"
+      else
+        echo "error: port $PORT is held by a non-ollama process (pid $owner):" >&2
+        ps -p "$owner" -o pid,command >&2
+        exit 1
+      fi
+    else
+      nohup env OLLAMA_HOST=0.0.0.0:$PORT OLLAMA_KEEP_ALIVE=-1 ollama serve >>"$LOG_FILE" 2>&1 &
+      echo $! > "$PID_FILE"
+      echo "started ollama serve on 0.0.0.0:$PORT (pid $(cat "$PID_FILE"))"
+    fi
+  fi
+  wait_ready
+  warm_model
+  cmd_status
+}
+
+cmd_stop() {
+  if ! pid_alive; then
+    rm -f "$PID_FILE"
+    echo "not running"
+    exit 0
+  fi
+  local pid; pid="$(cat "$PID_FILE")"
+  kill "$pid" 2>/dev/null || true
+  for _ in $(seq 1 20); do
+    kill -0 "$pid" 2>/dev/null || break
+    sleep 0.5
+  done
+  if kill -0 "$pid" 2>/dev/null; then
+    kill -9 "$pid" 2>/dev/null || true
+    echo "force-killed $pid"
+  fi
+  rm -f "$PID_FILE"
+  echo "stopped (model unloaded)"
+}
+
+cmd_status() {
+  if pid_alive; then
+    local pid etime; pid="$(cat "$PID_FILE")"
+    etime="$(ps -p "$pid" -o etime= | tr -d ' ')"
+    echo "running: pid $pid, up $etime, listening 0.0.0.0:$PORT"
+    if curl -sf --max-time 3 "$BASE/api/ps" >/dev/null 2>&1; then
+      curl -sf --max-time 3 "$BASE/api/ps" | jq -r \
+        '.models[]? | "model resident: \(.name), \((.size/1073741824*10|round)/10)GB total, \((.size_vram/1073741824*10|round)/10)GB in VRAM"' \
+        2>/dev/null || true
+      curl -sf --max-time 3 "$BASE/api/ps" | jq -e '.models | length > 0' >/dev/null 2>&1 \
+        || echo "model: none loaded (cold — first request will take ~5s)"
+    fi
+  else
+    rm -f "$PID_FILE"
+    local owner; owner="$(port_owner)"
+    if [[ -n "$owner" ]]; then
+      echo "stopped (but port $PORT is held by pid $owner, not under script control)"
+      ps -p "$owner" -o pid,command
+    else
+      echo "stopped"
+    fi
+  fi
+}
+
+case "${1:-}" in
+  start)  cmd_start  ;;
+  stop)   cmd_stop   ;;
+  status) cmd_status ;;
+  *) echo "usage: $0 start|stop|status" >&2; exit 2 ;;
+esac
