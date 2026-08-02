@@ -1,0 +1,172 @@
+#!/usr/bin/env python3
+"""Probe Sudachi (sudachipy + sudachidict_core) on this Mac.
+
+Wayfinder ticket: "Install and probe Sudachi (sudachipy + sudachidict_core) on this Mac".
+Establishes the deterministic-linguistics facts the annotation proxy's merge layer
+and the enriched-output prototype depend on:
+
+  - install layout: versions, wheel availability on macOS arm64, dict size
+  - split modes A / B / C on representative VN-style lines -> which mode suits
+    per-word annotation (and whether mode-C tokens subdivide on demand)
+  - reading_form() -> katakana; deterministic katakana->hiragana conversion and
+    its edge cases (long vowel ー, ヶ / ヵ, ヴ family)
+  - lemma (dictionary_form), POS tuple shape, OOV detection (is_oov)
+  - named-entity-ish surfaces and polyphones -> needs_review behaviour
+  - cold / warm per-call analysis latency
+
+Run:  .venv/bin/python scripts/sudachi-probe
+"""
+
+from __future__ import annotations
+
+import importlib.metadata
+import platform
+import statistics
+import sys
+import time
+from pathlib import Path
+
+from sudachipy import Dictionary, Tokenizer
+
+# ---------------------------------------------------------------------------
+# Representative VN-style lines: dialogue, slang, names, polyphones,
+# katakana, long vowels, ヶ, OOV coinage, ヴ.
+# ---------------------------------------------------------------------------
+LINES = [
+    "先輩、ちょっと待ってくださいよ!",                    # polite dialogue
+    "マジで言ってんの?うっせぇわ",                        # slang + contractions
+    "桜庭さんは天音学園の三年生です",                     # person name + institution
+    "明日、一緒に海へ行かない?",                          # 明日 polyphone (あした/あす)
+    "彼女は楽器が得意で、毎日楽しく練習している",          # 楽 polyphone (がく/たの)
+    "コンビニでアイスを買って、ゲームセンターに寄った",     # katakana loanwords
+    "お姉ちゃん、ケーキ食べる?",                          # long vowel ー + diminutive
+    "霞ヶ丘学園の前で待ち合わせだよ",                     # ヶ in a place name
+    "今夜、魔界転生の儀式が始まる",                       # fantasy coinage (OOV probe)
+    "知らねーよ、勝手にすれば?",                          # rough slang, ねー contraction
+    "ヴィランの正体は幼馴染だった",                       # ヴ katakana + 幼馴染
+]
+
+MODES = {
+    "A": Tokenizer.SplitMode.A,
+    "B": Tokenizer.SplitMode.B,
+    "C": Tokenizer.SplitMode.C,
+}
+
+
+def kata_to_hira(text: str) -> str:
+    """Deterministic katakana -> hiragana via unicode offset.
+
+    Range U+30A1..U+30F6 (ァ..ヶ) shifts by -0x60 to U+3041..U+3096 (ぁ..ゖ).
+    Notable behaviour (verified by the edge-case probe below):
+      - ヴ (U+30F4) is inside the range -> ゔ (U+3094)  [correct]
+      - ヶ (U+30F6) -> ゖ (U+3096, archaic small 'ke')  [WRONG for display]
+      - ヵ (U+30F5) -> ゕ (U+3095, archaic small 'ka')  [WRONG for display]
+      - ー (U+30FC long vowel mark) is outside the range -> kept as ー
+      - ヷ..ヺ (U+30F7..U+30FA) are outside the range -> kept as katakana
+    """
+    return "".join(
+        chr(ord(ch) - 0x60) if 0x30A1 <= ord(ch) <= 0x30F6 else ch for ch in text
+    )
+
+
+def pos_short(pos: tuple) -> str:
+    return "/".join(p for p in pos[:2] if p != "*") or "*"
+
+
+def fmt_tokens(ms, hira: bool = True) -> str:
+    parts = []
+    for m in ms:
+        reading = kata_to_hira(m.reading_form()) if hira else m.reading_form()
+        oov = "!" if m.is_oov() else ""
+        parts.append(f"{m.surface()}[{reading}]{oov}")
+    return " ".join(parts)
+
+
+def section(title: str) -> None:
+    print(f"\n{'=' * 70}\n## {title}\n{'=' * 70}")
+
+
+def main() -> None:
+    section("install facts")
+    print(f"python          : {sys.version.split()[0]} ({platform.machine()}, {platform.system()} {platform.mac_ver()[0]})")
+    print(f"sudachipy       : {importlib.metadata.version('sudachipy')}")
+    print(f"sudachidict_core: {importlib.metadata.version('sudachidict_core')}")
+    try:
+        import sudachidict_core as sdc
+
+        pkg = Path(sdc.__file__).parent
+        dic = next(pkg.rglob("*.dic"), None)
+        total = sum(f.stat().st_size for f in pkg.rglob("*") if f.is_file())
+        print(f"dict package    : {pkg}")
+        if dic:
+            print(f"dict .dic       : {dic.name}  {dic.stat().st_size / 1e6:.1f} MB")
+        print(f"dict pkg size   : {total / 1e6:.1f} MB on disk")
+    except Exception as e:  # pragma: no cover - diagnostic only
+        print(f"dict size probe : failed: {e}")
+
+    section("katakana->hiragana edge cases (raw conversion)")
+    for s in ["ケーキ", "おねーちゃん", "ヶ", "ヵ", "ヴィラン", "ヷ", "アイス", "ッ", "ャュョ"]:
+        print(f"  {s:12s} -> {kata_to_hira(s)}")
+
+    section("split modes A / B / C per line")
+    t_load0 = time.perf_counter()
+    dic = Dictionary()
+    tokenizer = dic.create()
+    t_load = time.perf_counter() - t_load0
+    print(f"(dictionary load + tokenizer create: {t_load * 1e3:.0f} ms — cold)")
+
+    t_first0 = time.perf_counter()
+    tokenizer.tokenize(LINES[0], MODES["C"])
+    print(f"(first tokenize after load        : {(time.perf_counter() - t_first0) * 1e3:.1f} ms — cold)\n")
+
+    for line in LINES:
+        print(f"line: {line}")
+        per_mode = {}
+        for name, mode in MODES.items():
+            ms = tokenizer.tokenize(line, mode)
+            per_mode[name] = ms
+            print(f"  {name} ({len(ms):2d} tokens): {fmt_tokens(ms)}")
+        # can a mode-C token be subdivided to A on demand?
+        subdiv = [
+            f"{m.surface()}→{'+'.join(s.surface() for s in m.split(Tokenizer.SplitMode.A))}"
+            for m in per_mode["C"]
+            if len(m.split(Tokenizer.SplitMode.A)) > 1
+        ]
+        if subdiv:
+            print(f"  C→A subdivisions: {', '.join(subdiv)}")
+        print()
+
+    section("lemma / POS / OOV detail (mode C)")
+    for line in LINES:
+        print(f"line: {line}")
+        for m in tokenizer.tokenize(line, MODES["C"]):
+            flags = []
+            if m.is_oov():
+                flags.append("OOV")
+            pos = m.part_of_speech()
+            print(
+                f"  {m.surface():12s} reading={m.reading_form():14s} hira={kata_to_hira(m.reading_form()):12s} "
+                f"lemma={m.dictionary_form():12s} pos={pos_short(pos):10s} {' '.join(flags)}"
+            )
+        print()
+
+    section("latency (mode C, warm)")
+    for line in LINES:  # ensure everything is warm
+        tokenizer.tokenize(line, MODES["C"])
+    n = 300
+    samples = []
+    t0 = time.perf_counter()
+    for i in range(n):
+        line = LINES[i % len(LINES)]
+        s = time.perf_counter()
+        tokenizer.tokenize(line, MODES["C"])
+        samples.append((time.perf_counter() - s) * 1e6)
+    total = time.perf_counter() - t0
+    samples.sort()
+    print(f"calls={n}  mean={statistics.mean(samples):.0f}µs  "
+          f"p50={samples[n // 2]:.0f}µs  p95={samples[int(n * 0.95)]:.0f}µs  "
+          f"max={samples[-1]:.0f}µs  throughput={n / total:.0f} calls/s")
+
+
+if __name__ == "__main__":
+    main()
