@@ -1,0 +1,558 @@
+#!/usr/bin/env python3
+"""PROTOTYPE (throwaway) — wayfinder ticket #17, map #13.
+
+Question: does the deterministic selection spec (ticket #16) pick the words an
+N4 learner would want explained, with acceptable first-sense zh glosses — and
+what should the streaming display order be, now that annotations cost µs?
+
+Three modes:
+
+  report   (default) Run the #16 spec verbatim over the real logged game lines
+                     (proxy.log) and print, per line: picked bullets exactly as
+                     layout A would render them, and dropped candidates with
+                     the reason (N5 / denylist / POS / cap-tier). Ends with
+                     summary stats (candidates/line, tiebreak frequency,
+                     unglossable share). Eyeball artifact for selection + gloss
+                     quality.
+
+  stream A|B|C       Simulate the three candidate display orders in the
+                     terminal at realistic speed (translation ~13 tok/s from
+                     proxy.log; bullets computed in µs from the source):
+                       A = translation streams, bullets append at the end
+                          (current shape)
+                       B = bullets + separator instant at t=0, translation
+                          streams in above them
+                       C = layout revision: bullet block on TOP (instant),
+                          translation streams below the separator
+                     Translations are hardcoded stand-ins (layout question is
+                     timing/order, not translation content).
+
+Datasets (downloaded per research tickets #14/#15):
+  ~/.local/share/llm-translator/term_meta_bank_{1..5}.json  stephenmk JLPT
+  ~/.local/share/llm-translator/kaikki-zh-ja-{simplified,traditional}.jsonl
+
+Run:  .venv/bin/python scripts/selection-prototype [report|stream A|stream B|stream C]
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+import sys
+import time
+from pathlib import Path
+
+from sudachipy import Dictionary, Tokenizer
+
+# ---------------------------------------------------------------------------
+# Config (env knobs per spec #16)
+# ---------------------------------------------------------------------------
+DATA = Path(os.environ.get("LLM_TRANSLATOR_DATA", Path.home() / ".local/share/llm-translator"))
+LINES_JSON = Path(os.environ.get("PROTOTYPE_LINES", "/tmp/game-lines.json"))
+WORD_CAP = int(os.environ.get("ANNOTATION_WORD_CAP", "10"))
+THRESHOLD = os.environ.get("ANNOTATION_LEVEL_THRESHOLD", "N4")  # N4 -> N4..N1 qualify
+
+LEVELS = ["N5", "N4", "N3", "N2", "N1"]  # easy -> hard
+assert THRESHOLD in LEVELS
+
+FORMAL_NOUN_DENYLIST = {
+    "こと", "もの", "わけ", "はず", "ため", "ところ", "まま", "ほう",
+    "うえ", "うち", "せい", "つもり", "とおり", "かわり", "たび",
+}
+
+# ---------------------------------------------------------------------------
+# JLPT lexicon: term -> lowest level (cross-level duplicates: lowest wins)
+# ---------------------------------------------------------------------------
+
+def load_jlpt() -> dict[str, str]:
+    term_level: dict[str, str] = {}
+    for n in range(1, 6):
+        level = f"N{n}"
+        rows = json.loads((DATA / f"term_meta_bank_{n}.json").read_text())
+        for term, _tag, meta in rows:
+            lv = meta["frequency"]["displayValue"]
+            assert lv == level, (term, lv, level)
+            prev = term_level.get(term)
+            if prev is None or LEVELS.index(level) < LEVELS.index(prev):
+                term_level[term] = level
+    return term_level
+
+# ---------------------------------------------------------------------------
+# kaikki ja->zh: word -> list of rows (built two-pass: only words we need)
+# ---------------------------------------------------------------------------
+
+def _referenced_words(index: dict[str, list[dict]]) -> set[str]:
+    """Words pointed to by redirects / form_of / 截斷形式 glosses in index rows."""
+    out = set()
+    for rows in index.values():
+        for r in rows:
+            out.update(r.get("redirects") or [])
+            for s in r.get("senses") or []:
+                for fo in s.get("form_of") or []:
+                    if fo.get("word"):
+                        out.add(fo["word"])
+                for g in s.get("glosses") or []:
+                    m = TRUNC_RE.match(g.strip())
+                    if m:
+                        out.add(m.group(1))
+    return out
+
+
+def load_kaikki(needed: set[str]) -> dict[str, list[dict]]:
+    # closure: pull pointer targets (form_of / redirects / 截斷形式 expansions)
+    # too — they are rarely lookup keys themselves (スマホ→スマートホン)
+    index: dict[str, list[dict]] = {}
+    want = set(needed)
+    for name in ("kaikki-zh-ja-simplified.jsonl", "kaikki-zh-ja-traditional.jsonl"):
+        path = DATA / name
+        if not path.exists():
+            sys.exit(f"missing {path} — see header comment for dataset source")
+        with path.open() as f:
+            for line in f:
+                try:
+                    row = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                w = row.get("word")
+                if w in want:
+                    index.setdefault(w, []).append(row)
+        extra = _referenced_words(index) - index.keys()
+        if extra:
+            with path.open() as f:
+                for line in f:
+                    try:
+                        row = json.loads(line)
+                    except json.JSONDecodeError:
+                        continue
+                    w = row.get("word")
+                    if w in extra:
+                        index.setdefault(w, []).append(row)
+    return index
+
+# ---------------------------------------------------------------------------
+# Sudachi side (mode C, per spec)
+# ---------------------------------------------------------------------------
+_dic = Dictionary()
+_tokenizer = _dic.create()
+_C = Tokenizer.SplitMode.C
+
+
+def kata_to_hira(text: str) -> str:
+    return "".join(chr(ord(c) - 0x60) if 0x30A1 <= ord(c) <= 0x30F6 else c for c in text)
+
+
+def is_candidate(m) -> tuple[bool, str]:
+    """Spec 1: candidate classes. Returns (is_candidate, drop_reason)."""
+    pos = m.part_of_speech()
+    p0, p1 = pos[0], pos[1]
+    if p0 == "名詞":
+        if p1 == "固有名詞":
+            return True, ""
+        if p1 == "普通名詞":
+            if m.dictionary_form() in FORMAL_NOUN_DENYLIST or m.surface() in FORMAL_NOUN_DENYLIST:
+                return False, "denylist"
+            return True, ""
+        if p1 in ("数詞", "代名詞"):
+            return False, p1
+        return False, f"名詞/{p1}"  # サ変接続詞, 接尾辞-ish etc.
+    if p0 in ("動詞", "形容詞", "副詞", "連体詞", "接続詞"):
+        return True, ""
+    if p0 == "形状詞":
+        if p1 == "一般":
+            return True, ""
+        return False, f"形状詞/{p1}"  # 助動詞語幹 = よう/そう/みたい
+    return False, p0  # 感動詞, 助動詞, 助詞, 接尾辞, 補助記号, 空白 ...
+
+
+def level_of(m, jlpt: dict[str, str]) -> str | None:
+    """Spec 2: dictionary_form -> normalized_form -> surface; None = unknown."""
+    for key in (m.dictionary_form(), m.normalized_form(), m.surface()):
+        if key and key in jlpt:
+            return jlpt[key]
+    return None
+
+
+def is_polyphone(m) -> bool:
+    key = m.dictionary_form() or m.surface()
+    try:
+        return len({e.reading_form() for e in _dic.lookup(key)}) > 1
+    except Exception:
+        return False
+
+# ---------------------------------------------------------------------------
+# Gloss (spec 4): kaikki first zh sense, cleaned; form_of / 截斷形式 followed
+# ---------------------------------------------------------------------------
+
+JUNK_GLOSS = re.compile(r"以下[詞词]條尚未[創创]建|尚未[創创]建")
+DECOR_RE = re.compile(r"^[〈【\[][^〉】\]]*[〉】\]]\s*")  # 〈初代〉【しょだい】 prefix
+HEADWORD_RUBY_RE = re.compile(r"^[一-鿿぀-ヿー・\d]+【[^】]*】\s*")  # 魔界【まかい】 prefix
+POS_PREFIX_RE = re.compile(r"^[（(][^)）]{1,8}[)）]\s*[：:]\s*")  # (形容詞)： prefix
+ECHO_PREFIX_RE = re.compile(r"^[\wー・]+[：:]\s*")  # headword echo: 大体： / 下さい：
+ROMAJI_RE = re.compile(r"\([a-zA-ZāīūēōĀĪŪĒŌ\s]{2,}\)")
+# zh-dictionary-style packed entries: "他五 1. 想，认为。 <例>…。 2. 觉得…"
+POS_ABBR_RE = re.compile(
+    r"^(?:(?:[自他][五カガサタナバマラワザダ上下一二三四]|名|副|形|形動|感|連体|接頭|接尾|助|代)"
+    r"(?:[·・](?:[自他][五カガサタナバマラワザダ上下一二三四]|名|副|形|形動|感|連体|接頭|接尾|助|代))?\s+)+")
+NUMBERED_RE = re.compile(r"^1\s*[.、]\s*(.+?)(?:\s+2\s*[.、].*)?$")
+
+
+def clean_gloss(text: str, headword: str | None = None) -> str | None:
+    """One-line gloss, or None if the 'gloss' is junk (not-yet-created note).
+    Strips: 例 examples, 〈word〉【reading】 decorations, (POS)： prefixes,
+    headword echoes (大体：), romaji parentheticals."""
+    if JUNK_GLOSS.search(text):
+        return None
+    text = re.sub(r"^例[^\n]*", "", text).strip()
+    text = re.split(r"[。；;]\s*例", text)[0]
+    prev = None
+    while prev != text:
+        prev = text
+        text = DECOR_RE.sub("", text)
+        text = HEADWORD_RUBY_RE.sub("", text)
+    text = POS_PREFIX_RE.sub("", text)
+    text = ROMAJI_RE.sub("", text)
+    if headword:
+        text = re.sub(rf"^{re.escape(headword)}\s*[：:]\s*", "", text)
+    text = ECHO_PREFIX_RE.sub("", text) if "：" in text[:12] or ":" in text[:12] else text
+    # packed zh-dict entries are newline-separated ("他五\n1. 想，认为。\n例…\n2. …"):
+    # flatten, strip POS abbr, keep first numbered sense, cut example sentences
+    text = re.sub(r"\s*\n\s*", " ", text)
+    text = POS_ABBR_RE.sub("", text)
+    m = NUMBERED_RE.match(text)
+    if m:
+        text = m.group(1)
+    text = re.split(r"。\s", text)[0]
+    text = re.sub(r"\s+", " ", text).strip(" 。；;，,")
+    return text or None
+
+
+def first_gloss(row: dict) -> tuple[str | None, str | None]:
+    """Return (gloss, form_of_target) for the row's first usable zh sense."""
+    senses = row.get("senses") or []
+    if not senses:
+        return None, None
+    word = row.get("word")
+    for s0 in senses[:2]:  # first sense, else second if first is junk
+        for raw in (s0.get("glosses") or [])[:2]:
+            gloss = clean_gloss(raw, headword=word)
+            if gloss:
+                form_of = None
+                for fo in s0.get("form_of") or []:
+                    form_of = fo.get("word")
+                    break
+                return gloss, form_of
+    # glosses all junk/absent — still surface a form_of pointer if present
+    for fo in (senses[0].get("form_of") or []):
+        return None, fo.get("word")
+    return None, None
+
+
+TRUNC_RE = re.compile(r"^(.+?)的截[斷断]形式")
+
+
+def lookup_gloss(word: str, reading_hira: str | None, index: dict[str, list[dict]],
+                 _depth: int = 0) -> tuple[str | None, str]:
+    """Returns (gloss or None, note). Follows form_of and 截斷形式 once each."""
+    rows = index.get(word)
+    if not rows:
+        return None, "no-entry"
+    # soft-redirect rows (ヤバい→やばい): follow the pointer
+    if _depth < 2:
+        for r in rows:
+            red = r.get("redirects")
+            if red:
+                g2, note = lookup_gloss(red[0], reading_hira, index, _depth + 1)
+                return g2, (f"redirect→{red[0]}" if g2 else note)
+    # reading disambiguator: prefer rows whose sounds match Sudachi's reading
+    if len(rows) > 1 and reading_hira:
+        matched = [r for r in rows
+                   if any(kata_to_hira(s.get("other", "")) == reading_hira
+                          for s in r.get("sounds") or [] if s.get("other"))]
+        if matched:
+            rows = matched
+    gloss = None
+    note = ""
+    for row in rows:
+        gloss, form_of = first_gloss(row)
+        if gloss or form_of:
+            break
+    else:
+        form_of = None
+    if form_of and _depth < 2:
+        g2, note = lookup_gloss(form_of, None, index, _depth + 1)
+        if g2:
+            return g2, f"form_of→{form_of}"
+    if gloss:
+        m = TRUNC_RE.match(gloss)
+        if m and _depth < 2:
+            g2, note = lookup_gloss(m.group(1), None, index, _depth + 1)
+            if g2:
+                return g2, f"截斷形式→{m.group(1)}"
+            return None, f"截斷形式→{m.group(1)} (expansion unglossed)"
+        return gloss, ""
+    return None, "no-gloss"
+
+# ---------------------------------------------------------------------------
+# The selector (spec #16 verbatim)
+# ---------------------------------------------------------------------------
+
+def select(line: str, jlpt: dict[str, str], kaikki: dict[str, list[dict]] | None):
+    """Returns (candidates, picked). Each candidate: dict with surface, level,
+    qualified, tier, drop/pick reason, gloss fields (when kaikki given)."""
+    tokens = list(_tokenizer.tokenize(line, _C))
+    cands = []
+    for m in tokens:
+        ok, reason = is_candidate(m)
+        if not ok:
+            continue
+        level = level_of(m, jlpt)
+        qualifies = level is None or LEVELS.index(level) >= LEVELS.index(THRESHOLD)
+        c = {
+            "surface": m.surface(),
+            "lemma": m.dictionary_form(),
+            "reading_hira": kata_to_hira(m.reading_form()),
+            "reading_raw": m.reading_form(),
+            "pos": "/".join(p for p in m.part_of_speech()[:2] if p != "*"),
+            "proper": m.part_of_speech()[0] == "名詞" and m.part_of_speech()[1] == "固有名詞",
+            "level": level,
+            "unknown": level is None,
+            "qualifies": qualifies,
+            "polyphone": is_polyphone(m),
+            "gloss": None,
+            "gloss_note": "",
+            "star": False,
+            "tier": None,
+        }
+        if kaikki is not None and qualifies:
+            # PROTOTYPE AMENDMENT #2: gloss key chain mirrors the level key
+            # chain (spec #16 keyed gloss by dictionary_form only) — rescues
+            # 断れ→断る, 思え→思う, たいそう→大層 etc. (19/546 lemmas)
+            gloss, note = None, ""
+            for key in (m.dictionary_form(), m.normalized_form(), m.surface()):
+                if not key:
+                    continue
+                gloss, note = lookup_gloss(key, c["reading_hira"], kaikki)
+                if gloss:
+                    if key != m.dictionary_form():
+                        note = f"via {key}" + (f" {note}" if note else "")
+                    break
+            c["gloss"], c["gloss_note"] = gloss, note
+        cands.append(c)
+
+    for c in cands:
+        if not c["qualifies"]:
+            continue
+        glossable = c["gloss"] is not None
+        if c["unknown"] and glossable:
+            c["tier"] = 1
+        elif not c["unknown"]:
+            c["tier"] = 2
+        else:
+            c["tier"] = 3
+        # ※: unglossable (reading-only) or polyphone (gloss+※)
+        c["star"] = (not glossable) or c["polyphone"]
+
+    # PROTOTYPE AMENDMENT (not in #16 spec, provoked by ジョニー×2 etc.):
+    # dedupe by dictionary_form, first (leftmost) occurrence wins; later
+    # occurrences are dropped before tier ranking.
+    seen_lemmas = set()
+    for c in cands:
+        if c["qualifies"]:
+            if c["lemma"] in seen_lemmas:
+                c["qualifies"] = False
+                c["deduped"] = True
+            else:
+                seen_lemmas.add(c["lemma"])
+
+    qualifying = [c for c in cands if c["qualifies"]]
+    ranked = sorted(qualifying,
+                    key=lambda c: (c["tier"], -LEVELS.index(c["level"]) if c["level"] else 0))
+    picked = ranked[:WORD_CAP]
+    for c in ranked[WORD_CAP:]:
+        c["dropped_by_cap"] = True
+    return cands, picked
+
+
+def bullet(c) -> str:
+    star = "※" if c["star"] else ""
+    gloss = c["gloss"] or ""
+    return f"・{c['surface']}{star}（{c['reading_hira']}）{gloss}"
+
+# ---------------------------------------------------------------------------
+# report mode
+# ---------------------------------------------------------------------------
+
+def collect_lookup_words(lines, jlpt) -> set[str]:
+    """First pass: every lemma the gloss pass might need (incl. N5 — shown as dropped-with-gloss context)."""
+    words = set()
+    for line in lines:
+        for m in _tokenizer.tokenize(line, _C):
+            ok, _ = is_candidate(m)
+            if ok:
+                for key in (m.dictionary_form(), m.normalized_form(), m.surface()):
+                    if key:
+                        words.add(key)
+    return words
+
+
+def report(lines) -> None:
+    t0 = time.perf_counter()
+    jlpt = load_jlpt()
+    print(f"JLPT lexicon: {len(jlpt)} terms (loaded {time.perf_counter() - t0:.2f}s)")
+    t0 = time.perf_counter()
+    needed = collect_lookup_words(lines, jlpt)
+    kaikki = load_kaikki(needed)
+    print(f"kaikki index: {len(kaikki)} headwords for {len(needed)} lookup keys "
+          f"(loaded {time.perf_counter() - t0:.1f}s)\n")
+
+    stats = {"cands": [], "picked": [], "cap_fires": 0, "unglossed": 0, "stars": 0}
+    per_line = []
+    for line in lines:
+        t0 = time.perf_counter()
+        cands, picked = select(line, jlpt, kaikki)
+        us = (time.perf_counter() - t0) * 1e6
+        stats["cands"].append(len([c for c in cands if c["qualifies"]]))
+        stats["picked"].append(len(picked))
+        if any(c.get("dropped_by_cap") for c in cands):
+            stats["cap_fires"] += 1
+        stats["unglossed"] += len([c for c in picked if c["gloss"] is None])
+        stats["stars"] += len([c for c in picked if c["star"]])
+        per_line.append((line, cands, picked, us))
+
+    # ---- per-line detail ----
+    for line, cands, picked, us in per_line:
+        print(f"SRC {line}")
+        for c in picked:
+            lv = c["level"] or "UNK"
+            flags = []
+            if c["polyphone"]:
+                flags.append("polyphone")
+            if c["proper"]:
+                flags.append("proper")
+            if c["gloss_note"]:
+                flags.append(c["gloss_note"])
+            flag_s = f"  [{'|'.join(flags)}]" if flags else ""
+            print(f"  PICK {bullet(c):<48s} {lv}{flag_s}")
+        for c in cands:
+            if c in picked:
+                continue
+            why = ("cap" if c.get("dropped_by_cap")
+                   else "dup" if c.get("deduped")
+                   else f"N5-below-threshold({c['level']})" if c["level"] == "N5"
+                   else "?")
+            lv = c["level"] or "UNK"
+            print(f"  drop {c['surface']}（{c['reading_hira']}） {c['pos']} {lv} [{why}]")
+        print(f"  ({us:.0f}µs)")
+        print()
+
+    # ---- summary ----
+    import statistics
+    q = stats["cands"]
+    p = stats["picked"]
+    print("=" * 70)
+    print(f"lines {len(lines)}  threshold {THRESHOLD}  cap {WORD_CAP}")
+    print(f"qualifying candidates/line: mean {statistics.mean(q):.1f}  p50 {statistics.median(q):.0f}  max {max(q)}")
+    print(f"picked/line:                  mean {statistics.mean(p):.1f}  max {max(p)}")
+    print(f"cap tiebreak fired: {stats['cap_fires']}/{len(lines)} ({stats['cap_fires'] / len(lines) * 100:.1f}%)")
+    print(f"picked without gloss (reading-only ※): {stats['unglossed']}/{sum(p)}")
+    print(f"picked with ※ (unglossable ∪ polyphone): {stats['stars']}/{sum(p)}")
+
+# ---------------------------------------------------------------------------
+# stream mode — display-order simulation
+# ---------------------------------------------------------------------------
+DEMO = [
+    ("先輩、ちょっと待ってくださいよ!", "前辈，等一下啦！"),
+    ("桜庭さんは天音学園の三年生です", "樱庭是天音学园的高三学生"),
+    ("今夜、魔界転生の儀式が始まる", "今晚，魔界转生的仪式即将开始"),
+    ("彼女は楽器が得意で、毎日楽しく練習している", "她擅长乐器，每天都在愉快地练习"),
+]
+TOK_PER_S = 13.0  # proxy.log eval speed
+BAR = "―" * 12
+
+
+def _clear():
+    print("\033[2J\033[H", end="")
+
+
+def _frame(trans_shown: str, bullets: list[str] | None, note: str, t: float,
+           order_note: str, placeholder: bool = False):
+    _clear()
+    print(f"\033[2m[{note}  t={t:4.1f}s — {order_note}]\033[0m\n")
+    print(trans_shown if trans_shown else ("\033[2m（翻译生成中…）\033[0m" if placeholder else ""))
+    if bullets is not None:
+        print(BAR)
+        for b in bullets:
+            print(b)
+    sys.stdout.flush()
+
+
+def stream(variant: str, lines, jlpt, kaikki) -> None:
+    dt = 1.0 / TOK_PER_S
+    for src, zh in DEMO:
+        cands, picked = select(src, jlpt, kaikki)
+        bullets = [bullet(c) for c in picked]
+        toks = list(zh)
+        if variant == "A":
+            note, order = "A", "translation streams → bullets append at end"
+            shown = ""
+            _frame(shown, None, note, 0, order)
+            for i, ch in enumerate(toks):
+                shown += ch
+                _frame(shown, None, note, (i + 1) * dt, order)
+                time.sleep(dt)
+            t_end = len(toks) * dt
+            _frame(shown, bullets, note, t_end, order + "  ← bullets just landed")
+            time.sleep(1.6)
+        elif variant == "B":
+            note, order = "B", "bullets instant → translation streams above"
+            shown = ""
+            _frame(shown, bullets, note, 0, order, placeholder=True)
+            time.sleep(1.2)
+            for i, ch in enumerate(toks):
+                shown += ch
+                _frame(shown, bullets, note, (i + 1) * dt, order)
+                time.sleep(dt)
+            time.sleep(1.6)
+        else:  # C = annotations block ABOVE, translation streams below
+            note, order = "C", "bullets instant on TOP → translation streams below"
+
+            def draw(shown, t):
+                _clear()
+                print(f"\033[2m[{note}  t={t:4.1f}s — {order}]\033[0m\n")
+                for b in bullets:
+                    print(b)
+                print(BAR)
+                print(shown if shown else "\033[2m（翻译生成中…）\033[0m")
+                sys.stdout.flush()
+
+            shown = ""
+            draw(shown, 0)
+            time.sleep(1.2)
+            for i, ch in enumerate(toks):
+                shown += ch
+                draw(shown, (i + 1) * dt)
+                time.sleep(dt)
+            time.sleep(1.6)
+    _clear()
+    print(f"variant {variant} done. Bullets were computed from the source line in µs —\n"
+          f"they need no model output, so t=0 display is free.")
+
+
+def main() -> None:
+    mode = sys.argv[1] if len(sys.argv) > 1 else "report"
+    lines = json.loads(LINES_JSON.read_text())
+    if mode == "report":
+        report(lines)
+    elif mode == "stream":
+        variant = (sys.argv[2] if len(sys.argv) > 2 else "A").upper()
+        jlpt = load_jlpt()
+        demo_srcs = [s for s, _ in DEMO]
+        kaikki = load_kaikki(collect_lookup_words(demo_srcs, jlpt))
+        stream(variant, demo_srcs, jlpt, kaikki)
+    else:
+        sys.exit(__doc__)
+
+
+if __name__ == "__main__":
+    main()
