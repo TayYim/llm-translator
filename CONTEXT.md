@@ -12,15 +12,15 @@ Two lines coexist (map #7): the **plain line** (Ollama direct, port 11435) and t
 
 ## Enriched line
 
-The per-game-line response the Annotation proxy returns inside an ordinary chat completion: zh-CN translation first, then annotations for the line's important words — each word's reading (Sudachi-verified) plus a one-line Chinese gloss.
+The per-game-line response the Annotation proxy returns inside an ordinary chat completion: the zh-CN translation streams token-by-token from t=0; when the stream completes, a 12×― separator plus the bullet block appends in one delta — ・word※（reading）gloss per pick (deterministic kaikki first-sense glosses, with model-fallback glosses for flagged words baked in).
 
 ## Important word
 
-A word in the source line selected by the model for annotation; count capped (cap fixed at the prototype). Sudachi, not the model, is the source of truth for its reading; OOV / proper nouns / polyphones are marked `needs_review` rather than guessed.
+A word in the source line picked for annotation by the deterministic selection pipeline (see Deterministic selection — the model no longer selects words); count capped (default 10). Sudachi, not the model, is the source of truth for its reading; unglossable words (proper nouns, Chinese-cognate gap, coinages) render as reading-only ※ bullets, polyphones as gloss+※.
 
 ## Deterministic selection
 
-The map-#13 replacement for model-picked words, decided 2026-08-02 ([ticket #16](https://github.com/TayYim/llm-translator/issues/16)); validated and amended by the prototype ([ticket #17](https://github.com/TayYim/llm-translator/issues/17), branch `prototype/selection-streaming`); lands with the build (#18, blocked by [#19](https://github.com/TayYim/llm-translator/issues/19)) — the live proxy still uses model selection until then. Terms:
+The map-#13 replacement for model-picked words, decided 2026-08-02 ([ticket #16](https://github.com/TayYim/llm-translator/issues/16)); validated and amended by the prototype ([ticket #17](https://github.com/TayYim/llm-translator/issues/17), branch `prototype/selection-streaming`); landed in the live proxy with the #18 build (2026-08-02). Terms:
 
 - **Candidate** — a Sudachi token eligible for annotation by POS: 普通名詞 (minus 数詞/代名詞 and a fixed 15-word formal-noun denylist: こと/もの/わけ/はず/ため/ところ/まま/ほう/うえ/うち/せい/つもり/とおり/かわり/たび), 固有名詞, 動詞, 形容詞, 形状詞/一般, 副詞, 連体詞, 接続詞. Never: 感動詞, 助動詞, aux-stem 形状詞 (よう/そう/みたい), 助詞, 接尾辞. Single tokens only.
 - **Dedupe by lemma** (#17 amendment) — same-line same-`dictionary_form` annotates once, leftmost occurrence wins; later occurrences drop before tier ranking.
@@ -35,7 +35,7 @@ The map-#13 replacement for model-picked words, decided 2026-08-02 ([ticket #16]
 
 ## Annotation proxy
 
-The OpenAI-compatible HTTP service in front of Ollama that produces enriched lines: one composite Hy-MT2 call (translation + word selection + gloss) merged with deterministic Sudachi linguistics. Runs on its own LAN port alongside the plain line; on-demand and agent-operated, like the Hy-MT2 server.
+The OpenAI-compatible HTTP service in front of Ollama that produces enriched lines: deterministic Sudachi/JLPT/kaikki selection (µs, offline) + one streamed Hy-MT2 call (translation always; context glosses only for the flagged words dictated in the prompt). Runs on its own LAN port alongside the plain line; on-demand and agent-operated, like the Hy-MT2 server. Gloss layer: `scripts/kaikki_index.py` (shared by the proxy and its index builder).
 
 ## Running the service
 
@@ -62,8 +62,9 @@ scripts/annotation-server status   # pid, uptime, upstream health
 ```
 
 - LunaTranslator endpoint: `http://<mac-lan-ip>:11436/v1`, any non-empty API key, model `hy-mt2-7b-q8` — same backend (大模型通用接口) as the plain line; repoint the URL to switch lines.
-- Pid: `~/.local/state/llm-translator/proxy.pid`; log: `proxy.log` — one JSON line per request with per-line latency (`wall_s`, `tok_per_s`), the latency watch-line's evidence feed.
-- Tuning (env): `ANNOTATION_PROXY_PORT`, `ANNOTATION_UPSTREAM`, `ANNOTATION_WORD_CAP`; the composite instruction is the `INSTRUCTION` constant in `scripts/annotation-proxy`.
+- Pid: `~/.local/state/llm-translator/proxy.pid`; log: `proxy.log` — one JSON line per request with per-line latency (`wall_s`, `ttfb_s`, `tok_per_s`), pick/flag detail, and gloss-block status — the latency watch-line's evidence feed.
+- Tuning (env): `ANNOTATION_PROXY_PORT`, `ANNOTATION_UPSTREAM`, `ANNOTATION_WORD_CAP` (10), `ANNOTATION_LEVEL_THRESHOLD` (N4), `ANNOTATION_GLOSS_FALLBACK_SENSES` (3).
+- Datasets (one-time agent setup): stephenmk JLPT `term_meta_bank_{1..5}.json` + kaikki compact index, both in `~/.local/share/llm-translator/`; (re)build the index with `.venv/bin/python scripts/kaikki_index.py build` (needs the kaikki-zh-ja extracts there, ~3s).
 
 ## Resident tier
 
