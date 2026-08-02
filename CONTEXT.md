@@ -18,6 +18,16 @@ The per-game-line response the Annotation proxy returns inside an ordinary chat 
 
 A word in the source line selected by the model for annotation; count capped (cap fixed at the prototype). Sudachi, not the model, is the source of truth for its reading; OOV / proper nouns / polyphones are marked `needs_review` rather than guessed.
 
+## Deterministic selection
+
+The map-#13 replacement for model-picked words, decided 2026-08-02 ([ticket #16](https://github.com/TayYim/llm-translator/issues/16)); lands with the prototype (#17) and build (#18) — the live proxy still uses model selection until then. Terms:
+
+- **Candidate** — a Sudachi token eligible for annotation by POS: 普通名詞 (minus 数詞/代名詞 and a fixed 15-word formal-noun denylist: こと/もの/わけ/はず/ため/ところ/まま/ほう/うえ/うち/せい/つもり/とおり/かわり/たび), 固有名詞, 動詞, 形容詞, 形状詞/一般, 副詞, 連体詞, 接続詞. Never: 感動詞, 助動詞, aux-stem 形状詞 (よう/そう/みたい), 助詞, 接尾辞. Single tokens only.
+- **Unknown word** — a candidate no JLPT list knows; always qualifies regardless of the level threshold (carries unlisted advanced vocab, fantasy vocab, and slang by design).
+- **Level threshold** — a listed candidate qualifies at its JLPT level or harder (default N4: N4–N1 in, N5 out); lookup order dictionary_form → normalized_form → surface, cross-level duplicates lowest-level-wins.
+- **Tiebreak tiers** — when candidates exceed the cap (default 10): glossable unknowns first, then listed words N1→N4, then ※-only bullets; ties left-to-right, tail dropped.
+- **※** — "eyeball this one" (supersedes model-era needs_review): reading-only bullet when no kaikki gloss exists; gloss+※ on polyphones (reading unconfirmed). Gloss = kaikki first zh sense, cleaned.
+
 ## Annotation proxy
 
 The OpenAI-compatible HTTP service in front of Ollama that produces enriched lines: one composite Hy-MT2 call (translation + word selection + gloss) merged with deterministic Sudachi linguistics. Runs on its own LAN port alongside the plain line; on-demand and agent-operated, like the Hy-MT2 server.
