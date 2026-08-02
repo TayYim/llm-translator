@@ -1,0 +1,2076 @@
+JLPT lexicon: 7901 terms (loaded 0.01s)
+kaikki index: 714 headwords for 930 lookup keys (loaded 1.6s)
+
+SRC 桜庭さんは天音学園の三年生です
+  PICK ・学園（がくえん）學院                                      UNK
+  PICK ・桜庭※（さくらば）                                       UNK  [proper|no-entry]
+  PICK ・天音※（あまね）                                        UNK  [proper|no-entry]
+  (359µs)
+
+SRC 明日、一緒に海へ行かない?
+  drop 明日（あす） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop 一緒（いっしょ） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop 海（うみ） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop 行か（いか） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  (64µs)
+
+SRC お姉ちゃん、ケーキ食べる?
+  PICK ・ケーキ（けーき）蛋糕                                      N4
+  PICK ・お姉ちゃん※（おねえちゃん）                                  UNK  [no-entry]
+  drop 食べる（たべる） 動詞/一般 N5 [N5-below-threshold(N5)]
+  (79µs)
+
+SRC 甘太
+  PICK ・太※（ふとし）肥胖                                       UNK  [polyphone|proper]
+  PICK ・甘※（かん）                                          UNK  [polyphone|proper|no-entry]
+  (41µs)
+
+SRC それと、だいたいみんな初代覇者の名前を知らないんだけど、僕はデミルじいさんに聞いたから知ってる!その名も「ジョニー·エッジ!」
+  PICK ・初代※（しょだい）第一代，第一任                                UNK  [polyphone]
+  PICK ・覇者（はしゃ）霸王，霸主                                    UNK
+  PICK ・じい（じい）祖父，父親或母親的父親                               UNK  [redirect→祖父]
+  PICK ・エッジ（えっじ）棱，边，边缘，棱边                               UNK
+  PICK ・名※（な）                                           N3  [polyphone|no-entry]
+  PICK ・だいたい（だいたい）幾乎，大概，絕對                              N4
+  PICK ・デミル※（でみる）                                       UNK  [no-entry]
+  PICK ・ジョニー※（じょにー）                                     UNK  [proper|no-entry]
+  drop みんな（みんな） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop 名前（なまえ） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop 知ら（しら） 動詞/一般 N5 [N5-below-threshold(N5)]
+  drop 聞い（きい） 動詞/一般 N5 [N5-below-threshold(N5)]
+  drop 知っ（しっ） 動詞/一般 N5 [N5-below-threshold(N5)]
+  drop その（その） 連体詞 N5 [N5-below-threshold(N5)]
+  (269µs)
+
+SRC へえ、ジョニーって言われても「ジョリー·ジョニー」の方しか浮かばないや。
+  PICK ・浮かば（うかば）浮，漂浮                                    N2
+  PICK ・ジョニー※（じょにー）                                     UNK  [proper|no-entry]
+  PICK ・ジョリー※（じょりー）                                     UNK  [proper|no-entry]
+  drop 言わ（いわ） 動詞/一般 N5 [N5-below-threshold(N5)]
+  drop ジョニー（じょにー） 名詞/固有名詞 UNK [dup]
+  drop 方（ほう） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  (86µs)
+
+SRC 郊外では有名なシンガー兼MCさ。あのバーニスより美人なんだぜ!
+  PICK ・シンガー（しんがー）歌手，声乐家                                UNK
+  PICK ・美人※（びじん）美人                                      N3  [polyphone]
+  PICK ・郊外※（こうがい）                                       N4  [no-entry]
+  PICK ・兼※（けん）                                          UNK  [polyphone|no-entry]
+  PICK ・MC※（えむしー）                                       UNK  [no-entry]
+  PICK ・バーニス※（ばーにす）                                     UNK  [proper|no-entry]
+  drop 有名（ゆうめい） 形状詞/一般 N5 [N5-below-threshold(N5)]
+  drop あの（あの） 連体詞 N5 [N5-below-threshold(N5)]
+  (116µs)
+
+SRC バカ言え!バーニスさんの方が美しいにきまってんだろ!
+  PICK ・バカ（ばか）笨蛋，傻瓜。参见ばか                                UNK
+  PICK ・美しい（うつくしい）严峻的，严重的                               N4  [redirect→厳しい]
+  PICK ・きまっ※（きまっ）                                       N4  [no-entry]
+  PICK ・バーニス※（ばーにす）                                     UNK  [proper|no-entry]
+  drop 言え（いえ） 動詞/一般 N5 [N5-below-threshold(N5)]
+  drop 方（ほう） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  (108µs)
+
+SRC いーや、ジョリー·ジョニーの方が美人だね!
+  PICK ・美人※（びじん）美人                                      N3  [polyphone]
+  PICK ・ジョリー※（じょりー）                                     UNK  [proper|no-entry]
+  PICK ・ジョニー※（じょにー）                                     UNK  [proper|no-entry]
+  drop 方（ほう） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  (35µs)
+
+SRC 知らねーよ、勝手にすれば?
+  PICK ・勝手に※（かってに）                                      UNK  [no-entry]
+  drop 知ら（しら） 動詞/一般 N5 [N5-below-threshold(N5)]
+  drop すれ（すれ） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  (25µs)
+
+SRC バーニスはニトロフューエルを10本一気飲みできるんだぞ!
+  PICK ・ニトロ（にとろ）硝基                                      UNK
+  PICK ・フューエル（ふゅーえる）燃料                                  UNK
+  PICK ・一気（いっき）呼吸一次                                     N1
+  PICK ・バーニス※（ばーにす）                                     UNK  [proper|no-entry]
+  drop 飲み（のみ） 動詞/一般 N5 [N5-below-threshold(N5)]
+  drop できる（できる） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  (120µs)
+
+SRC ジョリー·ジョニーだってできらあ!
+  PICK ・ジョリー※（じょりー）                                     UNK  [proper|no-entry]
+  PICK ・ジョニー※（じょにー）                                     UNK  [proper|no-entry]
+  drop でき（でき） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  (20µs)
+
+SRC バーニスはホロウを散歩する勇気がある!
+  PICK ・勇気（ゆうき）勇氣                                       N3
+  PICK ・バーニス※（ばーにす）                                     UNK  [proper|no-entry]
+  PICK ・ホロウ※（ほろう）                                       UNK  [no-entry]
+  drop 散歩（さんぽ） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop する（する） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop ある（ある） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  (58µs)
+
+SRC ジョリー·ジョニーだって、ホロウで新曲のレコーディングをする勇気があるぜ!
+  PICK ・レコーディング（れこーでぃんぐ）记录                              UNK
+  PICK ・勇気（ゆうき）勇氣                                       N3
+  PICK ・ジョリー※（じょりー）                                     UNK  [proper|no-entry]
+  PICK ・ジョニー※（じょにー）                                     UNK  [proper|no-entry]
+  PICK ・ホロウ※（ほろう）                                       UNK  [no-entry]
+  PICK ・新曲※（しんきょく）                                      UNK  [no-entry]
+  drop する（する） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop ある（ある） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  (73µs)
+
+SRC バ...バーニスは、ミーアキャットのアレを食べる勇気がある!
+  PICK ・バ（ば）片假名音节バ ，对应平假名为ば                             UNK
+  PICK ・勇気（ゆうき）勇氣                                       N3
+  PICK ・バーニス※（ばーにす）                                     UNK  [proper|no-entry]
+  PICK ・ミーアキャット※（みーあきゃっと）                               UNK  [no-entry]
+  drop 食べる（たべる） 動詞/一般 N5 [N5-below-threshold(N5)]
+  drop ある（ある） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  (62µs)
+
+SRC よう、プロキシ。
+  PICK ・よう※（よう）                                         UNK  [no-entry]
+  PICK ・プロキシ※（ぷろきし）                                     UNK  [no-entry]
+  (21µs)
+
+SRC あんたら兄妹が、ホロウに長《留まれない体だとはな。
+  PICK ・長※（ちょう）(时间、距离)长                                 N1  [polyphone]
+  PICK ・留まれ※（とまれ）止まる 的另一種寫法                             N2  [polyphone|via 留まる]
+  PICK ・ホロウ※（ほろう）                                       UNK  [no-entry]
+  drop 兄妹（きょうだい） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop 体（からだ） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  (105µs)
+
+SRC 俺みたく、戦闘のプロでも血は見れないってこともある...どうも他人事とは思えなかったんだ。
+  PICK ・他人事（ひとごと）别人的事情，其它人的事情                           UNK
+  PICK ・戦闘（せんとう）戰鬥，鬥爭                                   N1
+  PICK ・プロ※（ぷろ）                                         N3  [截斷形式→プロフェッショナル (purofesshonaru，“職業”)  (expansion unglossed)]
+  PICK ・血※（ち）血液                                         N4  [polyphone]
+  PICK ・思え（おもえ）想，认为                                     N4  [via 思う]
+  drop 見れ（みれ） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop ある（ある） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop どう（どう） 副詞 N5 [N5-below-threshold(N5)]
+  (192µs)
+
+SRC ハハハ...郊外は可能性に満ちてるんだ。ないとは言い切れないだろ。
+  PICK ・可能性（かのうせい）能成為事實的屬性                              UNK
+  PICK ・ない（ない）（后接于部分词构成イ形容詞，表示拥有某种特质）                   UNK
+  PICK ・満ち（みち）满，充满                                      N3
+  PICK ・郊外※（こうがい）                                       N4  [no-entry]
+  PICK ・言い切れ※（いいきれ）                                     UNK  [no-entry]
+  (112µs)
+
+SRC プロキシ、何か知っときたいことはあるか?
+  PICK ・プロキシ※（ぷろきし）                                     UNK  [no-entry]
+  drop 知っ（しっ） 動詞/一般 N5 [N5-below-threshold(N5)]
+  drop ある（ある） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  (23µs)
+
+SRC それほど長くない。ルーシーのお嬢様よりも短いくらいだ。
+  PICK ・ない（ない）（后接于部分词构成イ形容詞，表示拥有某种特质）                   UNK
+  PICK ・ルーシー※（るーしー）                                     UNK  [proper|no-entry]
+  PICK ・お嬢様※（おじょうさま）                                    UNK  [no-entry]
+  drop 長く（ながく） 形容詞/一般 N5 [N5-below-threshold(N5)]
+  drop 短い（みじかい） 形容詞/一般 N5 [N5-below-threshold(N5)]
+  (41µs)
+
+SRC 単純だ。ビッグダディのおやっさんに到底断れない額のオフアーを提示されたのさ。
+  PICK ・到底（とうてい）歸根結底，說到底，到頭來，最終                         N1
+  PICK ・提示（ていじ）出示，展示                                    N1
+  PICK ・単純（たんじゅん）單純                                     N3
+  PICK ・断れ（ことわれ）拒绝，谢绝                                   N3  [via 断る]
+  PICK ・額※（がく）额板                                        N3  [polyphone]
+  PICK ・ビッグ※（びっぐ）                                       UNK  [no-entry]
+  PICK ・ダディ※（だでぃ）                                       UNK  [no-entry]
+  PICK ・やっ※（やっ）                                         UNK  [proper|no-entry]
+  PICK ・オフアー※（おふあー）                                     UNK  [no-entry]
+  drop さ（さ） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  (211µs)
+
+SRC ハハハ...実のところ、郊外で稼ぎたいならあんたが思う以上に色々と方法がある。時には膝を折ったり、土に頭をつけるだけでいいんだが...
+  PICK ・実※（じつ）真實，事實                                     N3  [polyphone]
+  PICK ・稼ぎ（かせぎ）赚钱，挣钱                                    N3
+  PICK ・方法（ほうほう）方法                                      N3
+  PICK ・時※（じ）时间                                         N3  [polyphone]
+  PICK ・膝※（ひざ）                                          N3  [no-entry]
+  PICK ・土※（つち）                                          N3  [polyphone|no-entry]
+  PICK ・郊外※（こうがい）                                       N4  [no-entry]
+  PICK ・思う（おもう）想，认为                                     N4
+  PICK ・以上（いじょう）表示數量、程度、階段等超出或達到某一標準                    N4
+  PICK ・折っ※（おっ）                                         N4  [no-entry]
+  drop 色々（いろいろ） 副詞 N5 [N5-below-threshold(N5)]
+  drop ある（ある） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop 頭（あたま） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop つける（つける） 動詞/非自立可能 UNK [cap]
+  drop いい（いい） 形容詞/非自立可能 N5 [N5-below-threshold(N5)]
+  (236µs)
+
+SRC 残念ながら俺は、膝も首も大して曲がらんようでな。曲がればよかったんだが。
+  PICK ・大して※（たいして）                                      N2  [no-entry]
+  PICK ・膝※（ひざ）                                          N3  [no-entry]
+  PICK ・残念（ざんねん）遗憾的，不幸的                                 N4
+  PICK ・首※（くび）                                          N4  [polyphone|no-entry]
+  drop 曲がら（まがら） 動詞/一般 N5 [N5-below-threshold(N5)]
+  drop 曲がれ（まがれ） 動詞/一般 N5 [N5-below-threshold(N5)]
+  drop よかっ（よかっ） 形容詞/非自立可能 N5 [N5-below-threshold(N5)]
+  (87µs)
+
+SRC お察しの通り、前にあんたとパイセンがホロウで使ったデータスタンドだ。
+  PICK ・察し（さっし）体谅，同情                                    UNK
+  PICK ・パイセン（ぱいせん）先輩 的另一種寫法                             UNK
+  PICK ・データ（でーた）资讯，资料，数据                                N1
+  PICK ・通り※（とおり）街道                                      N3  [polyphone]
+  PICK ・スタンド（すたんど）看台，观众席                                N3
+  PICK ・ホロウ※（ほろう）                                       UNK  [no-entry]
+  drop 前（まえ） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop 使っ（つかっ） 動詞/一般 N5 [N5-below-threshold(N5)]
+  (186µs)
+
+SRC どれも廃棄処分された品の横流しだがな。都市のエーテル企業はばかに慎重でね、悪いがあんたにはこれで間に合わせてもらうしかない。
+  PICK ・横流し（よこながし）名?他サ 以黑市价格出售(配售品等)                    UNK
+  PICK ・エーテル（えーてる）醚类                                    UNK
+  PICK ・ばか（ばか）愚蠢，無知，荒謬                                  UNK  [redirect→馬鹿]
+  PICK ・ない（ない）（后接于部分词构成イ形容詞，表示拥有某种特质）                   UNK
+  PICK ・廃棄（はいき）廢棄，廢除                                    N1
+  PICK ・処分（しょぶん）處理，處置                                   N1
+  PICK ・品※（しな）                                          N3  [polyphone|no-entry]
+  PICK ・都市（とし）人口較為稠密、工商業較為發達的地區                         N3
+  PICK ・企業（きぎょう）企業                                      N3
+  PICK ・慎重（しんちょう）慎重的，谨慎的                                N3
+  drop さ（さ） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop 悪い（わるい） 形容詞/一般 N5 [N5-below-threshold(N5)]
+  drop 間に合わ（まにあわ） 動詞/一般 N4 [cap]
+  drop もらう（もらう） 動詞/非自立可能 N4 [cap]
+  (355µs)
+
+SRC いや...最新の設備があろうと、郊外のエーテル技術は変わらんさ。この産業はあまりに複雑で規模がデカい、おまけに都市には「ロゼッタデータ」なんて大それたもんがあるんだから尚更だ。
+  PICK ・最新（さいしん）最新                                      UNK
+  PICK ・エーテル（えーてる）醚类                                    UNK
+  PICK ・大それた（だいそれた）连体 毫无道理的，狂妄的                         UNK
+  PICK ・もん（もん）门，户                                       UNK  [redirect→門]
+  PICK ・規模（きぼ）规模，范围                                     N1
+  PICK ・デカい（でかい）大的，巨大的，严重的                              N1  [via でかい]
+  PICK ・おまけ（おまけ）附錄，贈品                                   N1
+  PICK ・データ（でーた）资讯，资料，数据                                N1
+  PICK ・尚更（なおさら）更，更加                                    N1
+  PICK ・設備（せつび）设备，设置                                    N3
+  drop あろう（あろう） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop 郊外（こうがい） 名詞/普通名詞 N4 [cap]
+  drop 技術（ぎじゅつ） 名詞/普通名詞 N4 [cap]
+  drop 変わら（かわら） 動詞/一般 N4 [cap]
+  drop この（この） 連体詞 N5 [N5-below-threshold(N5)]
+  drop 産業（さんぎょう） 名詞/普通名詞 N4 [cap]
+  drop あまり（あまり） 形状詞/一般 N5 [N5-below-threshold(N5)]
+  drop 複雑（ふくざつ） 名詞/普通名詞 N4 [cap]
+  drop 都市（とし） 名詞/普通名詞 N3 [cap]
+  drop ロゼッタ（ろぜった） 名詞/固有名詞 UNK [cap]
+  drop ある（ある） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  (418µs)
+
+SRC だが、旧油田エリアには今でも石油があるからな。エネルギーに関しては大企業の言いなりにならなくていい...向こうはたいそう不愉快だろうが。
+  PICK ・油田（ゆでん）油田                                       UNK
+  PICK ・エリア（えりあ）地區，區域                                   UNK
+  PICK ・不愉快（ふゆかい）不高興，不快                                 UNK
+  PICK ・たいそう（たいそう）夸张                                    N2  [via 大層]
+  PICK ・旧※（きゅう）舊事物、時間                                   N3  [polyphone]
+  PICK ・石油（せきゆ）石油                                       N3
+  PICK ・エネルギー（えねるぎー）精力                                  N3
+  PICK ・関し（かんし）有關，關於，涉及                                 N3
+  PICK ・大企業※（だいきぎょう）                                    UNK  [no-entry]
+  drop 今（いま） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop ある（ある） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop 言い（いい） 動詞/一般 N5 [N5-below-threshold(N5)]
+  drop なら（なら） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop いい（いい） 形容詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop 向こう（むこう） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  (286µs)
+
+SRC 単純だ。ビッグダディのおやっさんに到底断れない額のオファーを提示されたのさ。
+  PICK ・オファー（おふぁー）提出，提供                                 UNK
+  PICK ・到底（とうてい）歸根結底，說到底，到頭來，最終                         N1
+  PICK ・提示（ていじ）出示，展示                                    N1
+  PICK ・単純（たんじゅん）單純                                     N3
+  PICK ・断れ（ことわれ）拒绝，谢绝                                   N3  [via 断る]
+  PICK ・額※（がく）额板                                        N3  [polyphone]
+  PICK ・ビッグ※（びっぐ）                                       UNK  [no-entry]
+  PICK ・ダディ※（だでぃ）                                       UNK  [no-entry]
+  PICK ・やっ※（やっ）                                         UNK  [proper|no-entry]
+  drop さ（さ） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  (107µs)
+
+SRC また後で会おう、プロキシ。俺はホロウに行《支度をする。
+  PICK ・行※（ぎょう）                                         N1  [polyphone|no-entry]
+  PICK ・支度※（したく）准备                                      N4  [polyphone]
+  PICK ・プロキシ※（ぷろきし）                                     UNK  [no-entry]
+  PICK ・ホロウ※（ほろう）                                       UNK  [no-entry]
+  drop また（また） 接続詞 N5 [N5-below-threshold(N5)]
+  drop 後（あと） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop 会おう（あおう） 動詞/一般 N5 [N5-below-threshold(N5)]
+  drop する（する） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  (82µs)
+
+SRC シーザールーシー
+Lv.44Lv.44
+  PICK ・シーザー※（しーざー）                                     UNK  [proper|no-entry]
+  PICK ・ルーシー※（るーしー）                                     UNK  [proper|no-entry]
+  PICK ・Lv※（えるぶい）                                       UNK  [no-entry]
+  drop Lv（えるぶい） 名詞/普通名詞 UNK [dup]
+  (29µs)
+
+SRC ルーシー
+シーザーLv.44
+Lv.44
+  PICK ・ルーシー※（るーしー）                                     UNK  [proper|no-entry]
+  PICK ・シーザー※（しーざー）                                     UNK  [proper|no-entry]
+  PICK ・Lv※（えるぶい）                                       UNK  [no-entry]
+  drop Lv（えるぶい） 名詞/普通名詞 UNK [dup]
+  (19µs)
+
+SRC 車のパーツをリサイクルしてる工場は、ホロウの入り口近くだ。もうすく“着くぜ。
+  PICK ・パーツ（ぱーつ）零件，工件                                   UNK
+  PICK ・リサイクル（りさいくる）再循环                                 UNK
+  PICK ・すく（すく）(肚子)空                                     UNK
+  PICK ・工場※（こうじょう）                                      N4  [polyphone|no-entry]
+  PICK ・ホロウ※（ほろう）                                       UNK  [no-entry]
+  drop 車（くるま） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop し（し） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop 入り口（いりぐち） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop 近く（ちかく） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop もう（もう） 副詞 N5 [N5-below-threshold(N5)]
+  drop 着く（つく） 動詞/一般 N5 [N5-below-threshold(N5)]
+  (157µs)
+
+SRC そうだ。実は聞きたいことがあるんだ...
+  PICK ・実※（じつ）真實，事實                                     N3  [polyphone]
+  PICK ・そう（そう）那么、那樣                                     N4
+  drop 聞き（きき） 動詞/一般 N5 [N5-below-threshold(N5)]
+  drop ある（ある） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  (63µs)
+
+SRC お兄ちゃんに聞いたんだけど...これから行くホロウの中の工場って、そこでパーツを選別して売ってるってだけな
+  PICK ・パーツ（ぱーつ）零件，工件                                   UNK
+  PICK ・選別（せんべつ）挑选，选择。筛选，分级                             UNK
+  PICK ・工場※（こうじょう）                                      N4  [polyphone|no-entry]
+  PICK ・お兄ちゃん※（おにいちゃん）                                  UNK  [no-entry]
+  PICK ・ホロウ※（ほろう）                                       UNK  [no-entry]
+  drop 聞い（きい） 動詞/一般 N5 [N5-below-threshold(N5)]
+  drop 行く（いく） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop 中（なか） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop し（し） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop 売っ（うっ） 動詞/一般 N5 [N5-below-threshold(N5)]
+  (103µs)
+
+SRC お兄ちゃんに聞いたんだけど...これから行くホロウの中の工場って、そこでパーツを選別して売ってるってだけなんだよね?
+  PICK ・パーツ（ぱーつ）零件，工件                                   UNK
+  PICK ・選別（せんべつ）挑选，选择。筛选，分级                             UNK
+  PICK ・工場※（こうじょう）                                      N4  [polyphone|no-entry]
+  PICK ・お兄ちゃん※（おにいちゃん）                                  UNK  [no-entry]
+  PICK ・ホロウ※（ほろう）                                       UNK  [no-entry]
+  drop 聞い（きい） 動詞/一般 N5 [N5-below-threshold(N5)]
+  drop 行く（いく） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop 中（なか） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop し（し） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop 売っ（うっ） 動詞/一般 N5 [N5-below-threshold(N5)]
+  (64µs)
+
+SRC わざわざホロウの中で買う必要あるの?
+  PICK ・わざわざ（わざわざ）特地、特意                                 N1
+  PICK ・必要（ひつよう）絕對需要的，不可缺少的                             N4
+  PICK ・ホロウ※（ほろう）                                       UNK  [no-entry]
+  drop 中（なか） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop 買う（かう） 動詞/一般 N5 [N5-below-threshold(N5)]
+  drop ある（ある） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  (83µs)
+
+SRC ハハハ...そりや
+  PICK ・そり（そり）雪橇                                        UNK  [redirect→橇]
+  (35µs)
+
+SRC ハハハ...そりや単純だ。旧油田エリアは走り屋だらけだからな。ホロウの外に出回ってるやつのほとんどは、もう誰かが漁りつくした後の余りモンなんだぜ。
+  PICK ・そり（そり）雪橇                                        UNK  [redirect→橇]
+  PICK ・油田（ゆでん）油田                                       UNK
+  PICK ・エリア（えりあ）地區，區域                                   UNK
+  PICK ・走り※（はしり）跑                                       UNK  [polyphone]
+  PICK ・出回っ（でまわっ）上市，货物到处都是                              UNK
+  PICK ・漁り※（すなどり）捕魚                                     UNK  [polyphone|redirect→あさる]
+  PICK ・やつ（やつ）八，八個                                      N1  [redirect→八つ]
+  PICK ・つくし（つくし）问荆，马草，土麻黄，笔头草                           N1  [via つくし]
+  PICK ・単純（たんじゅん）單純                                     N3
+  PICK ・旧※（きゅう）舊事物、時間                                   N3  [polyphone]
+  drop ホロウ（ほろう） 名詞/普通名詞 UNK [cap]
+  drop 外（そと） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop ほとんど（ほとんど） 名詞/普通名詞 N4 [cap]
+  drop もう（もう） 副詞 N5 [N5-below-threshold(N5)]
+  drop 後（あと） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop 余り（あまり） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop ンな（んな） 連体詞 N4 [cap]
+  (317µs)
+
+SRC その通り。新鮮なお魚を食べたかったら、朝一番に船を出させて釣った食材は飛行船で
+  PICK ・食材（しょくざい）製作食物時所需要使用的材料                          UNK
+  PICK ・飛行船（ひこうせん）飛艇，飛船                                 UNK
+  PICK ・通り※（とおり）街道                                      N3  [polyphone]
+  PICK ・新鮮（しんせん）名·形动 新鲜                                 N3
+  PICK ・番※（ばん）                                          N3  [polyphone|no-entry]
+  PICK ・船※（ふね）                                          N4  [polyphone|no-entry]
+  PICK ・釣っ（つっ）釣（魚）                                      N4
+  drop その（その） 連体詞 N5 [N5-below-threshold(N5)]
+  drop 魚（さかな） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop 食べ（たべ） 動詞/一般 N5 [N5-below-threshold(N5)]
+  drop 朝（あさ） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop 出さ（ださ） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  (177µs)
+
+SRC その通り。新鮮なお魚を食べたかったら、朝一番に船を出させて釣った食材は飛行船でキツチンまで空輸しますでしょ?だいたいそんな感じですわ。
+  PICK ・食材（しょくざい）製作食物時所需要使用的材料                          UNK
+  PICK ・飛行船（ひこうせん）飛艇，飛船                                 UNK
+  PICK ・空輸（くうゆ）空运                                       UNK
+  PICK ・通り※（とおり）街道                                      N3  [polyphone]
+  PICK ・新鮮（しんせん）名·形动 新鲜                                 N3
+  PICK ・番※（ばん）                                          N3  [polyphone|no-entry]
+  PICK ・感じ（かんじ）感觉                                       N3
+  PICK ・船※（ふね）                                          N4  [polyphone|no-entry]
+  PICK ・釣っ（つっ）釣（魚）                                      N4
+  PICK ・だいたい（だいたい）幾乎，大概，絕對                              N4
+  drop その（その） 連体詞 N5 [N5-below-threshold(N5)]
+  drop 魚（さかな） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop 食べ（たべ） 動詞/一般 N5 [N5-below-threshold(N5)]
+  drop 朝（あさ） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop 出さ（ださ） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop キツチン（きつちん） 名詞/普通名詞 UNK [cap]
+  drop し（し） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop そんな（そんな） 連体詞 N4 [cap]
+  (179µs)
+
+SRC 1匹の魚のために、そこまでするのか...
+  drop 魚（さかな） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop する（する） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  (26µs)
+
+SRC 都会の人って、ご飯を食べるだけでも一苦労なんだね?プロキシちゃん。それに比べたら、ホロウの中までお買
+  PICK ・都会（とかい）都市，城市                                    N3
+  PICK ・苦労※（くろう）辛苦                                      N3  [polyphone]
+  PICK ・比べ（くらべ）相比，比較                                    N4
+  PICK ・プロキシ※（ぷろきし）                                     UNK  [no-entry]
+  PICK ・ホロウ※（ほろう）                                       UNK  [no-entry]
+  PICK ・買※（かい）                                          UNK  [polyphone|no-entry]
+  drop 人（ひと） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop ご飯（ごはん） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop 食べる（たべる） 動詞/一般 N5 [N5-below-threshold(N5)]
+  drop 中（なか） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  (155µs)
+
+SRC 都会の人って、ご飯を食べるだけでも一苦労なんだね?プロキシちゃん。それに比べたら、ホロウの中までお買い物に行くだけなんだからよっぽど楽ちんだよお。
+  PICK ・よっぽど（よっぽど）余程 的另一種寫法                             N1  [redirect→余っ程]
+  PICK ・都会（とかい）都市，城市                                    N3
+  PICK ・苦労※（くろう）辛苦                                      N3  [polyphone]
+  PICK ・比べ（くらべ）相比，比較                                    N4
+  PICK ・プロキシ※（ぷろきし）                                     UNK  [no-entry]
+  PICK ・ホロウ※（ほろう）                                       UNK  [no-entry]
+  PICK ・楽ちん※（らくちん）                                      UNK  [no-entry]
+  drop 人（ひと） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop ご飯（ごはん） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop 食べる（たべる） 動詞/一般 N5 [N5-below-threshold(N5)]
+  drop 中（なか） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop 買い物（かいもの） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop 行く（いく） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  (131µs)
+
+SRC B 戻る
+  PICK ・戻る※（もどる）                                        N4  [no-entry]
+  PICK ・B※（b）                                           UNK  [no-entry]
+  (13µs)
+
+SRC UIIOL
+B 戻る
+  PICK ・戻る※（もどる）                                        N4  [no-entry]
+  PICK ・UIIOL※（uiiol）                                   UNK  [no-entry]
+  PICK ・B※（b）                                           UNK  [no-entry]
+  (14µs)
+
+SRC 口 で確認
+  PICK ・確認（かくにん）确认，证实                                   N3
+  PICK ・で※（で）                                           UNK  [no-gloss]
+  drop 口（くち） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  (58µs)
+
+SRC で確認
+チュートリアル[【キャラ紹介】バーニス·その一]を収録
+  PICK ・収録（しゅうろく）收錄，搜集                                  UNK
+  PICK ・確認（かくにん）确认，证实                                   N3
+  PICK ・紹介（しょうかい）介紹                                     N4
+  PICK ・で※（で）                                           UNK  [no-gloss]
+  PICK ・チュートリアル※（ちゅーとりある）                               UNK  [no-entry]
+  PICK ・キャラ※（きゃら）                                       UNK  [no-entry]
+  PICK ・バーニス※（ばーにす）                                     UNK  [proper|no-entry]
+  drop その（その） 連体詞 N5 [N5-below-threshold(N5)]
+  (176µs)
+
+SRC CHANATACK
+00:00:00
+LBRB
+Aを押して土ャンセル
+  PICK ・土※（土）                                           N3  [polyphone|no-entry]
+  PICK ・CHANATACK※（chanatack）                           UNK  [no-entry]
+  PICK ・LBRB※（lbrb）                                     UNK  [no-entry]
+  PICK ・A※（あーる）                                         UNK  [polyphone|no-entry]
+  PICK ・ンセル※（んせる）                                       UNK  [no-entry]
+  drop 押し（おし） 動詞/一般 N5 [N5-below-threshold(N5)]
+  (52µs)
+
+SRC CHANATTACK
+00:01:62
+LBRB
+Aを押してキャンセル
+  PICK ・キャンセル（きゃんせる）取消，退票，删掉                            UNK
+  PICK ・CHANATTACK※（chanattack）                         UNK  [no-entry]
+  PICK ・LBRB※（lbrb）                                     UNK  [no-entry]
+  PICK ・A※（あーる）                                         UNK  [polyphone|no-entry]
+  drop 押し（おし） 動詞/一般 N5 [N5-below-threshold(N5)]
+  (77µs)
+
+SRC 理屈責めIII アチーブメント達成
+  PICK ・責め※（せめ）斥责，惩戒                                    UNK  [polyphone]
+  PICK ・理屈（りくつ）邏輯；理由                                    N1
+  PICK ・達成※（たっせい）达到，完成                                  N1  [polyphone]
+  PICK ・III※（iii）                                       UNK  [no-entry]
+  PICK ・アチーブメント※（あちーぶめんと）                               UNK  [no-entry]
+  (111µs)
+
+SRC cHANA 1TACK
+00:01:83
+LBRB
+Aを押してキャンセル
+  PICK ・キャンセル（きゃんせる）取消，退票，删掉                            UNK
+  PICK ・cHANA※（chana）                                   UNK  [no-entry]
+  PICK ・TACK※（tack）                                     UNK  [no-entry]
+  PICK ・LBRB※（lbrb）                                     UNK  [no-entry]
+  PICK ・A※（あーる）                                         UNK  [polyphone|no-entry]
+  drop 押し（おし） 動詞/一般 N5 [N5-below-threshold(N5)]
+  (42µs)
+
+SRC cHANA 1ACK
+00:01:98
+LBRB
+Aを押して土ャンセル
+  PICK ・土※（土）                                           N3  [polyphone|no-entry]
+  PICK ・cHANA※（chana）                                   UNK  [no-entry]
+  PICK ・ACK※（あっく）                                       UNK  [proper|no-entry]
+  PICK ・LBRB※（lbrb）                                     UNK  [no-entry]
+  PICK ・A※（あーる）                                         UNK  [polyphone|no-entry]
+  PICK ・ンセル※（んせる）                                       UNK  [no-entry]
+  drop 押し（おし） 動詞/一般 N5 [N5-below-threshold(N5)]
+  (40µs)
+
+SRC いらっしゃい。あんたらのそのギア...走り屋連盟の人かい?
+  PICK ・走り※（はしり）跑                                       UNK  [polyphone]
+  PICK ・連盟（れんめい）聯盟                                      N1
+  PICK ・いらっしゃい（いらっしゃい）去，到；行く 的尊敬語                       N4
+  PICK ・ギア※（ぎあ）                                         UNK  [proper|no-entry]
+  drop その（その） 連体詞 N5 [N5-below-threshold(N5)]
+  drop 人（ひと） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  (97µs)
+
+SRC よお、じいさん。バイク用のパーツが
+  PICK ・じい（じい）祖父，父親或母親的父親                               UNK  [redirect→祖父]
+  PICK ・パーツ（ぱーつ）零件，工件                                   UNK
+  PICK ・バイク※（ばいく）                                       UNK  [no-entry]
+  (34µs)
+
+SRC よお、じいさん。バイク用のパーツが欲しいんだけどよ。
+  PICK ・じい（じい）祖父，父親或母親的父親                               UNK  [redirect→祖父]
+  PICK ・パーツ（ぱーつ）零件，工件                                   UNK
+  PICK ・バイク※（ばいく）                                       UNK  [no-entry]
+  drop 欲しい（ほしい） 形容詞/非自立可能 N5 [N5-below-threshold(N5)]
+  (37µs)
+
+SRC お前さんらもパーツ目当てか。あいにくじやが
+  PICK ・パーツ（ぱーつ）零件，工件                                   UNK
+  PICK ・目当て（めあて）目標，向著…                                  UNK
+  PICK ・あいにく（あいにく）不湊巧, 不幸                               N3  [redirect→生憎]
+  (92µs)
+
+SRC お前さんらもパーツ目当てか。あいにくじゃが、「ツール·ド·インフェル」」が終わるまでは何も売ってやれんな。
+  PICK ・パーツ（ぱーつ）零件，工件                                   UNK
+  PICK ・目当て（めあて）目標，向著…                                  UNK
+  PICK ・ツール（つーる）工具，用具，器具，刀具                             UNK
+  PICK ・あいにく（あいにく）不湊巧, 不幸                               N3  [redirect→生憎]
+  PICK ・ド（ど）片假名音节ド ，对应平假名为ど                             N3
+  PICK ・インフェル※（いんふぇる）                                   UNK  [no-entry]
+  drop 終わる（おわる） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop 売っ（うっ） 動詞/一般 N5 [N5-below-threshold(N5)]
+  drop やれ（やれ） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  (130µs)
+
+SRC は
+  (2µs)
+
+SRC はあ?そりや、どういうこったよ?
+  PICK ・そり（そり）雪橇                                        UNK  [redirect→橇]
+  PICK ・どういう（どういう）哪樣的，怎樣的，什麼樣的                          UNK
+  PICK ・こっ※（こっ）                                         UNK  [no-entry]
+  (51µs)
+
+SRC 今朝、若い衆が数人連れだって来
+  PICK ・若い衆※（わかいしゅ）                                     UNK  [no-entry]
+  PICK ・連れだっ※（つれだっ）                                     UNK  [no-entry]
+  drop 今朝（けさ） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop 来（き） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  (35µs)
+
+SRC 今朝、若い衆が数人連れだって来てのお、うちの在庫を全部買い占めていきおった。
+  PICK ・在庫（ざいこ）库存                                       N1
+  PICK ・おっ（おっ）需要，必要                                     N3  [via 居る redirect→いる]
+  PICK ・若い衆※（わかいしゅ）                                     UNK  [no-entry]
+  PICK ・連れだっ※（つれだっ）                                     UNK  [no-entry]
+  PICK ・買い占め※（かいしめ）                                     UNK  [no-entry]
+  drop 今朝（けさ） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop 来（き） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop 全部（ぜんぶ） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop いき（いき） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  (99µs)
+
+SRC はあー -!?
+  (5µs)
+
+SRC わしもそれとなく、あんたらだけのモンじゃないぞと注意はしたんじゃが...
+  PICK ・なく（なく）（后接于部分词构成イ形容詞，表示拥有某种特质）                   UNK
+  PICK ・注意（ちゅうい）關注留意                                    N4
+  PICK ・モン※（もん）                                         UNK  [no-entry]
+  drop ない（ない） 形容詞/非自立可能 UNK [dup]
+  drop し（し） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  (78µs)
+
+SRC リーダーらしきシリオンのおなごは、話してどうにかなりそうな感じでもなかったからのう。それに一応、相場よりはるかに高い額を。
+  PICK ・リーダー（りーだー）领导者，指导者，领头人                           UNK
+  PICK ・なかっ（なかっ）（后接于部分词构成イ形容詞，表示拥有某种特质）                 UNK
+  PICK ・相場※（そうば）市價，行情                                   N1  [polyphone]
+  PICK ・はるか（はるか）（空間上）遙遠的，遠方的                            N1  [redirect→遥か]
+  PICK ・一応（いちおう）只想確認一下                                  N2
+  PICK ・おなご（おなご）女孩                                      N3  [redirect→女子]
+  PICK ・感じ（かんじ）感觉                                       N3
+  PICK ・額※（がく）额板                                        N3  [polyphone]
+  PICK ・シリオン※（しりおん）                                     UNK  [no-entry]
+  drop 話し（はなし） 動詞/一般 N5 [N5-below-threshold(N5)]
+  drop どう（どう） 副詞 N5 [N5-below-threshold(N5)]
+  drop なり（なり） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop 高い（たかい） 形容詞/一般 N5 [N5-below-threshold(N5)]
+  (238µs)
+
+SRC リーダーらしきシリオンのおなごは、話してどうにかなりそうな感じでもなかったからのう。それに一応、相場よりはるかに高い額を提示してきおったし...
+  PICK ・リーダー（りーだー）领导者，指导者，领头人                           UNK
+  PICK ・なかっ（なかっ）（后接于部分词构成イ形容詞，表示拥有某种特质）                 UNK
+  PICK ・相場※（そうば）市價，行情                                   N1  [polyphone]
+  PICK ・はるか（はるか）（空間上）遙遠的，遠方的                            N1  [redirect→遥か]
+  PICK ・提示（ていじ）出示，展示                                    N1
+  PICK ・一応（いちおう）只想確認一下                                  N2
+  PICK ・おなご（おなご）女孩                                      N3  [redirect→女子]
+  PICK ・感じ（かんじ）感觉                                       N3
+  PICK ・額※（がく）额板                                        N3  [polyphone]
+  PICK ・おっ（おっ）需要，必要                                     N3  [via 居る redirect→いる]
+  drop シリオン（しりおん） 名詞/普通名詞 UNK [cap]
+  drop 話し（はなし） 動詞/一般 N5 [N5-below-threshold(N5)]
+  drop どう（どう） 副詞 N5 [N5-below-threshold(N5)]
+  drop なり（なり） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop 高い（たかい） 形容詞/一般 N5 [N5-below-threshold(N5)]
+  drop し（し） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop き（き） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  (123µs)
+
+SRC そうそう、連中「カリュドーンの子」とか名乗っておったぞ。挑戦者の資格が手に入ったから、しつかり準備しておきたいんじゃと。
+  PICK ・挑戦者（ちょうせんしゃ）挑戰者                                 UNK
+  PICK ・おき（おき）除外                                        UNK
+  PICK ・連中※（れんちゅう）一帮（人），一队人                             N1  [polyphone]
+  PICK ・資格（しかく）资格，身分                                    N1
+  PICK ・おっ（おっ）需要，必要                                     N3  [via 居る redirect→いる]
+  PICK ・子※（こ）                                           N4  [polyphone|no-gloss]
+  PICK ・準備（じゅんび）準備，提前做好的安排、籌備                           N4
+  PICK ・カリュドーン※（かりゅどーん）                                 UNK  [no-entry]
+  PICK ・名乗っ※（なのっ）                                       UNK  [no-entry]
+  PICK ・しつかり※（しつかり）                                     UNK  [no-entry]
+  drop 手（て） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop 入っ（はいっ） 動詞/一般 N5 [N5-below-threshold(N5)]
+  drop し（し） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  (198µs)
+
+SRC ヘえ~、うちってシリオンの女の子もいたんだね?それとも、実は内緒にしてるだけ?ヘルバかな?アルボル?それともラテレム
+  PICK ・内緒（ないしょ）秘密                                      UNK
+  PICK ・実※（じつ）真實，事實                                     N3  [polyphone]
+  PICK ・シリオン※（しりおん）                                     UNK  [no-entry]
+  PICK ・ヘルバ※（へるば）                                       UNK  [no-entry]
+  PICK ・アルボル※（あるぼる）                                     UNK  [no-entry]
+  PICK ・ラテレム※（らてれむ）                                     UNK  [no-entry]
+  drop 女の子（おんなのこ） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop い（い） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop し（し） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  (111µs)
+
+SRC バーニス、問題はそこじゃありませんことよ.
+  PICK ・バーニス※（ばーにす）                                     UNK  [proper|no-entry]
+  drop 問題（もんだい） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop あり（あり） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  (27µs)
+
+SRC バーニス、問題はそこじゃありませんことよ。私たちの名を騙る不届き者が、このパーツを買い占めたってことですわ!
+  PICK ・不届き（ふとどき）无礼，粗鄙，不讲理                              UNK
+  PICK ・パーツ（ぱーつ）零件，工件                                   UNK
+  PICK ・名※（な）                                           N3  [polyphone|no-entry]
+  PICK ・バーニス※（ばーにす）                                     UNK  [proper|no-entry]
+  PICK ・騙る※（かたる）                                        UNK  [no-entry]
+  PICK ・買い占め※（かいしめ）                                     UNK  [no-entry]
+  drop 問題（もんだい） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop あり（あり） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop この（この） 連体詞 N5 [N5-below-threshold(N5)]
+  (82µs)
+
+SRC はあ?なんじゃと?
+  (6µs)
+
+SRC オレ様たちが正真正銘、カリュドーンの子だ!うちのメンバーに、じいさんとこに来たような連ゃ
+  PICK ・正真正銘（しょうしんしょうめい）千真萬確, 貨真價實                      UNK
+  PICK ・じい（じい）祖父，父親或母親的父親                               UNK  [redirect→祖父]
+  PICK ・とこ（とこ）土炕上用作座位的高約30公分的高臺                         UNK  [redirect→床]
+  PICK ・連※（れん）定型詩中分行書寫的每一行                              UNK  [polyphone]
+  PICK ・メンバー（めんばー）成員                                    N3
+  PICK ・子※（こ）                                           N4  [polyphone|no-gloss]
+  PICK ・カリュドーン※（かりゅどーん）                                 UNK  [no-entry]
+  drop 来（き） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  (168µs)
+
+SRC オレ様たちが正真正銘、カリュドーンの子だ!うちのメンバーに、じいさんとこに来たような連中はいねえ。
+  PICK ・正真正銘（しょうしんしょうめい）千真萬確, 貨真價實                      UNK
+  PICK ・じい（じい）祖父，父親或母親的父親                               UNK  [redirect→祖父]
+  PICK ・とこ（とこ）土炕上用作座位的高約30公分的高臺                         UNK  [redirect→床]
+  PICK ・連中※（れんちゅう）一帮（人），一队人                             N1  [polyphone]
+  PICK ・メンバー（めんばー）成員                                    N3
+  PICK ・子※（こ）                                           N4  [polyphone|no-gloss]
+  PICK ・カリュドーン※（かりゅどーん）                                 UNK  [no-entry]
+  drop 来（き） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop い（い） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  (84µs)
+
+SRC 憎たらしい ...!私たちがパーツを買えないようにしたうえ、うち·
+  PICK ・憎たらしい（にくたらしい）可憎的，令人讨厌的。～さ，～げ                    UNK
+  PICK ・パーツ（ぱーつ）零件，工件                                   UNK
+  drop 買え（かえ） 動詞/一般 N5 [N5-below-threshold(N5)]
+  drop し（し） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  (65µs)
+
+SRC 憎たらしい ...!私たちがパーツを買えないようにしたうえ、うちの評判にもドロを塗ったくったわけですわね!なかなか計算ができるヤツの仕業でしてよ!
+  PICK ・憎たらしい（にくたらしい）可憎的，令人讨厌的。～さ，～げ                    UNK
+  PICK ・パーツ（ぱーつ）零件，工件                                   UNK
+  PICK ・仕業※（しわざ）所作所为，干的事                                UNK  [polyphone]
+  PICK ・ヤツ※（やつ）                                         N1  [no-entry]
+  PICK ・評判（ひょうばん）名聲                                     N3
+  PICK ・ドロ※（どろ）                                         N3  [no-entry]
+  PICK ・計算（けいさん）計算；核算數目                                 N3
+  PICK ・なかなか（なかなか）非常，相当                                 N4
+  PICK ・塗ったくっ※（ぬったくっ）                                   UNK  [no-entry]
+  drop 買え（かえ） 動詞/一般 N5 [N5-below-threshold(N5)]
+  drop し（し） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop できる（できる） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  (205µs)
+
+SRC いやあ...実はわしも、今朝の
+  PICK ・実※（じつ）真實，事實                                     N3  [polyphone]
+  drop 今朝（けさ） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  (24µs)
+
+SRC いやあ...実はわしも、今朝のことはモヤモヤしとったんじゃよ。お前さんたちがあの連中を改にさせたいつちゅうなら、特に止めはせんぞい!
+  PICK ・モヤモヤ（もやもや）雾蒙蒙地，灰蒙蒙地                             UNK  [redirect→もやもや]
+  PICK ・止め※（とめ）停止                                       UNK  [polyphone]
+  PICK ・連中※（れんちゅう）一帮（人），一队人                             N1  [polyphone]
+  PICK ・実※（じつ）真實，事實                                     N3  [polyphone]
+  PICK ・特に（とくに）特别，尤其                                    N4
+  PICK ・改※（あらため）                                        UNK  [polyphone|no-entry]
+  drop 今朝（けさ） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop し（し） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop あの（あの） 連体詞 N5 [N5-below-threshold(N5)]
+  drop さ（さ） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop せ（せ） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  (181µs)
+
+SRC まあ...わしが告げロしたことは黙っててほしいがのう...
+  PICK ・ロ（ろ）片假名音节ロ ，对应平假名为ろ 。在五十音中排第 43 位，位于ラ行オ段 (ra-gyō o-dan，“ra 行 o 段”) UNK
+  PICK ・告げ（つげ）告诉，告知                                     N1
+  PICK ・まあ（まあ）还凑和，还算可以                                  N3
+  PICK ・黙っ（だまっ）沉默，不作声                                   N3
+  drop し（し） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop ほしい（ほしい） 形容詞/非自立可能 N5 [N5-below-threshold(N5)]
+  (136µs)
+
+SRC じいさん、そいつらはどこへ向かった?
+  PICK ・じい（じい）祖父，父親或母親的父親                               UNK  [redirect→祖父]
+  PICK ・向かっ（むかっ）面对，朝向                                   N4
+  (46µs)
+
+SRC ああ、こ
+  PICK ・こ（こ）门，户                                         UNK  [redirect→戸]
+  (14µs)
+
+SRC ああ、ここの品だけじや足りなかったみたいでのう。ホロウ深部の「廃車墓地」に、まだ出荷されてないパーツがあるらしい。すぐにそこへ出発したよ。
+  PICK ・出荷（しゅっか）?他サ 1. 装运，发货                            UNK
+  PICK ・パーツ（ぱーつ）零件，工件                                   UNK
+  PICK ・墓地（ぼち）墓地，墳地                                     N1
+  PICK ・すぐ（すぐ）立刻，马上                                     N1
+  PICK ・品※（しな）                                          N3  [polyphone|no-entry]
+  PICK ・足り（たり）足够                                        N4
+  PICK ・出発（しゅっぱつ）出發                                     N4
+  PICK ・ホロウ※（ほろう）                                       UNK  [no-entry]
+  PICK ・深部※（しんぶ）                                        UNK  [no-entry]
+  PICK ・廃車※（はいしゃ）                                       UNK  [no-entry]
+  drop まだ（まだ） 副詞 N5 [N5-below-threshold(N5)]
+  drop さ（さ） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop ある（ある） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop し（し） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  (219µs)
+
+SRC 彼女たちを止めないと!
+  PICK ・止め※（とめ）停止                                       N4  [polyphone]
+  (44µs)
+
+SRC おうよ、プロキシ。急。
+  PICK ・急（きゅう）迅速的，快的                                    N4
+  PICK ・プロキシ※（ぷろきし）                                     UNK  [no-entry]
+  (34µs)
+
+SRC おうよ、プロキシ。急ごうぜ!
+  PICK ・急ごう（いそごう）抓紧，赶紧，赶快                               N4
+  PICK ・プロキシ※（ぷろきし）                                     UNK  [no-entry]
+  (39µs)
+
+SRC CHAATTACK
+00:02:29
+LBRB
+A を押しでキヤンセル
+  PICK ・CHAATTACK※（chaattack）                           UNK  [no-entry]
+  PICK ・LBRB※（lbrb）                                     UNK  [no-entry]
+  PICK ・A※（あーる）                                         UNK  [polyphone|no-entry]
+  PICK ・押し※（おし）                                         UNK  [no-entry]
+  PICK ・キヤンセル※（きやんせる）                                   UNK  [no-entry]
+  (36µs)
+
+SRC わあ!パィ
+  PICK ・パィ※（ぱぃ）                                         UNK  [no-entry]
+  (6µs)
+
+SRC わあ!パイパー、本当にマシンたちを届けてくれたんだね!
+  PICK ・マシン（ましん）机器                                      UNK
+  PICK ・届け（とどけ）他下一 1. (文件等)送到                           N4
+  PICK ・くれ※（くれ）                                         N4  [no-entry]
+  PICK ・パイパー※（ぱいぱー）                                     UNK  [proper|no-entry]
+  drop 本当（ほんとう） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  (86µs)
+
+SRC あったりまえだろ~プロキシからのお呼びとありや、1分だって待たせるわけにはいかないぜい。マシンは揃ってる、すく
+  PICK ・あり（あり）有る 的名詞化: 有，存在                             UNK  [redirect→有り]
+  PICK ・マシン（ましん）机器                                      UNK
+  PICK ・すく（すく）(肚子)空                                     UNK
+  PICK ・あったりまえ※（あったりまえ）                                 N2  [no-entry]
+  PICK ・揃っ（そろっ）到齐，齐全                                    N2
+  PICK ・分※（ふん）                                          N3  [polyphone|no-entry]
+  PICK ・プロキシ※（ぷろきし）                                     UNK  [no-entry]
+  drop 呼び（よび） 動詞/一般 N5 [N5-below-threshold(N5)]
+  drop 待た（また） 動詞/一般 N5 [N5-below-threshold(N5)]
+  drop いか（いか） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  (147µs)
+
+SRC あったりまえだろ~プロキシからのお呼びとありや、1分だって待たせるわけにはいかないぜい。マシンは揃ってる、すぐに出るぞ~
+  PICK ・あり（あり）有る 的名詞化: 有，存在                             UNK  [redirect→有り]
+  PICK ・マシン（ましん）机器                                      UNK
+  PICK ・すぐ（すぐ）立刻，马上                                     N1
+  PICK ・あったりまえ※（あったりまえ）                                 N2  [no-entry]
+  PICK ・揃っ（そろっ）到齐，齐全                                    N2
+  PICK ・分※（ふん）                                          N3  [polyphone|no-entry]
+  PICK ・プロキシ※（ぷろきし）                                     UNK  [no-entry]
+  drop 呼び（よび） 動詞/一般 N5 [N5-below-threshold(N5)]
+  drop 待た（また） 動詞/一般 N5 [N5-below-threshold(N5)]
+  drop いか（いか） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop 出る（でる） 動詞/一般 N5 [N5-below-threshold(N5)]
+  (83µs)
+
+SRC サンキュ、パイパー!み
+  PICK ・み（み）簸箕                                          UNK
+  PICK ・サンキュ（さんきゅ）謝謝                                    N1  [via サンキュー]
+  PICK ・パイパー※（ぱいぱー）                                     UNK  [proper|no-entry]
+  (82µs)
+
+SRC サンキュ、パイパー!みんな、急ごつか!
+  PICK ・サンキュ（さんきゅ）謝謝                                    N1  [via サンキュー]
+  PICK ・急ご（いそご）抓紧，赶紧，赶快                                 N4
+  PICK ・パイパー※（ぱいぱー）                                     UNK  [proper|no-entry]
+  drop みんな（みんな） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  (33µs)
+
+SRC おい待てっての、バーニス!オマエー人で先走んなよ!
+  PICK ・先走ん（さきばしん）貿然行事，冒失                               UNK
+  PICK ・バーニス※（ばーにす）                                     UNK  [proper|no-entry]
+  PICK ・オマエー※（おまえー）                                     UNK  [no-entry]
+  drop 待て（まて） 動詞/一般 N5 [N5-below-threshold(N5)]
+  (54µs)
+
+SRC やれやれ、若者はやる気満々でいいな~
+  PICK ・若者（わかもの）年輕人                                     UNK
+  PICK ・やる気（やるき）干劲                                      UNK
+  drop いい（いい） 形容詞/非自立可能 N5 [N5-below-threshold(N5)]
+  (73µs)
+
+SRC プロキシ、乗れ!
+  PICK ・プロキシ※（ぷろきし）                                     UNK  [no-entry]
+  drop 乗れ（のれ） 動詞/一般 N5 [N5-below-threshold(N5)]
+  (14µs)
+
+SRC プロキシ、乗れ!オレらも出発すっぞ!
+  PICK ・出発（しゅっぱつ）出發                                     N4
+  PICK ・プロキシ※（ぷろきし）                                     UNK  [no-entry]
+  PICK ・すっ※（すっ）                                         UNK  [no-entry]
+  drop 乗れ（のれ） 動詞/一般 N5 [N5-below-threshold(N5)]
+  (28µs)
+
+SRC こつちが先に着いたね!
+  drop 先（さき） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop 着い（つい） 動詞/一般 N5 [N5-below-threshold(N5)]
+  (13µs)
+
+SRC フフ...一発わからせて
+  drop わから（わから） 動詞/一般 N5 [N5-below-threshold(N5)]
+  (12µs)
+
+SRC 終わりでもよかつたの...
+  PICK ・かつ（かつ）克服，克制                                     N1
+  PICK ・終わり（おわり）结束，终了，结尾                                N4
+  (78µs)
+
+SRC でもねーー
+  (6µs)
+
+SRC 捕食者の 本能ってやつ ...?
+  PICK ・捕食者（ほしょくしゃ）捕食者                                  UNK
+  PICK ・本能（ほんのう）本能                                      N1
+  PICK ・やつ（やつ）八，八個                                      N1  [redirect→八つ]
+  (68µs)
+
+SRC はあ ~... ふわふわで~
+  PICK ・ふわふわ（ふわふわ）柔软地                                   N2
+  (33µs)
+
+SRC あつたかい ...!
+  drop あつ（あつ） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  (10µs)
+
+SRC 自分ごと燃やして ...!
+  PICK ・燃やし（もやし）烧，燃烧                                    N2
+  drop 自分（じぶん） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  (41µs)
+
+SRC ネコちゃん!
+  drop ネコ（ねこ） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  (8µs)
+
+SRC CHANA 1TA
+00:01:59
+LBRB
+A を押して土ャンセル
+  PICK ・土※（土）                                           N3  [polyphone|no-entry]
+  PICK ・CHANA※（chana）                                   UNK  [no-entry]
+  PICK ・TA※（てぃーえー）                                      UNK  [no-entry]
+  PICK ・LBRB※（lbrb）                                     UNK  [no-entry]
+  PICK ・A※（あーる）                                         UNK  [polyphone|no-entry]
+  PICK ・ンセル※（んせる）                                       UNK  [no-entry]
+  drop 押し（おし） 動詞/一般 N5 [N5-below-threshold(N5)]
+  (42µs)
+
+SRC CHANATTACK
+00:02:04
+LBRB
+A を押して土ャンセル
+  PICK ・土※（土）                                           N3  [polyphone|no-entry]
+  PICK ・CHANATTACK※（chanattack）                         UNK  [no-entry]
+  PICK ・LBRB※（lbrb）                                     UNK  [no-entry]
+  PICK ・A※（あーる）                                         UNK  [polyphone|no-entry]
+  PICK ・ンセル※（んせる）                                       UNK  [no-entry]
+  drop 押し（おし） 動詞/一般 N5 [N5-below-threshold(N5)]
+  (35µs)
+
+SRC 分かった、ここまでにしよう。負けを認めるよ。
+  PICK ・負け※（まけ）                                         N3  [no-entry]
+  PICK ・認める※（みとめる）接受，承认，认可                              N3  [polyphone]
+  drop 分かっ（わかっ） 動詞/一般 N5 [N5-below-threshold(N5)]
+  drop しよう（しよう） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  (63µs)
+
+SRC 負けを認める?それはどういう意味ですの?きちんと説明していただ
+  PICK ・どういう（どういう）哪樣的，怎樣的，什麼樣的                          UNK
+  PICK ・負け※（まけ）                                         N3  [no-entry]
+  PICK ・認める※（みとめる）接受，承认，认可                              N3  [polyphone]
+  PICK ・きちんと（きちんと）整齊地，井然地                               N3
+  PICK ・説明（せつめい）說明                                      N4
+  drop 意味（いみ） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop し（し） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop い（い） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  (115µs)
+
+SRC 負けを認める?それはどういう意味ですの?きちんと説明していただきますわよ!
+  PICK ・どういう（どういう）哪樣的，怎樣的，什麼樣的                          UNK
+  PICK ・負け※（まけ）                                         N3  [no-entry]
+  PICK ・認める※（みとめる）接受，承认，认可                              N3  [polyphone]
+  PICK ・きちんと（きちんと）整齊地，井然地                               N3
+  PICK ・説明（せつめい）說明                                      N4
+  PICK ・いただき（いただき）頂(在头上)，戴                              N4  [redirect→頂く]
+  drop 意味（いみ） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop し（し） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  (86µs)
+
+SRC 「工場で買い占めたパーツは全部返しと
+  PICK ・パーツ（ぱーつ）零件，工件                                   UNK
+  PICK ・返し※（かえし）退还，还给                                   UNK  [polyphone]
+  PICK ・工場※（こうじょう）                                      N4  [polyphone|no-entry]
+  PICK ・買い占め※（かいしめ）                                     UNK  [no-entry]
+  drop 全部（ぜんぶ） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  (61µs)
+
+SRC 「工場で買い占めたパーツは全部返しとく。廃車墓地で手に入れた分も諦める。だから今日のことはお互いノーカンで」ってこと。
+  PICK ・パーツ（ぱーつ）零件，工件                                   UNK
+  PICK ・墓地（ぼち）墓地，墳地                                     N1
+  PICK ・分※（ぶん）                                          N3  [polyphone|no-entry]
+  PICK ・諦める（あきらめる）放弃，死心                                 N3
+  PICK ・互い（たがい）双方                                       N3
+  PICK ・工場※（こうじょう）                                      N4  [polyphone|no-entry]
+  PICK ・買い占め※（かいしめ）                                     UNK  [no-entry]
+  PICK ・廃車※（はいしゃ）                                       UNK  [no-entry]
+  PICK ・ノーカン※（のーかん）                                     UNK  [no-entry]
+  drop 全部（ぜんぶ） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop 返し（かえし） 動詞/一般 N5 [N5-below-threshold(N5)]
+  drop 手（て） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop 入れ（いれ） 動詞/一般 N5 [N5-below-threshold(N5)]
+  drop 今日（きょう） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  (130µs)
+
+SRC ええ...今日のこと、なかったことにしちゃうの?
+  PICK ・なかっ（なかっ）（后接于部分词构成イ形容詞，表示拥有某种特质）                 UNK
+  drop 今日（きょう） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop し（し） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  (31µs)
+
+SRC そんなに難しいこと?あんたたちが工場に行ったのも、私たちがパーツを買い占めてスグだったみたいだし...おたくの悪評
+  PICK ・パーツ（ぱーつ）零件，工件                                   UNK
+  PICK ・悪評（あくひょう）不好的评价，批评，不好的名声                         UNK
+  PICK ・スグ※（すぐ）                                         N1  [no-entry]
+  PICK ・そんな（そんな）那樣的，那種的                                 N4
+  PICK ・工場※（こうじょう）                                      N4  [polyphone|no-entry]
+  PICK ・買い占め※（かいしめ）                                     UNK  [no-entry]
+  drop 難しい（むずかしい） 形容詞/一般 N5 [N5-below-threshold(N5)]
+  drop 行っ（いっ） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  (90µs)
+
+SRC そんなに難しいこと?あんたたちが工場に行ったのも、私たちがパーツを買い占めてスグだったみたいだし...おたくの悪評が広まるのも未然に防げたでしょ。
+  PICK ・パーツ（ぱーつ）零件，工件                                   UNK
+  PICK ・悪評（あくひょう）不好的评价，批评，不好的名声                         UNK
+  PICK ・未然（みぜん）事情還未發生的狀態                                UNK
+  PICK ・スグ※（すぐ）                                         N1  [no-entry]
+  PICK ・広まる（ひろまる）传播，扩散                                  N1
+  PICK ・防げ（ふせげ）防禦，捍衛                                    N3  [via 防ぐ]
+  PICK ・そんな（そんな）那樣的，那種的                                 N4
+  PICK ・工場※（こうじょう）                                      N4  [polyphone|no-entry]
+  PICK ・買い占め※（かいしめ）                                     UNK  [no-entry]
+  drop 難しい（むずかしい） 形容詞/一般 N5 [N5-below-threshold(N5)]
+  drop 行っ（いっ） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  (150µs)
+
+SRC 私がしくじったって雇”
+  PICK ・しくじっ（しくじっ）搞坏                                    N1
+  PICK ・雇※（やとい）                                         UNK  [no-entry]
+  (45µs)
+
+SRC 私がしくじったって雇い主が知ったら、こっちも立場ないからね。仕事はきっちり終わったって報告する。そっちにとってもいいことだと思うけど。
+  PICK ・雇い主（やといぬし）雇主                                    UNK
+  PICK ・ない（ない）（后接于部分词构成イ形容詞，表示拥有某种特质）                   UNK
+  PICK ・しくじっ（しくじっ）搞坏                                    N1
+  PICK ・きっちり（きっちり）准时                                    N1
+  PICK ・立場※（たちば）                                        N3  [no-entry]
+  PICK ・報告（ほうこく）报告，告知                                   N3
+  PICK ・思う（おもう）想，认为                                     N4
+  drop 知っ（しっ） 動詞/一般 N5 [N5-below-threshold(N5)]
+  drop 仕事（しごと） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop 終わっ（おわっ） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop する（する） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop とっ（とっ） 動詞/一般 N5 [N5-below-threshold(N5)]
+  drop いい（いい） 形容詞/非自立可能 N5 [N5-below-threshold(N5)]
+  (174µs)
+
+SRC ん ~... 本当に、なかったことにしなきゃだめ?
+  PICK ・なかっ（なかっ）（后接于部分词构成イ形容詞，表示拥有某种特质）                 UNK
+  PICK ・だめ（だめ）不好的狀態                                     N4  [redirect→駄目]
+  drop 本当（ほんとう） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop し（し） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  (56µs)
+
+SRC ちょっと、こっちを試すにも限度ってのがあるよ。これだけ譲歩させて、まだ不満なのか
+  PICK ・譲歩（じょうほ）让步                                      N1
+  PICK ・限度（げんど）一定的范圍；規定的最高或最低的數量或程度                     N2
+  PICK ・試す（ためす）嘗試，試驗                                    N3
+  PICK ・不満（ふまん）不滿的，不滿意的                                 N3
+  drop ちょっと（ちょっと） 副詞 N5 [N5-below-threshold(N5)]
+  drop ある（ある） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop さ（さ） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop まだ（まだ） 副詞 N5 [N5-below-threshold(N5)]
+  (141µs)
+
+SRC でも...でも...さつきはあんなに楽しく遊·
+  PICK ・さつき（さつき）陰曆五月                                    UNK  [via 五月]
+  PICK ・あんな※（あんな）                                       N4  [no-entry]
+  PICK ・遊※（ゆう）                                          UNK  [polyphone|no-entry]
+  drop 楽しく（たのしく） 形容詞/一般 N5 [N5-below-threshold(N5)]
+  (62µs)
+
+SRC でも...でも...さっきはあんなに楽しく遊んだじゃん !?それもなかったことにしちゃうの?
+  PICK ・なかっ（なかっ）（后接于部分词构成イ形容詞，表示拥有某种特质）                 UNK
+  PICK ・さっき（さっき）刚才，方才                                   N4
+  PICK ・あんな※（あんな）                                       N4  [no-entry]
+  drop 楽しく（たのしく） 形容詞/一般 N5 [N5-below-threshold(N5)]
+  drop 遊ん（あそん） 動詞/一般 N5 [N5-below-threshold(N5)]
+  drop し（し） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  (73µs)
+
+SRC え...はあ?
+  (4µs)
+
+SRC ネコちゃん。君のこと、とっても腕が立
+  PICK ・腕※（うで）                                          N4  [polyphone|no-entry]
+  PICK ・とっても※（とっても）                                     UNK  [no-entry]
+  drop ネコ（ねこ） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop 立（たち） 動詞/一般 N5 [N5-below-threshold(N5)]
+  (26µs)
+
+SRC ネコちゃん。君のこと、とっても腕が立つなあって思ってたの!こんな強くてキュートなネコのシリオン、私初めて!
+  PICK ・腕※（うで）                                          N4  [polyphone|no-entry]
+  PICK ・思っ（おもっ）想，认为                                     N4
+  PICK ・とっても※（とっても）                                     UNK  [no-entry]
+  PICK ・キュート※（きゅーと）                                     UNK  [no-entry]
+  PICK ・シリオン※（しりおん）                                     UNK  [no-entry]
+  drop ネコ（ねこ） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop 立つ（たつ） 動詞/一般 N5 [N5-below-threshold(N5)]
+  drop こんな（こんな） 連体詞 N5 [N5-below-threshold(N5)]
+  drop 強く（つよく） 形容詞/一般 N5 [N5-below-threshold(N5)]
+  drop ネコ（ねこ） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop 初めて（はじめて） 副詞 N5 [N5-below-threshold(N5)]
+  (81µs)
+
+SRC な...なにを言ってるの?あなた ...?
+  drop 言っ（いっ） 動詞/一般 N5 [N5-below-threshold(N5)]
+  (13µs)
+
+SRC だって本当のことだもん!それにしても、あの噂は本当だったんだねえ。
+  PICK ・噂（うわさ）流言，传言                                     N3
+  drop 本当（ほんとう） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop し（し） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop あの（あの） 連体詞 N5 [N5-below-threshold(N5)]
+  drop 本当（ほんとう） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  (54µs)
+
+SRC だって本当のことだもん!それにしても、あの噂は本当だったんだねえ。ネコのシリオンは、ご主人様に懐かないって。
+  PICK ・主人（しゅじん）自己的丈夫（使用ご主人則是稱呼其他人的丈夫）                  UNK
+  PICK ・懐か※（なつか）拥抱                                      N1  [polyphone|redirect→抱く]
+  PICK ・噂（うわさ）流言，传言                                     N3
+  PICK ・シリオン※（しりおん）                                     UNK  [no-entry]
+  drop 本当（ほんとう） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop し（し） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop あの（あの） 連体詞 N5 [N5-below-threshold(N5)]
+  drop 本当（ほんとう） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop ネコ（ねこ） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  (104µs)
+
+SRC フン...私は、カネで動く傭兵だからね...
+  PICK ・傭兵（ようへい）僱傭兵                                     UNK
+  PICK ・動く（うごく）动，移动                                     N4
+  PICK ・フン※（ふん）                                         UNK  [proper|no-entry]
+  PICK ・カネ※（かね）                                         UNK  [no-entry]
+  (71µs)
+
+SRC それにあの雇い主、正直言つて
+  PICK ・雇い主（やといぬし）雇主                                    UNK
+  PICK ・正直※（しょうじき）誠實                                    N3  [polyphone]
+  drop あの（あの） 連体詞 N5 [N5-below-threshold(N5)]
+  drop 言つ（いつ） 動詞/一般 N5 [N5-below-threshold(N5)]
+  (49µs)
+
+SRC それにあの雇い主、正直言ってあんまり好きになれなくてね。
+  PICK ・雇い主（やといぬし）雇主                                    UNK
+  PICK ・なれ（なれ）發出聲音                                      UNK  [via なれ form_of→なる]
+  PICK ・正直※（しょうじき）誠實                                    N3  [polyphone]
+  drop あの（あの） 連体詞 N5 [N5-below-threshold(N5)]
+  drop 言っ（いっ） 動詞/一般 N5 [N5-below-threshold(N5)]
+  drop あんまり（あんまり） 副詞 N5 [N5-below-threshold(N5)]
+  drop 好き（すき） 形状詞/一般 N5 [N5-below-threshold(N5)]
+  (92µs)
+
+SRC だからって、身元までは明かせないけどさ。面倒はゴメンだし...そこは諦めても
+  PICK ・明かせ（あかせ）搞清，弄清                                   N1  [via 明かす]
+  PICK ・ゴメン（ごめん）允许，准许                                   N2  [via 御免]
+  PICK ・面倒※（めんどう）麻煩，費事                                  N3  [polyphone]
+  PICK ・諦め（あきらめ）放弃，死心                                   N3
+  PICK ・身元※（みもと）                                        UNK  [no-entry]
+  (134µs)
+
+SRC C
+だからって、身元までは明かせないけどさ。面倒はゴメンだし...そこは諦めてもらうしかないかな。
+  PICK ・ない（ない）（后接于部分词构成イ形容詞，表示拥有某种特质）                   UNK
+  PICK ・明かせ（あかせ）搞清，弄清                                   N1  [via 明かす]
+  PICK ・ゴメン（ごめん）允许，准许                                   N2  [via 御免]
+  PICK ・面倒※（めんどう）麻煩，費事                                  N3  [polyphone]
+  PICK ・諦め（あきらめ）放弃，死心                                   N3
+  PICK ・もらう（もらう）收到，得到                                   N4
+  PICK ・C※（c）                                           UNK  [no-entry]
+  PICK ・身元※（みもと）                                        UNK  [no-entry]
+  (81µs)
+
+SRC うん、大丈夫大丈夫!それは聞かないか
+  drop 大丈夫（だいじょうぶ） 形状詞/一般 N5 [N5-below-threshold(N5)]
+  drop 大丈夫（だいじょうぶ） 形状詞/一般 N5 [N5-below-threshold(N5)]
+  drop 聞か（きか） 動詞/一般 N5 [N5-below-threshold(N5)]
+  (20µs)
+
+SRC もしもし、バー=
+  PICK ・バー（ばー）杆，拉杆，棒，条                                  N1
+  (38µs)
+
+SRC もしもし、バーニス?それはあなただけで決めていいことではなくってよ!
+  PICK ・なくっ（なくっ）（后接于部分词构成イ形容詞，表示拥有某种特质）                 UNK
+  PICK ・決め（きめ）他下一 1. 决定，规定                              N4
+  PICK ・バーニス※（ばーにす）                                     UNK  [proper|no-entry]
+  drop いい（いい） 形容詞/非自立可能 N5 [N5-below-threshold(N5)]
+  (66µs)
+
+SRC ハハハ...無駄だぜルーシー。バーニスのやつ、一度こうと決めたら、テコでも動かねえからな
+  PICK ・やつ（やつ）八，八個                                      N1  [redirect→八つ]
+  PICK ・無駄（むだ）没用的，无意义的；徒劳的                              N3
+  PICK ・一度※（いちど）一次，一回                                   N4  [polyphone]
+  PICK ・こう（こう）这样，这么                                     N4
+  PICK ・決め（きめ）他下一 1. 决定，规定                              N4
+  PICK ・動か（うごか）动，移动                                     N4
+  PICK ・ルーシー※（るーしー）                                     UNK  [proper|no-entry]
+  PICK ・バーニス※（ばーにす）                                     UNK  [proper|no-entry]
+  PICK ・テコ※（てこ）                                         UNK  [no-entry]
+  (139µs)
+
+SRC ネコちゃん、今の雇い主が好きじゃないならカリュドーンの子に来ない
+  PICK ・雇い主（やといぬし）雇主                                    UNK
+  PICK ・ない（ない）（后接于部分词构成イ形容詞，表示拥有某种特质）                   UNK
+  PICK ・子※（こ）                                           N4  [polyphone|no-gloss]
+  PICK ・カリュドーン※（かりゅどーん）                                 UNK  [no-entry]
+  drop ネコ（ねこ） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop 今（いま） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop 好き（すき） 形状詞/一般 N5 [N5-below-threshold(N5)]
+  drop 来（こ） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  (56µs)
+
+SRC ふふつ...何を言い出すかと思えば。どうして自分たちは裏切られないって思うんだい?ネコの·
+  PICK ・裏切ら（うらぎら）背叛，出賣                                  N3
+  PICK ・思え（おもえ）想，认为                                     N4
+  drop 言い（いい） 動詞/一般 N5 [N5-below-threshold(N5)]
+  drop 出す（だす） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop どう（どう） 副詞 N5 [N5-below-threshold(N5)]
+  drop し（し） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop 自分（じぶん） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop 思う（おもう） 動詞/一般 N4 [dup]
+  drop ネコ（ねこ） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  (110µs)
+
+SRC ふふつ...何を言い出すかと思えば。どうして自分たちは裏切られないって思うんだい?ネコのシリオンは、この鋭い爪をなんにでも伸ばすんだよ。
+  PICK ・爪※（つめ）                                          N2  [polyphone|no-entry]
+  PICK ・裏切ら（うらぎら）背叛，出賣                                  N3
+  PICK ・鋭い※（するどい）鋒利，快                                   N3  [polyphone]
+  PICK ・伸ばす（のばす）伸开，放长                                   N3
+  PICK ・思え（おもえ）想，认为                                     N4
+  PICK ・シリオン※（しりおん）                                     UNK  [no-entry]
+  drop 言い（いい） 動詞/一般 N5 [N5-below-threshold(N5)]
+  drop 出す（だす） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop どう（どう） 副詞 N5 [N5-below-threshold(N5)]
+  drop し（し） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop 自分（じぶん） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop 思う（おもう） 動詞/一般 N4 [dup]
+  drop ネコ（ねこ） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop この（この） 連体詞 N5 [N5-below-threshold(N5)]
+  (140µs)
+
+SRC ネ
+  (2µs)
+
+SRC ネコちゃんは一番強い人をパートナーに選ぶんでしょ?安心して!私たちカリュドーンの子は、ゼッタイそんな存在になっちゃうから!
+  PICK ・パートナー（ぱーとなー）同伙，伙伴                               UNK
+  PICK ・ゼッタイ（ぜったい）绝对                                    N3  [via 絶対]
+  PICK ・存在（そんざい）存在                                      N3
+  PICK ・選ぶ（えらぶ）挑，選，選擇，挑選                                N4
+  PICK ・安心（あんしん）不擔憂                                     N4
+  PICK ・子※（こ）                                           N4  [polyphone|no-gloss]
+  PICK ・そんな（そんな）那樣的，那種的                                 N4
+  PICK ・カリュドーン※（かりゅどーん）                                 UNK  [no-entry]
+  drop ネコ（ねこ） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop 一番（いちばん） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop 強い（つよい） 形容詞/一般 N5 [N5-below-threshold(N5)]
+  drop 人（ひと） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop し（し） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop なっ（なっ） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  (196µs)
+
+SRC なら、あなたたちが最強になった後でもう一度声をかけて。
+  PICK ・最強（さいきょう）最強，最強大                                 UNK
+  PICK ・かけ（かけ）悬，挂                                       UNK  [redirect→掛ける]
+  PICK ・一度※（いちど）一次，一回                                   N4  [polyphone]
+  drop なっ（なっ） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop 後（あと） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop もう（もう） 副詞 N5 [N5-below-threshold(N5)]
+  drop 声（こえ） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  (100µs)
+
+SRC それと、さっきから人のこと「ネコちゃん、ネコちゃん」って...私にはプルクラって名前があるの!
+  PICK ・さっき（さっき）刚才，方才                                   N4
+  PICK ・プルクラ※（ぷるくら）                                     UNK  [no-entry]
+  drop 人（ひと） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop ネコ（ねこ） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop ネコ（ねこ） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop 名前（なまえ） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop ある（ある） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  (52µs)
+
+SRC オッケー、プルクラちゃん!また一緒に遊ぼうね!
+  PICK ・オッケー※（おっけー）                                     N1  [no-entry]
+  PICK ・プルクラ※（ぷるくら）                                     UNK  [no-entry]
+  drop また（また） 接続詞 N5 [N5-below-threshold(N5)]
+  drop 一緒（いっしょ） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop 遊ぼう（あそぼう） 動詞/一般 N5 [N5-below-threshold(N5)]
+  (27µs)
+
+SRC あなたは加減ってものを知らないから、イヤ。
+  PICK ・加減（かげん）名?他サ 1. 加和减，加或减                          N3
+  drop 知ら（しら） 動詞/一般 N5 [N5-below-threshold(N5)]
+  drop イヤ（いや） 形状詞/一般 N5 [N5-below-threshold(N5)]
+  (49µs)
+
+SRC でもまあ、あったかいのは嫌いじゃない。
+  PICK ・あったかい（あったかい）暖和的，溫和的                             UNK
+  PICK ・ない（ない）（后接于部分词构成イ形容詞，表示拥有某种特质）                   UNK
+  PICK ・まあ（まあ）还凑和，还算可以                                  N3
+  drop 嫌い（きらい） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  (61µs)
+
+SRC お腹いつぱい ~!ひと仕事したあとの晩御飯は、いつだって最高においしいね。
+  PICK ・最高（さいこう）頂級，至上，最好                                N3
+  PICK ・いつぱい（いつぱい）許多                                    N4  [via 一杯]
+  drop お腹（おなか） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop ひと（ひと） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop 仕事（しごと） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop し（し） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop あと（あと） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop 晩御飯（ばんごはん） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop おいしい（おいしい） 形容詞/一般 N5 [N5-below-threshold(N5)]
+  (104µs)
+
+SRC パイパーって料理うまいんだね。よくわかんないお肉で作ったブリトーとか、串焼きとか...食べ始めたら止まらなかったよ!
+  PICK ・うまい（うまい）上手い，巧い： 熟练的，擅长的                         UNK
+  PICK ・串焼き（くしやき）串燒                                     UNK
+  PICK ・始め（はじめ）開始                                       N4
+  PICK ・パイパー※（ぱいぱー）                                     UNK  [proper|no-entry]
+  PICK ・ブリトー※（ぶりとー）                                     UNK  [no-entry]
+  drop 料理（りょうり） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop よく（よく） 副詞 N5 [N5-below-threshold(N5)]
+  drop わかん（わかん） 動詞/一般 N5 [N5-below-threshold(N5)]
+  drop 肉（にく） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop 作っ（つくっ） 動詞/一般 N5 [N5-below-threshold(N5)]
+  drop 食べ（たべ） 動詞/一般 N5 [N5-below-threshold(N5)]
+  drop 止まら（とまら） 動詞/一般 N5 [N5-below-threshold(N5)]
+  (149µs)
+
+SRC 何言ってるのお兄ちゃん、タンパク質いっぱいで最高じゃん!それに、郊外の暮らしへの理解はこういうとこから深めてくんだから!
+  PICK ・とこ（とこ）土炕上用作座位的高約30公分的高臺                         UNK  [redirect→床]
+  PICK ・タンパク質（たんぱくしつ）蛋白質                                N1
+  PICK ・深め（ふかめ）加深                                       N1
+  PICK ・最高（さいこう）頂級，至上，最好                                N3
+  PICK ・暮らし※（くらし）生活，生計                                  N3  [polyphone]
+  PICK ・理解（りかい）理解，了解，懂得                                 N3
+  PICK ・いっぱい（いっぱい）許多                                    N4  [redirect→一杯]
+  PICK ・郊外※（こうがい）                                       N4  [no-entry]
+  PICK ・こう（こう）这样，这么                                     N4
+  PICK ・お兄ちゃん※（おにいちゃん）                                  UNK  [no-entry]
+  drop 言っ（いっ） 動詞/一般 N5 [N5-below-threshold(N5)]
+  drop いう（いう） 動詞/一般 N5 [N5-below-threshold(N5)]
+  (208µs)
+
+SRC あれ?お兄ちゃん、スマホが鳴ってるよ。メッセージが来てるんじゃない?
+  PICK ・スマホ（すまほ）スマートフォン (“智慧型手機”)的另一種寫法                 UNK  [form_of→スマートホン]
+  PICK ・ない（ない）（后接于部分词构成イ形容詞，表示拥有某种特质）                   UNK
+  PICK ・メッセージ（めっせーじ）信息                                  N1
+  PICK ・鳴っ（なっ）發出聲音                                      N4
+  PICK ・お兄ちゃん※（おにいちゃん）                                  UNK  [no-entry]
+  drop 来（き） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  (133µs)
+
+SRC リン
+あれ?お兄ちゃん、スマホが鳴ってるよ。メッセージが来てるんじゃないア
+  PICK ・リン（りん）磷                                         UNK
+  PICK ・スマホ（すまほ）スマートフォン (“智慧型手機”)的另一種寫法                 UNK  [form_of→スマートホン]
+  PICK ・ない（ない）（后接于部分词构成イ形容詞，表示拥有某种特质）                   UNK
+  PICK ・ア（あ）片假名音节ア (a)，对应平假名为あ (a)。在五十音中排第 1 位，位于ア行ア段 (a-gyō a-dan，“a 行 a 段”) UNK
+  PICK ・メッセージ（めっせーじ）信息                                  N1
+  PICK ・鳴っ（なっ）發出聲音                                      N4
+  PICK ・お兄ちゃん※（おにいちゃん）                                  UNK  [no-entry]
+  drop 来（き） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  (130µs)
+
+SRC デイリー
+A決定B 戻る
+  PICK ・決定（けってい）决定，确定                                   N3
+  PICK ・戻る※（もどる）                                        N4  [no-entry]
+  PICK ・デイリー※（でいりー）                                     UNK  [no-entry]
+  PICK ・A※（あーる）                                         UNK  [polyphone|no-entry]
+  PICK ・B※（b）                                           UNK  [no-entry]
+  (52µs)
+
+SRC デイリー
+A決定B原る
+  PICK ・決定（けってい）决定，确定                                   N3
+  PICK ・原※（はら）草地、平原、田野                                  N3  [polyphone|proper]
+  PICK ・デイリー※（でいりー）                                     UNK  [no-entry]
+  PICK ・A※（あーる）                                         UNK  [polyphone|no-entry]
+  PICK ・B※（b）                                           UNK  [no-entry]
+  (51µs)
+
+SRC デイリー
+、戻る
+  PICK ・戻る※（もどる）                                        N4  [no-entry]
+  PICK ・デイリー※（でいりー）                                     UNK  [no-entry]
+  (11µs)
+
+SRC デイリー
+B原る
+  PICK ・原※（はら）草地、平原、田野                                  N3  [polyphone|proper]
+  PICK ・デイリー※（でいりー）                                     UNK  [no-entry]
+  PICK ・B※（b）                                           UNK  [no-entry]
+  (20µs)
+
+SRC デイレー
+戻る
+  PICK ・戻る※（もどる）                                        N4  [no-entry]
+  PICK ・デイレー※（でいれー）                                     UNK  [no-entry]
+  (11µs)
+
+SRC デイレー▲
+B 戻る
+  PICK ・戻る※（もどる）                                        N4  [no-entry]
+  PICK ・デイレー※（でいれー）                                     UNK  [no-entry]
+  PICK ・B※（b）                                           UNK  [no-entry]
+  (14µs)
+
+SRC デイリー▲
+戻る
+  PICK ・戻る※（もどる）                                        N4  [no-entry]
+  PICK ・デイリー※（でいりー）                                     UNK  [no-entry]
+  (11µs)
+
+SRC 期間限定報酬
+LTイベントプレビュー
+  PICK ・イベント（いべんと）事件，事变                                 UNK
+  PICK ・プレビュー（ぷれびゅー）预观，预看                               UNK
+  PICK ・限定（げんてい）限定，限制                                   N1
+  PICK ・報酬（ほうしゅう）報償，酬勞                                  N1
+  PICK ・期間（きかん）期间                                       N3
+  PICK ・LT※（えるてぃー）                                      UNK  [no-entry]
+  (272µs)
+
+SRC コスチュームセット[GO]累計チャーミ
+  PICK ・コスチューム（こすちゅーむ）服装，装束                             UNK
+  PICK ・GO（ごー）去吧！上吧！                                    UNK  [via ゴー]
+  PICK ・累計（るいけい）累计                                      UNK
+  PICK ・セット（せっと）一组，一套，一副                                N3
+  PICK ・チャーミ※（ちゃーみ）                                     UNK  [no-entry]
+  (114µs)
+
+SRC コスチュームセット[G0]Eけチャー
+  PICK ・コスチューム（こすちゅーむ）服装，装束                             UNK
+  PICK ・け（け）毛髮，皮毛                                       UNK  [redirect→毛]
+  PICK ・チャー（ちゃー）炭，木炭                                    UNK
+  PICK ・セット（せっと）一组，一套，一副                                N3
+  PICK ・G※（ぐらむ）                                         UNK  [polyphone|no-entry]
+  PICK ・E※（e）                                           UNK  [no-entry]
+  (89µs)
+
+SRC 柠猟遊戲アニバーサリーのお誘い ログインボ-
+  PICK ・遊戲（ゆうぎ）遊戲、娛樂活動                                  UNK  [form_of→遊戯]
+  PICK ・柠猟※（柠猟）                                         UNK  [no-entry]
+  PICK ・アニバーサリー※（あにばーさりー）                               UNK  [no-entry]
+  PICK ・誘い※（さそい）                                        UNK  [polyphone|no-entry]
+  PICK ・ログインボ※（ろぐいんぼ）                                   UNK  [no-entry]
+  (93µs)
+
+SRC 狩猟遊戲アニバーサリーのお誘い ログインボー
+한型3 한ウ그焼す
+  PICK ・狩猟（しゅりょう）名•自サ 狩猎，打猎                             UNK
+  PICK ・遊戲（ゆうぎ）遊戲、娛樂活動                                  UNK  [form_of→遊戯]
+  PICK ・ウ（う）片假名音节ウ (u)，对应平假名为う (u)。在五十音中排第 3 位，位于ア行ウ段 (a-gyō u-dan，“a 行 u 段”) UNK
+  PICK ・型※（かた）动作，姿势                                     N3  [polyphone]
+  PICK ・アニバーサリー※（あにばーさりー）                               UNK  [no-entry]
+  PICK ・誘い※（さそい）                                        UNK  [polyphone|no-entry]
+  PICK ・ログインボー※（ろぐいんぼー）                                 UNK  [no-entry]
+  (128µs)
+
+SRC 想定プレイ時間 2.5時
+未だ消えぬ夢の中で
+7トーリー
+  PICK ・想定（そうてい）估計，預料                                   UNK
+  PICK ・プレイ（ぷれい）遊玩                                      UNK
+  PICK ・時※（じ）时间                                         N3  [polyphone]
+  PICK ・夢※（ゆめ）梦                                         N4  [polyphone]
+  PICK ・トーリー※（とーりー）                                     UNK  [proper|no-entry]
+  drop 時間（じかん） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop 未だ（いまだ） 副詞 N5 [N5-below-threshold(N5)]
+  drop 消え（きえ） 動詞/一般 N5 [N5-below-threshold(N5)]
+  drop 中（なか） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  (134µs)
+
+SRC 想定プレイ時間 20時
+Jーズン1空明尋剣録
+부
+ストーリー
+  PICK ・想定（そうてい）估計，預料                                   UNK
+  PICK ・プレイ（ぷれい）遊玩                                      UNK
+  PICK ・明※（めい）明 （二年級漢字）                                 UNK  [polyphone]
+  PICK ・剣※（けん）劍，尤指雙刃劍                                   UNK  [polyphone]
+  PICK ・ストーリー（すとーりー）故事，小说                               UNK
+  PICK ・時※（じ）时间                                         N3  [polyphone]
+  PICK ・J※（j）                                           UNK  [no-entry]
+  PICK ・ズン※（ずん）                                         UNK  [proper|no-entry]
+  PICK ・尋※（ひろ）                                          UNK  [no-entry]
+  drop 時間（じかん） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop 空（くう） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  (158µs)
+
+SRC 想定プレイ時間 20時
+ノーズン1空明尋剣録
+ストーリー
+  PICK ・想定（そうてい）估計，預料                                   UNK
+  PICK ・プレイ（ぷれい）遊玩                                      UNK
+  PICK ・明※（めい）明 （二年級漢字）                                 UNK  [polyphone]
+  PICK ・剣※（けん）劍，尤指雙刃劍                                   UNK  [polyphone]
+  PICK ・ストーリー（すとーりー）故事，小说                               UNK
+  PICK ・時※（じ）时间                                         N3  [polyphone]
+  PICK ・ノーズン※（のーずん）                                     UNK  [no-entry]
+  PICK ・尋※（ひろ）                                          UNK  [no-entry]
+  drop 時間（じかん） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop 空（くう） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  (87µs)
+
+SRC 張計画想定プレイ時間 1時間ボンピューター修復計画
+Aコンキンツキ門竹
+  PICK ・張※（ちょう）伸展；展開                                    UNK  [polyphone|proper]
+  PICK ・想定（そうてい）估計，預料                                   UNK
+  PICK ・プレイ（ぷれい）遊玩                                      UNK
+  PICK ・修復（しゅうふく）改善並恢復                                  UNK
+  PICK ・竹※（たけ）                                          N2  [polyphone|no-entry]
+  PICK ・計画（けいかく）計劃                                      N4
+  PICK ・ボンピューター※（ぼんぴゅーたー）                               UNK  [no-entry]
+  PICK ・A※（あーる）                                         UNK  [polyphone|no-entry]
+  PICK ・コンキンツキ※（こんきんつき）                                 UNK  [no-entry]
+  drop 時間（じかん） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop 時間（じかん） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop 計画（けいかく） 名詞/普通名詞 N4 [dup]
+  drop 門（もん） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  (153µs)
+
+SRC ごめんあそばせ、プロキシさん。こ·
+  PICK ・こ（こ）门，户                                         UNK  [redirect→戸]
+  PICK ・ごめん（ごめん）允许，准许                                   N2  [redirect→御免]
+  PICK ・あそばせ※（あそばせ）                                     UNK  [no-entry]
+  PICK ・プロキシ※（ぷろきし）                                     UNK  [no-entry]
+  (41µs)
+
+SRC ごめんあそばせ、プロキシさん。こんな夜分にお呼び立てして...
+  PICK ・夜分（やぶん）夜间，夜晚                                    UNK
+  PICK ・ごめん（ごめん）允许，准许                                   N2  [redirect→御免]
+  PICK ・あそばせ※（あそばせ）                                     UNK  [no-entry]
+  PICK ・プロキシ※（ぷろきし）                                     UNK  [no-entry]
+  PICK ・呼び立て※（よびたて）                                     UNK  [no-entry]
+  drop こんな（こんな） 連体詞 N5 [N5-below-threshold(N5)]
+  drop し（し） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  (73µs)
+
+SRC 単刀直入に言うと、追加の依頼
+  PICK ・単刀直入（たんとうちょくにゅう）單刀直入，开门见山，直白                    UNK
+  PICK ・追加（ついか）添加，附加                                    N2
+  PICK ・依頼（いらい）請求                                       N3
+  drop 言う（ゆう） 動詞/一般 N5 [N5-below-threshold(N5)]
+  (100µs)
+
+SRC 単刀直入に言うと、追加の依頼があって参りましたの...それも、できれば内密にしてほしいやつですわ。
+  PICK ・単刀直入（たんとうちょくにゅう）單刀直入，开门见山，直白                    UNK
+  PICK ・内密（ないみつ）名·形动 保密                                 UNK
+  PICK ・やつ（やつ）八，八個                                      N1  [redirect→八つ]
+  PICK ・追加（ついか）添加，附加                                    N2
+  PICK ・依頼（いらい）請求                                       N3
+  PICK ・参り（まいり）去                                        N4
+  drop 言う（ゆう） 動詞/一般 N5 [N5-below-threshold(N5)]
+  drop あっ（あっ） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop できれ（できれ） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop し（し） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop ほしい（ほしい） 形容詞/非自立可能 N5 [N5-below-threshold(N5)]
+  (135µs)
+
+SRC うん、詳しく話してもらえるかい?
+  PICK ・詳しく（くわしく）详细                                     N3
+  PICK ・もらえる（もらえる）收到，得到                                 N4  [via 貰う redirect→もらう]
+  drop 話し（はなし） 動詞/一般 N5 [N5-below-threshold(N5)]
+  (53µs)
+
+SRC このところ、ホロウで行動するときやたらと妨害に遭うこと...そちらも気づいているはずですわ。私たちにご執にな誰かがいるのは、
+  PICK ・妨害（ぼうがい）妨礙，阻礙                                   N1
+  PICK ・やたら（やたら）胡亂，隨便                                   N2
+  PICK ・遭う※（あう）见あう                                      N2  [polyphone]
+  PICK ・行動（こうどう）行為，舉動                                   N3
+  PICK ・とき（とき）斋                                         N3
+  PICK ・気づい（きづい）意識到，注意到，發現，察覺                           N3  [redirect→気付く]
+  PICK ・ホロウ※（ほろう）                                       UNK  [no-entry]
+  PICK ・執※（執）                                           UNK  [no-entry]
+  drop この（この） 連体詞 N5 [N5-below-threshold(N5)]
+  drop する（する） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop いる（いる） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop いる（いる） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  (215µs)
+
+SRC このところ、ホロウで行動するときやたらと妨害に遭うこと...そちらも気づいているはずですわ。私たちにご執心な誰かがいるのは、火を見るより明らかですわね。
+  PICK ・執心（しゅうしん）贪恋，迷恋                                  UNK
+  PICK ・妨害（ぼうがい）妨礙，阻礙                                   N1
+  PICK ・やたら（やたら）胡亂，隨便                                   N2
+  PICK ・遭う※（あう）见あう                                      N2  [polyphone]
+  PICK ・行動（こうどう）行為，舉動                                   N3
+  PICK ・とき（とき）斋                                         N3
+  PICK ・気づい（きづい）意識到，注意到，發現，察覺                           N3  [redirect→気付く]
+  PICK ・明らか（あきらか）明显的，清楚的，无疑的                            N3
+  PICK ・火※（ひ）                                           N4  [polyphone|no-entry]
+  PICK ・ホロウ※（ほろう）                                       UNK  [no-entry]
+  drop この（この） 連体詞 N5 [N5-below-threshold(N5)]
+  drop する（する） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop いる（いる） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop いる（いる） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop 見る（みる） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  (146µs)
+
+SRC そこで
+  (4µs)
+
+SRC そこで、ベルラムとプルクラの正体を調査しましたの。公開されている限り、走り屋のリストには載っていなかったのですけれど...私の推測では十中ハ九、「
+  PICK ・正体※（しょうたい）原形，真面目                                UNK  [polyphone]
+  PICK ・限り（かぎり）限度，极限                                    UNK
+  PICK ・走り※（はしり）跑                                       UNK  [polyphone]
+  PICK ・リスト（りすと）明细表，一览表                                 UNK
+  PICK ・ハ（は）片假名音节ハ ，对应平假名为は 。在五十音中排第 26 位，位于ハ行ア段 (ha-gyō a-dan，“ha 行 a 段”) UNK
+  PICK ・公開（こうかい）開放                                      N1
+  PICK ・推測（すいそく）思索，猜測                                   N1
+  PICK ・載っ（のっ）刊載，登載                                     N2
+  PICK ・調査（ちょうさ）調查，檢查                                   N3
+  PICK ・ベルラム※（べるらむ）                                     UNK  [no-entry]
+  drop プルクラ（ぷるくら） 名詞/普通名詞 UNK [cap]
+  drop し（し） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop さ（さ） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop いる（いる） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop い（い） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop 十中（じゅうなか） 名詞/固有名詞 UNK [cap]
+  (308µs)
+
+SRC そこで、ベルラムとプルクラの正体を調査しましたの。公開されている限り、走り屋のリストには載っていなかったのですけれど...私の推測では十中ハ九、「トライアンフ」がらみですわ。
+  PICK ・正体※（しょうたい）原形，真面目                                UNK  [polyphone]
+  PICK ・限り（かぎり）限度，极限                                    UNK
+  PICK ・走り※（はしり）跑                                       UNK  [polyphone]
+  PICK ・リスト（りすと）明细表，一览表                                 UNK
+  PICK ・ハ（は）片假名音节ハ ，对应平假名为は 。在五十音中排第 26 位，位于ハ行ア段 (ha-gyō a-dan，“ha 行 a 段”) UNK
+  PICK ・公開（こうかい）開放                                      N1
+  PICK ・推測（すいそく）思索，猜測                                   N1
+  PICK ・載っ（のっ）刊載，登載                                     N2
+  PICK ・調査（ちょうさ）調查，檢查                                   N3
+  PICK ・ベルラム※（べるらむ）                                     UNK  [no-entry]
+  drop プルクラ（ぷるくら） 名詞/普通名詞 UNK [cap]
+  drop し（し） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop さ（さ） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop いる（いる） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop い（い） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop 十中（じゅうなか） 名詞/固有名詞 UNK [cap]
+  drop トライアンフ（とらいあんふ） 名詞/普通名詞 UNK [cap]
+  (145µs)
+
+SRC 僕も同感だ。結局のところ、「ツール·ド·インフェル」」は君たち2チームの正面対決だからな。
+  PICK ・ツール（つーる）工具，用具，器具，刀具                             UNK
+  PICK ・同感（どうかん）赞同，同感                                   N1
+  PICK ・対決（たいけつ）对质，对证                                   N1
+  PICK ・正面※（しょうめん）正面，前面                                 N2  [polyphone]
+  PICK ・結局（けっきょく）最後，結果                                  N3
+  PICK ・ド（ど）片假名音节ド ，对应平假名为ど                             N3
+  PICK ・チーム（ちーむ）隊、團隊                                    N3
+  PICK ・インフェル※（いんふぇる）                                   UNK  [no-entry]
+  (191µs)
+
+SRC 私の読みでは、この件の背後に必ずルシウスがいるはずですわ!けれど、これといつた
+  PICK ・件※（けん）事情；問題；話題                                  N1  [polyphone]
+  PICK ・背後（はいご）背后                                       N1
+  PICK ・読み（よみ）读                                         N3
+  PICK ・必ず（かならず）绝对，肯定                                   N4
+  PICK ・けれど（けれど）但是，然而                                   N4
+  PICK ・ルシウス※（るしうす）                                     UNK  [proper|no-entry]
+  drop この（この） 連体詞 N5 [N5-below-threshold(N5)]
+  drop いる（いる） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  (168µs)
+
+SRC 私の読みでは、この件の背後に必ずルシウスがいるはずですわ!けれど、これといった証拠を掴めていない以上手出しもできないのが現状...
+  PICK ・手出し（てだし）(打架)先动手                                 UNK
+  PICK ・件※（けん）事情；問題；話題                                  N1  [polyphone]
+  PICK ・背後（はいご）背后                                       N1
+  PICK ・証拠（しょうこ）證據                                      N1
+  PICK ・読み（よみ）读                                         N3
+  PICK ・掴め※（つかめ）                                        N3  [no-entry]
+  PICK ・現状（げんじょう）現狀                                     N3
+  PICK ・必ず（かならず）绝对，肯定                                   N4
+  PICK ・けれど（けれど）但是，然而                                   N4
+  PICK ・以上（いじょう）表示數量、程度、階段等超出或達到某一標準                    N4
+  drop この（この） 連体詞 N5 [N5-below-threshold(N5)]
+  drop ルシウス（るしうす） 名詞/固有名詞 UNK [cap]
+  drop いる（いる） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop いっ（いっ） 動詞/一般 N5 [N5-below-threshold(N5)]
+  drop い（い） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop でき（でき） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  (182µs)
+
+SRC これでも私、連中が仕掛けてくることは想定済みでしたけれど、意表を突かれたといわざるを得ませんわね。向こう側の持っている情報が、あまりにも正
+  PICK ・想定（そうてい）估計，預料                                   UNK
+  PICK ・意表（いひょう）意表，意外                                   UNK
+  PICK ・連中※（れんちゅう）一帮（人），一队人                             N1  [polyphone]
+  PICK ・仕掛け（しかけ）著手，開始；做到中途                              N1
+  PICK ・突か※（つか）扎，戳                                      N2  [polyphone]
+  PICK ・得※（え）獲得，得到                                      N3  [polyphone|via 得]
+  PICK ・情報（じょうほう）消息                                     N3
+  PICK ・正※（せい）                                          N3  [polyphone|no-entry]
+  PICK ・向こう側※（むこうがわ）                                    UNK  [no-entry]
+  drop くる（くる） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop いわ（いわ） 動詞/一般 N5 [N5-below-threshold(N5)]
+  drop 持っ（もっ） 動詞/一般 N5 [N5-below-threshold(N5)]
+  drop いる（いる） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop あまり（あまり） 形状詞/一般 N5 [N5-below-threshold(N5)]
+  (235µs)
+
+SRC これでも私、連中が仕掛けてくることは想定済みでしたけれど、意表を突かれたといわざるを得ませんわね。向こう側の持っている情報が、あまりにも正確すぎますわ!
+  PICK ・想定（そうてい）估計，預料                                   UNK
+  PICK ・意表（いひょう）意表，意外                                   UNK
+  PICK ・連中※（れんちゅう）一帮（人），一队人                             N1  [polyphone]
+  PICK ・仕掛け（しかけ）著手，開始；做到中途                              N1
+  PICK ・突か※（つか）扎，戳                                      N2  [polyphone]
+  PICK ・得※（え）獲得，得到                                      N3  [polyphone|via 得]
+  PICK ・情報（じょうほう）消息                                     N3
+  PICK ・正確（せいかく）正確，準確                                   N3
+  PICK ・すぎ（すぎ）太……、过于……                                  N4
+  PICK ・向こう側※（むこうがわ）                                    UNK  [no-entry]
+  drop くる（くる） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop いわ（いわ） 動詞/一般 N5 [N5-below-threshold(N5)]
+  drop 持っ（もっ） 動詞/一般 N5 [N5-below-threshold(N5)]
+  drop いる（いる） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop あまり（あまり） 形状詞/一般 N5 [N5-below-threshold(N5)]
+  (158µs)
+
+SRC 毎度毎度絶好のタイミン·
+  PICK ・絶好（ぜっこう）绝好，极好                                   UNK
+  PICK ・毎度（まいど）每次                                       N2
+  PICK ・タイミン※（たいみん）                                     UNK  [no-entry]
+  drop 毎度（まいど） 名詞/普通名詞 N2 [dup]
+  (70µs)
+
+SRC 毎度毎度絶好のタイミングで出鼻を挫いてきて...こんなの私たちの計画が筒抜けでもなければできないことでしてよ。おそらく町の誰かが、「トライアンフ」にタレ込んでやがる
+  PICK ・絶好（ぜっこう）绝好，极好                                   UNK
+  PICK ・出鼻（でばな）山或海角突出的一部分                               UNK
+  PICK ・筒抜け（つつぬけ）泄露，走漏                                  UNK
+  PICK ・なけれ（なけれ）（后接于部分词构成イ形容詞，表示拥有某种特质）                 UNK
+  PICK ・タイミング（たいみんぐ）時機                                  N1
+  PICK ・毎度（まいど）每次                                       N2
+  PICK ・おそらく（おそらく）可能，大概，恐怕                              N3  [redirect→恐らく]
+  PICK ・計画（けいかく）計劃                                      N4
+  PICK ・挫い※（くじい）                                        UNK  [no-entry]
+  PICK ・トライアンフ※（とらいあんふ）                                 UNK  [no-entry]
+  drop 毎度（まいど） 名詞/普通名詞 N2 [dup]
+  drop き（き） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop こんな（こんな） 形状詞/一般 N5 [N5-below-threshold(N5)]
+  drop でき（でき） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop 町（まち） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop タレ込ん（たれこん） 動詞/一般 UNK [cap]
+  (212µs)
+
+SRC 毎度毎度絶好のタイミングで出鼻を挫いてきて...こんなの私たちの計画が筒抜けでもなければできないことでしてよ。おそらく町の誰かが、「トライアンフ」にタレ込んでやがるんですわ。
+  PICK ・絶好（ぜっこう）绝好，极好                                   UNK
+  PICK ・出鼻（でばな）山或海角突出的一部分                               UNK
+  PICK ・筒抜け（つつぬけ）泄露，走漏                                  UNK
+  PICK ・なけれ（なけれ）（后接于部分词构成イ形容詞，表示拥有某种特质）                 UNK
+  PICK ・タイミング（たいみんぐ）時機                                  N1
+  PICK ・毎度（まいど）每次                                       N2
+  PICK ・おそらく（おそらく）可能，大概，恐怕                              N3  [redirect→恐らく]
+  PICK ・計画（けいかく）計劃                                      N4
+  PICK ・挫い※（くじい）                                        UNK  [no-entry]
+  PICK ・トライアンフ※（とらいあんふ）                                 UNK  [no-entry]
+  drop 毎度（まいど） 名詞/普通名詞 N2 [dup]
+  drop き（き） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop こんな（こんな） 形状詞/一般 N5 [N5-below-threshold(N5)]
+  drop でき（でき） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop 町（まち） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop タレ込ん（たれこん） 動詞/一般 UNK [cap]
+  (124µs)
+
+SRC 怪しい奴の目星は、ついてるのかい?
+  PICK ・目星（めぼし）预见，估计，目标                                 UNK
+  PICK ・奴※（やつ）                                          N1  [polyphone|no-entry]
+  PICK ・怪しい（あやしい）可疑的，鬼祟的                                N2
+  PICK ・つい（つい）沾着，贴着，粘着，附着于                              N4  [redirect→付く]
+  (95µs)
+
+SRC まだですわ。ブレイズウッドは町全体が
+  PICK ・全体（ぜんたい）全部，所有                                   N3
+  PICK ・ブレイズ※（ぶれいず）                                     UNK  [proper|no-entry]
+  PICK ・ウッド※（うっど）                                       UNK  [no-entry]
+  drop まだ（まだ） 副詞 N5 [N5-below-threshold(N5)]
+  drop 町（まち） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  (50µs)
+
+SRC まだですわ。ブレイズウツドは町全体が私たちの支持者といっても過言ではありませんもの。まずは調査をする必要がありますわね。
+  PICK ・過言※（かごん）言过其实                                    UNK  [polyphone]
+  PICK ・全体（ぜんたい）全部，所有                                   N3
+  PICK ・調査（ちょうさ）調查，檢查                                   N3
+  PICK ・まず（まず）首先，最初                                     N4
+  PICK ・必要（ひつよう）絕對需要的，不可缺少的                             N4
+  PICK ・ブレイズウツド※（ぶれいずうつど）                               UNK  [no-entry]
+  PICK ・支持者※（しじしゃ）                                      UNK  [no-entry]
+  drop まだ（まだ） 副詞 N5 [N5-below-threshold(N5)]
+  drop 町（まち） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop いっ（いっ） 動詞/一般 N5 [N5-below-threshold(N5)]
+  drop あり（あり） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop する（する） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop あり（あり） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  (127µs)
+
+SRC そういうわけですから、ここへは前もって協力を打診しにきた次第ですわ。
+  PICK ・打診（だしん）名·他 サ 〈医〉叩诊                              UNK
+  PICK ・前もって（まえもって）提前，事先，预先                             N1
+  PICK ・協力（きょうりょく）合作，協作，共同努力                            N3
+  PICK ・次第※（しだい）                                        N3  [no-entry]
+  PICK ・そう（そう）那么、那樣                                     N4
+  drop いう（いう） 動詞/一般 N5 [N5-below-threshold(N5)]
+  drop し（し） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop き（き） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  (139µs)
+
+SRC 安にしてくれ、この依頼は「
+  PICK ・依頼（いらい）請求                                       N3
+  PICK ・くれ※（くれ）                                         N4  [no-entry]
+  PICK ・安※（あん）                                          UNK  [polyphone|no-entry]
+  drop し（し） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop この（この） 連体詞 N5 [N5-below-threshold(N5)]
+  (36µs)
+
+SRC 安にしてくれ、この依頼は「パエトーン」が受ける。
+  PICK ・依頼（いらい）請求                                       N3
+  PICK ・くれ※（くれ）                                         N4  [no-entry]
+  PICK ・受ける※（うける）                                       N4  [no-entry]
+  PICK ・安※（あん）                                          UNK  [polyphone|no-entry]
+  PICK ・パエトーン※（ぱえとーん）                                   UNK  [no-entry]
+  drop し（し） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop この（この） 連体詞 N5 [N5-below-threshold(N5)]
+  (41µs)
+
+SRC 感謝しますわ。それとしつこ·
+  PICK ・感謝（かんしゃ）感謝                                      N3
+  drop し（し） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop し（し） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  (42µs)
+
+SRC 感謝しますわ。それとしつこいようですが、この件は《れぐれも内密に願いますわね。特にバーニスとシーザーには!
+  PICK ・ぐれ（ぐれ）誤入歧途                                      UNK
+  PICK ・内密（ないみつ）名·形动 保密                                 UNK
+  PICK ・件※（けん）事情；問題；話題                                  N1  [polyphone]
+  PICK ・しつこい（しつこい）纠缠不休，粘缠                               N2
+  PICK ・感謝（かんしゃ）感謝                                      N3
+  PICK ・願い※（ねがい）希望                                      N3  [polyphone]
+  PICK ・特に（とくに）特别，尤其                                    N4
+  PICK ・バーニス※（ばーにす）                                     UNK  [proper|no-entry]
+  PICK ・シーザー※（しーざー）                                     UNK  [proper|no-entry]
+  drop し（し） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop この（この） 連体詞 N5 [N5-below-threshold(N5)]
+  (156µs)
+
+SRC バーニスは隠し事ができませんし、シーザーに至·
+  PICK ・至※（いたり）至，极                                      UNK  [polyphone|via 至り]
+  PICK ・バーニス※（ばーにす）                                     UNK  [proper|no-entry]
+  PICK ・隠し事※（かくしごと）                                     UNK  [no-entry]
+  PICK ・シーザー※（しーざー）                                     UNK  [proper|no-entry]
+  drop でき（でき） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  (57µs)
+
+SRC バーニスは隠し事ができませんし、シーザーに至っては...いえ、何でもありませんわ。
+  PICK ・至っ（いたっ）到達（地點）                                   N3
+  PICK ・バーニス※（ばーにす）                                     UNK  [proper|no-entry]
+  PICK ・隠し事※（かくしごと）                                     UNK  [no-entry]
+  PICK ・シーザー※（しーざー）                                     UNK  [proper|no-entry]
+  drop でき（でき） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop あり（あり） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  (70µs)
+
+SRC 君はよほどの心配性みたいだね、ルーシー。
+  PICK ・心配性（しんぱいしょう）爱操心                                 UNK
+  PICK ・よほど（よほど）很、頗、相當、大量                               N1  [redirect→余程]
+  PICK ・ルーシー※（るーしー）                                     UNK  [proper|no-entry]
+  (69µs)
+
+SRC 仕方のないことですわ。
+  PICK ・ない（ない）（后接于部分词构成イ形容詞，表示拥有某种特质）                   UNK
+  PICK ・仕方（しかた）方法，做法，手段                                 N4
+  (49µs)
+
+SRC 仕方のないことですわ。私の周りは、揃いも揃って能天気ばかりですもの!
+  PICK ・ない（ない）（后接于部分词构成イ形容詞，表示拥有某种特质）                   UNK
+  PICK ・能天気（のうてんき）爽快的；輕率的，輕浮的                           UNK
+  PICK ・揃い※（そろい）                                        N1  [polyphone|no-entry]
+  PICK ・揃っ（そろっ）到齐，齐全                                    N2
+  PICK ・仕方（しかた）方法，做法，手段                                 N4
+  PICK ・周り※（まわり）                                        N4  [no-entry]
+  (87µs)
+
+SRC とにかく、進展があれば連絡しますわ。ごきげんよう。
+  PICK ・進展（しんてん）进展，发展                                   N1
+  PICK ・とにかく（とにかく）总之，不管怎样                               N3
+  PICK ・連絡（れんらく）關聯                                      N4
+  drop あれ（あれ） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop し（し） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  (108µs)
+
+SRC あらプロキシさん、なんのご用ですの?まだ何か知りたいことでも?
+  PICK ・ご用（ごよう）〈敬〉事情                                    UNK  [via 御用]
+  PICK ・プロキシ※（ぷろきし）                                     UNK  [no-entry]
+  drop まだ（まだ） 副詞 N5 [N5-below-threshold(N5)]
+  drop 知り（しり） 動詞/一般 N5 [N5-below-threshold(N5)]
+  (63µs)
+
+SRC どうしてルシウスを疑ってるのか、ですわね?フン...自分の手を汚さずに汚いマネをするやり口は、あれの十八番でしてよ。
+  PICK ・マネ（まね）模仿                                        UNK  [redirect→真似]
+  PICK ・汚さ※（よごさ）污染，弄脏，玷污                                N2  [polyphone]
+  PICK ・疑っ※（うたがっ）怀疑，疑心                                  N3  [polyphone]
+  PICK ・番※（ばん）                                          N3  [polyphone|no-entry]
+  PICK ・ルシウス※（るしうす）                                     UNK  [proper|no-entry]
+  PICK ・フン※（ふん）                                         UNK  [proper|no-entry]
+  PICK ・やり口※（やりくち）                                      UNK  [no-entry]
+  drop どう（どう） 副詞 N5 [N5-below-threshold(N5)]
+  drop し（し） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop 自分（じぶん） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop 手（て） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop 汚い（きたない） 形容詞/一般 N5 [N5-below-threshold(N5)]
+  drop する（する） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  (156µs)
+
+SRC 傭兵を雇えば足がつきにくいとはいえ...現覇者の右腕となってから、バカの一つ覚えみたいに似たような手を使ってますわね。あなたも何度かやり合えば、嫌ってほど痛感できますわ。
+  PICK ・傭兵（ようへい）僱傭兵                                     UNK
+  PICK ・覇者（はしゃ）霸王，霸主                                    UNK
+  PICK ・右腕※（みぎうで）右手腕                                    UNK  [polyphone]
+  PICK ・バカ（ばか）笨蛋，傻瓜。参见ばか                                UNK
+  PICK ・一つ覚え（ひとつおぼえ）老记住一件事                              UNK
+  PICK ・何度（なんど）幾次，多次                                    UNK
+  PICK ・痛感（つうかん）深感，痛感                                   N1
+  PICK ・雇え（やとえ）雇，僱用                                     N3
+  PICK ・嫌っ※（きらっ）                                        N3  [polyphone|no-entry]
+  PICK ・つき（つき）沾着，贴着，粘着，附着于                              N4  [redirect→付く]
+  drop 足（あし） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop いえ（いえ） 動詞/一般 N5 [N5-below-threshold(N5)]
+  drop なっ（なっ） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop 似（に） 動詞/一般 N4 [cap]
+  drop 手（て） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop 使っ（つかっ） 動詞/一般 N5 [N5-below-threshold(N5)]
+  drop やり合え（やりあえ） 動詞/一般 UNK [cap]
+  drop でき（でき） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  (244µs)
+
+SRC 実を言うと私、あなたが郊外に来たときの事故も、ルシウス絡みじゃないかと睨んでるんですわ。
+  PICK ・ない（ない）（后接于部分词构成イ形容詞，表示拥有某种特质）                   UNK
+  PICK ・睨ん※（にらん）                                        N2  [no-entry]
+  PICK ・実※（じつ）真實，事實                                     N3  [polyphone]
+  PICK ・とき（とき）斋                                         N3
+  PICK ・郊外※（こうがい）                                       N4  [no-entry]
+  PICK ・事故（じこ）事故；事件                                     N4
+  PICK ・ルシウス※（るしうす）                                     UNK  [proper|no-entry]
+  drop 言う（ゆう） 動詞/一般 N5 [N5-below-threshold(N5)]
+  drop 来（き） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  (102µs)
+
+SRC 私が調べた限り...あの日、走り屋連盟のトラックであのルートを通る予定だった車両は、一台だってありませんでしたもの。
+  PICK ・限り（かぎり）限度，极限                                    UNK
+  PICK ・走り※（はしり）跑                                       UNK  [polyphone]
+  PICK ・ルート（るーと）道路，路线                                   UNK
+  PICK ・車両（しゃりょう）車，車輛；（列車的）車廂                           UNK
+  PICK ・連盟（れんめい）聯盟                                      N1
+  PICK ・トラック（とらっく）径迹                                    N3
+  PICK ・台※（だい）柱腳                                        N3  [polyphone]
+  PICK ・調べ（しらべ）調查，研究，查找                                 N4
+  PICK ・日※（ひ）太陽                                         N4  [polyphone]
+  PICK ・通る（とおる）走过，通过                                    N4
+  drop あの（あの） 連体詞 N5 [N5-below-threshold(N5)]
+  drop あの（あの） 連体詞 N5 [N5-below-threshold(N5)]
+  drop 予定（よてい） 名詞/普通名詞 N4 [cap]
+  drop あり（あり） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  (276µs)
+
+SRC いいえ。プロキシを頼ると決めたのは、ブレイズウッドに駐屯するより前...漏れようがありませんわ。ですが都市で買い出しをするトラックは登録されますし、ルシウスなら嗅ぎつけるくらいわけないですわね。
+  PICK ・駐屯（ちゅうとん）驻札                                     UNK
+  PICK ・ない（ない）（后接于部分词构成イ形容詞，表示拥有某种特质）                   UNK
+  PICK ・登録（とうろく）名·他 サ 登记，注册                             N1
+  PICK ・頼る（たよる）投靠，找關係                                   N3
+  PICK ・都市（とし）人口較為稠密、工商業較為發達的地區                         N3
+  PICK ・トラック（とらっく）径迹                                    N3
+  PICK ・決め（きめ）他下一 1. 决定，规定                              N4
+  PICK ・プロキシ※（ぷろきし）                                     UNK  [no-entry]
+  PICK ・ブレイズ※（ぶれいず）                                     UNK  [proper|no-entry]
+  PICK ・ウッド※（うっど）                                       UNK  [no-entry]
+  drop する（する） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop 前（まえ） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop 漏れ（もれ） 名詞/普通名詞 UNK [cap]
+  drop あり（あり） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop 買い出し（かいだし） 名詞/普通名詞 UNK [cap]
+  drop する（する） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop さ（さ） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop ルシウス（るしうす） 名詞/固有名詞 UNK [cap]
+  drop 嗅ぎつける（かぎつける） 動詞/一般 UNK [cap]
+  (228µs)
+
+SRC 向こうとしては、何でもいいからこちらに被害を出して、レースに影響が出るようにしたかったんじゃありませんこと?あなたが巻き込まれる形になったのは、誠に遺憾ですわ...
+  PICK ・巻き込ま（まきこま）卷入其中                                  UNK
+  PICK ・遺憾（いかん）名?形动 遗憾，对不起，过意不去，很抱歉                     UNK
+  PICK ・レース（れーす）座圈                                      N1
+  PICK ・誠（まこと）誠 誠 （六年級漢字） ==== 读音 ==== * * 吳音: じょう ^(←じやう (zyau，歷史)) * 漢音: せい (sei，常用) * 訓讀: まこと (makoto，誠, 常用) * 名乘: きよ 、さと 、しげ 、とも 、のぶ 、まさ N1
+  PICK ・被害（ひがい）受害，受災，遭受損失                               N3
+  PICK ・影響（えいきょう）影响                                     N3
+  PICK ・形※（かたち）形狀；形態                                    N4  [polyphone]
+  drop 向こう（むこう） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop し（し） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop いい（いい） 形容詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop 出し（だし） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop 出る（でる） 動詞/一般 N5 [N5-below-threshold(N5)]
+  drop し（し） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop あり（あり） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  drop なっ（なっ） 動詞/非自立可能 N5 [N5-below-threshold(N5)]
+  (275µs)
+
+SRC あら、もうこんな時間ですわね...私は先に戻りますわ。プロキシさんも、今日は早《休んでくださいまし。
+  PICK ・戻り※（もどり）                                        N4  [no-entry]
+  PICK ・ください（ください）给予，赠与，赋予                              N4  [redirect→下さる]
+  PICK ・プロキシ※（ぷろきし）                                     UNK  [no-entry]
+  PICK ・早※（はや）                                          UNK  [polyphone|no-entry]
+  drop もう（もう） 副詞 N5 [N5-below-threshold(N5)]
+  drop こんな（こんな） 連体詞 N5 [N5-below-threshold(N5)]
+  drop 時間（じかん） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop 先（さき） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop 今日（きょう） 名詞/普通名詞 N5 [N5-below-threshold(N5)]
+  drop 休ん（やすん） 動詞/一般 N5 [N5-below-threshold(N5)]
+  (94µs)
+
+======================================================================
+lines 206  threshold N4  cap 10
+qualifying candidates/line: mean 4.6  p50 4  max 17
+picked/line:                  mean 4.5  max 10
+cap tiebreak fired: 14/206 (6.8%)
+picked without gloss (reading-only ※): 335/924
+picked with ※ (unglossable ∪ polyphone): 426/924
