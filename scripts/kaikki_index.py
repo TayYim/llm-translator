@@ -52,7 +52,7 @@ POS_PREFIX_RE = re.compile(r"^[（(][^)）]{1,8}[)）]\s*[：:]\s*")  # (形容�
 ECHO_PREFIX_RE = re.compile(r"^[\wー・]+[：:]\s*")  # headword echo: 大体： / 下さい：
 ROMAJI_RE = re.compile(r"[\(（][a-zA-ZāīūēōĀĪŪĒŌ\s]{2,}[\)）]")
 # zh-dictionary-style packed entries: "他五 1. 想，认为。 <例>…。 2. 觉得…"
-_POS_UNIT = r"(?:(?:自他|自|他)[五カガサタナバマラワザダ上下一二三四]|名|副|形|形動|感|連体|接頭|接尾|助|代)"
+_POS_UNIT = r"(?:(?:自他|自|他)\s*[五カガサタナバマラワザダ上下一二三四]|名|副|形|形動|感|連体|接頭|接尾|助|代)"
 POS_ABBR_RE = re.compile(rf"^(?:{_POS_UNIT}(?:[·・](?:{_POS_UNIT}))?\s+)+")
 NUMBERED_RE = re.compile(r"^1\s*[.、]\s*(.+?)(?:\s+2\s*[.、].*)?$")
 
