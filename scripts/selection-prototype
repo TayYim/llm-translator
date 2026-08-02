@@ -325,18 +325,12 @@ def select(line: str, jlpt: dict[str, str], kaikki: dict[str, list[dict]] | None
             "tier": None,
         }
         if kaikki is not None and qualifies:
-            # PROTOTYPE AMENDMENT #2: gloss key chain mirrors the level key
-            # chain (spec #16 keyed gloss by dictionary_form only) — rescues
-            # 断れ→断る, 思え→思う, たいそう→大層 etc. (19/546 lemmas)
-            gloss, note = None, ""
-            for key in (m.dictionary_form(), m.normalized_form(), m.surface()):
-                if not key:
-                    continue
-                gloss, note = lookup_gloss(key, c["reading_hira"], kaikki)
-                if gloss:
-                    if key != m.dictionary_form():
-                        note = f"via {key}" + (f" {note}" if note else "")
-                    break
+            # AMENDMENT STATUS (resolved #17): gloss key chain (normalized_form
+            # rescue) REJECTED by the user — 断れ/思え stay unglossed rather
+            # than risk register misses (ゴメン→允许准许 via 御免).
+            # Spec #16 verbatim: keyed by dictionary_form only.
+            gloss, note = lookup_gloss(m.dictionary_form() or m.surface(),
+                                       c["reading_hira"], kaikki)
             c["gloss"], c["gloss_note"] = gloss, note
         cands.append(c)
 
@@ -353,9 +347,8 @@ def select(line: str, jlpt: dict[str, str], kaikki: dict[str, list[dict]] | None
         # ※: unglossable (reading-only) or polyphone (gloss+※)
         c["star"] = (not glossable) or c["polyphone"]
 
-    # PROTOTYPE AMENDMENT (not in #16 spec, provoked by ジョニー×2 etc.):
-    # dedupe by dictionary_form, first (leftmost) occurrence wins; later
-    # occurrences are dropped before tier ranking.
+    # AMENDMENT STATUS (resolved #17): dedupe-by-lemma ACCEPTED by the user
+    # (ジョニー×2 etc.) — same-line same-lemma annotates once, leftmost wins.
     seen_lemmas = set()
     for c in cands:
         if c["qualifies"]:
