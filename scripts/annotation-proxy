@@ -1,0 +1,420 @@
+#!/usr/bin/env python3
+"""Annotation proxy — OpenAI-compatible enriched-line server.
+
+Wayfinder ticket #12 (map #7). Sits in front of Ollama (Hy-MT2) and returns,
+per game line, an enriched chat completion: zh-CN translation first, then
+annotations for the line's important words — Sudachi-verified hiragana
+readings plus one-line Chinese glosses.
+
+    LunaTranslator --LAN--> :11436 (this proxy) --127.0.0.1--> :11435 (Ollama)
+
+Standing decisions implemented here (map #7 / tickets #8, #9, #10, #11):
+
+  - One composite Hy-MT2 call (translation + word selection + gloss) at
+    official sampling defaults (0.7 / 0.6 / 20 / 1.05), num_predict 512.
+    The composite instruction lives HERE, proxy-side (research #8); client
+    sampling params are tolerated and ignored (#11: ship exactly as
+    prototyped).
+  - Layout A: translation / 12x― separator / ・word（reading）gloss bullets;
+    ※ marks needs_review. Word cap 5.
+  - Sudachi is the source of truth for readings: merge order exact token ->
+    trailing-strip retry -> contiguous token span (concat readings) ->
+    standalone re-analysis -> unmatched. needs_review =
+    OOV-non-数詞 ∪ 固有名詞 ∪ polyphone; numeric exemption widened to
+    pos[0]|pos[1]==数詞 (#10 watch item 2 — span-head numerics false-flagged).
+  - Interface contract (#8): mirror the client's `stream` mode exactly
+    (SSE + data: [DONE], or single JSON), tolerate unknown body params,
+    accept any/no API key, GET /v1/models for LunaTranslator's config check.
+    The merge needs the full model output, so SSE responses are buffered
+    upstream and emitted as one content chunk — mode is mirrored, token
+    progress is not.
+  - Parse failure: pass the raw model output through unchanged (the user
+    still gets a translation) and log it — never a hard error (#10 watch).
+  - Per-line latency logging (#11): one JSON line per request to stdout.
+
+Ops (start/stop/status, pid/log): scripts/annotation-server.
+Run directly:  .venv/bin/python scripts/annotation-proxy
+Tuning (env):  ANNOTATION_PROXY_PORT (11436), ANNOTATION_UPSTREAM
+               (http://127.0.0.1:11435), ANNOTATION_WORD_CAP (5).
+               The instruction template is the INSTRUCTION constant below.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import threading
+import time
+import urllib.error
+import urllib.request
+from datetime import datetime, timezone
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+from sudachipy import Dictionary, Tokenizer
+
+# ---------------------------------------------------------------------------
+# Config (env-tunable per #11: cap/instruction stay config-tunable)
+# ---------------------------------------------------------------------------
+PORT = int(os.environ.get("ANNOTATION_PROXY_PORT", "11436"))
+UPSTREAM = os.environ.get("ANNOTATION_UPSTREAM", "http://127.0.0.1:11435").rstrip("/")
+WORD_CAP = int(os.environ.get("ANNOTATION_WORD_CAP", "5"))
+MODEL = "hy-mt2-7b-q8"
+SAMPLING = {"temperature": 0.7, "top_p": 0.6, "top_k": 20, "repeat_penalty": 1.05, "num_predict": 512}
+UPSTREAM_TIMEOUT = 180
+
+# Verbatim from scripts/enriched-prototype (branch prototype/enriched-output) —
+# the 严格约束 clause is load-bearing: without it the model translates the
+# selected words into Chinese (#10 settled parameters).
+INSTRUCTION = """【待翻译文本】
+{line}
+
+【翻译任务】
+1、将【待翻译文本】翻译为简体中文，译文忠实自然；
+2、从【待翻译文本】中选出最多{cap}个最重要、最值得学习的日语词语（名词、动词、形容词、副词、惯用表达优先；不要选助词、助动词、标点、人称代词）；
+3、为每个入选词语写一句不超过20字的简体中文解释。
+
+【输出格式】严格按以下格式输出，不要输出任何其他内容：
+译文：<简体中文译文>
+词语：
+<日语原词1>｜<解释1>
+<日语原词2>｜<解释2>
+
+【严格约束】<日语原词>必须是从【待翻译文本】中逐字照抄的日语原文片段，保持日语写法，绝对不要翻译成中文，不要改写词形。"""
+
+TRAILING_STRIP = "、。？！?！…‥・ー~～♪♥→「」『』（）()【】 "
+
+# ---------------------------------------------------------------------------
+# Sudachi merge (ported from the prototype; numeric exemption widened)
+# ---------------------------------------------------------------------------
+_dic = Dictionary()
+_tokenizer = _dic.create()
+_C = Tokenizer.SplitMode.C
+_sudachi_lock = threading.Lock()
+
+
+def kata_to_hira(text: str) -> str:
+    """Deterministic katakana -> hiragana via unicode offset (see sudachi-probe)."""
+    return "".join(chr(ord(c) - 0x60) if 0x30A1 <= ord(c) <= 0x30F6 else c for c in text)
+
+
+def review_reasons(m) -> list[str]:
+    """needs_review triggers: OOV-non-数詞 ∪ 固有名詞 ∪ polyphone.
+
+    Numeric exemption checks pos[0] and pos[1]: Sudachi files numerals as
+    名詞/数詞/…, and span heads like 三 false-flagged in the prototype
+    (#10 watch item 2, #9 "numerics false-flag").
+    """
+    reasons = []
+    pos = m.part_of_speech()
+    if m.is_oov() and "数詞" not in (pos[0], pos[1]):
+        reasons.append("OOV")
+    if pos[0] == "名詞" and pos[1] == "固有名詞":
+        reasons.append("proper noun")
+    key = m.dictionary_form() or m.surface()
+    try:
+        readings = {e.reading_form() for e in _dic.lookup(key)}
+    except Exception:
+        readings = set()
+    if len(readings) > 1:
+        reasons.append(f"polyphone ({len(readings)} readings)")
+    return reasons
+
+
+def resolve_word(surface: str, tokens) -> dict:
+    """Match a model-selected surface to Sudachi tokens of the line."""
+    rec = {"surface": surface, "match": None, "needs_review": True, "reasons": [],
+           "reading_hira": None, "reading_raw": None, "pos": None}
+
+    def fill(m, match: str, extra: list[str] | None = None):
+        rec.update(
+            match=match,
+            reading_raw=m.reading_form(),
+            reading_hira=kata_to_hira(m.reading_form()),
+            pos="/".join(p for p in m.part_of_speech()[:2] if p != "*"),
+            reasons=review_reasons(m) + (extra or []),
+        )
+        rec["needs_review"] = bool(rec["reasons"])
+
+    def fill_span(span, match: str):
+        """Multi-token selection: reading = deterministic concat of token readings;
+        needs_review = union of per-token triggers (span alone is NOT a flag)."""
+        rec.update(
+            match=match,
+            reading_raw="".join(m.reading_form() for m in span),
+            reading_hira=kata_to_hira("".join(m.reading_form() for m in span)),
+            pos="/".join(p for p in span[0].part_of_speech()[:2] if p != "*"),
+        )
+        for m in span:
+            for r in review_reasons(m):
+                if r not in rec["reasons"]:
+                    rec["reasons"].append(r)
+        rec["needs_review"] = bool(rec["reasons"])
+
+    # 1. exact token match (longest wins)
+    hits = [m for m in tokens if m.surface() == surface]
+    if hits:
+        fill(max(hits, key=lambda m: len(m.surface())), "token")
+        return rec
+
+    # 2. strip trailing particles/punctuation and retry exact match (benign, no flag)
+    s = surface
+    while s and s[-1] in TRAILING_STRIP:
+        s = s[:-1]
+    if s and s != surface:
+        hits = [m for m in tokens if m.surface() == s]
+        if hits:
+            fill(max(hits, key=lambda m: len(m.surface())), "trimmed")
+            rec["surface_trimmed"] = s
+            return rec
+    target = s or surface
+
+    # 3. contiguous token span (e.g. 海へ = 海+へ): concat readings across the span
+    for i in range(len(tokens)):
+        acc, j = "", i
+        while j < len(tokens) and len(acc) < len(target):
+            acc += tokens[j].surface()
+            j += 1
+            if acc == target:
+                fill_span(list(tokens[i:j]), f"span {i}-{j - 1}")
+                return rec
+
+    # 4. standalone re-analysis (out-of-context; dictionary-default reading)
+    with _sudachi_lock:
+        solo = _tokenizer.tokenize(target, _C)
+    if len(solo) == 1:
+        fill(solo[0], "standalone", ["not matched in source line — out-of-context reading"])
+    else:
+        rec["reasons"].append("not found in source line")
+    return rec
+
+
+# ---------------------------------------------------------------------------
+# Composite call + parse + render (layout A)
+# ---------------------------------------------------------------------------
+def call_model(line: str) -> tuple[str, dict]:
+    """One composite call to Ollama's native chat API; returns (raw content, facts)."""
+    payload = {
+        "model": MODEL,
+        "stream": False,
+        "keep_alive": -1,
+        "messages": [{"role": "user", "content": INSTRUCTION.format(line=line, cap=WORD_CAP)}],
+        "options": SAMPLING,
+    }
+    req = urllib.request.Request(
+        f"{UPSTREAM}/api/chat",
+        data=json.dumps(payload).encode(),
+        headers={"Content-Type": "application/json"},
+    )
+    t0 = time.perf_counter()
+    with urllib.request.urlopen(req, timeout=UPSTREAM_TIMEOUT) as resp:
+        data = json.loads(resp.read())
+    wall = time.perf_counter() - t0
+    facts = {
+        "wall_s": round(wall, 2),
+        "prompt_tokens": data.get("prompt_eval_count", 0),
+        "eval_tokens": data.get("eval_count", 0),
+        "eval_s": round(data.get("eval_duration", 0) / 1e9, 2),
+    }
+    facts["tok_per_s"] = round(facts["eval_tokens"] / facts["eval_s"], 1) if facts["eval_s"] else None
+    return data["message"]["content"], facts
+
+
+def parse_output(raw: str) -> tuple[str | None, list[tuple[str, str]], bool]:
+    """Parse 译文 / 词语 sections. Tolerates blank lines. Returns (translation, words, parse_ok)."""
+    translation, words, ok = None, [], True
+    lines = [ln.strip() for ln in raw.splitlines()]
+    for i, ln in enumerate(lines):
+        if ln.startswith("译文："):
+            translation = ln.removeprefix("译文：").strip()
+            if not translation:  # translation on the next non-blank line
+                translation = next((x for x in lines[i + 1 :] if x), None)
+        elif ln.startswith("词语："):
+            for entry in lines[i + 1 :]:
+                if not entry:
+                    continue
+                if "｜" not in entry:
+                    break
+                surface, _, gloss = entry.partition("｜")
+                words.append((surface.strip(), gloss.strip()))
+            break
+    if translation is None:
+        ok = False
+    return translation, words, ok
+
+
+def render(translation: str, words: list[dict]) -> str:
+    """Layout A: translation / 12x― / ・word※（hira）gloss bullets."""
+    bar = "―" * 12
+    bullets = []
+    for w in words:
+        star = "※" if w["needs_review"] else ""
+        bullets.append(f"・{w['surface']}{star}（{w['reading_hira'] or '？'}）{w['gloss']}")
+    return "\n".join([translation, bar] + bullets)
+
+
+def enrich(line: str) -> tuple[str, dict]:
+    """Full pipeline: composite call -> parse -> Sudachi merge -> layout A.
+
+    On parse failure the raw model output passes through unchanged.
+    Returns (content, log record).
+    """
+    raw, facts = call_model(line)
+    translation, selected, parse_ok = parse_output(raw)
+
+    t0 = time.perf_counter()
+    words = []
+    if parse_ok:
+        with _sudachi_lock:
+            tokens = list(_tokenizer.tokenize(line, _C))
+        for surface, gloss in selected:
+            w = resolve_word(surface, tokens)
+            w["gloss"] = gloss
+            words.append(w)
+    facts["sudachi_us"] = round((time.perf_counter() - t0) * 1e6)
+
+    content = render(translation, words) if parse_ok else raw
+    record = {
+        "ts": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "src": line,
+        "parse_ok": parse_ok,
+        "words": [{"surface": w["surface"], "match": w["match"],
+                   "needs_review": w["needs_review"]} for w in words],
+        **facts,
+    }
+    return content, record
+
+
+# ---------------------------------------------------------------------------
+# HTTP layer (stdlib, boring): OpenAI-compatible surface per research #8
+# ---------------------------------------------------------------------------
+def log(record: dict) -> None:
+    print(json.dumps(record, ensure_ascii=False), flush=True)
+
+
+def extract_line(messages) -> str | None:
+    """The game line = content of the last user message (context pairs are
+    ignored by design: the composite instruction replaces client prompts)."""
+    for msg in reversed(messages):
+        if msg.get("role") != "user":
+            continue
+        content = msg.get("content")
+        if isinstance(content, str):
+            return content
+        if isinstance(content, list):  # OpenAI multipart shape — join text parts
+            return "".join(p.get("text", "") for p in content if isinstance(p, dict))
+    return None
+
+
+class Handler(BaseHTTPRequestHandler):
+    protocol_version = "HTTP/1.1"
+    server_version = "annotation-proxy/1.0"
+
+    def log_message(self, fmt, *args):  # access log -> one line, same stream
+        log({"access": fmt % args})
+
+    def _send_json(self, status: int, obj: dict) -> None:
+        body = json.dumps(obj, ensure_ascii=False).encode()
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def _send_error(self, status: int, message: str, err_type: str = "server_error") -> None:
+        self._send_json(status, {"error": {"message": message, "type": err_type, "code": None}})
+
+    def _send_sse(self, content: str, model: str) -> None:
+        """Mirror stream:true — one buffered content chunk + finish + [DONE]."""
+        created = int(time.time())
+        cid = f"chatcmpl-{int(time.time() * 1000)}"
+
+        def chunk(delta: dict, finish: str | None) -> bytes:
+            payload = {
+                "id": cid, "object": "chat.completion.chunk", "created": created, "model": model,
+                "choices": [{"index": 0, "delta": delta, "finish_reason": finish}],
+            }
+            return f"data: {json.dumps(payload, ensure_ascii=False)}\n\n".encode()
+
+        self.send_response(200)
+        self.send_header("Content-Type", "text/event-stream")
+        self.send_header("Cache-Control", "no-cache")
+        self.send_header("Connection", "keep-alive")
+        self.end_headers()
+        self.wfile.write(chunk({"role": "assistant", "content": content}, None))
+        self.wfile.write(chunk({}, "stop"))
+        self.wfile.write(b"data: [DONE]\n\n")
+        self.wfile.flush()
+
+    def do_GET(self) -> None:
+        if self.path.rstrip("/") in ("/v1/models", "/models"):
+            self._send_json(200, {
+                "object": "list",
+                "data": [{"id": MODEL, "object": "model", "created": 0, "owned_by": "llm-translator"}],
+            })
+        else:
+            self._send_error(404, f"unknown path: {self.path}", "invalid_request_error")
+
+    def do_POST(self) -> None:
+        if self.path.rstrip("/") not in ("/v1/chat/completions", "/chat/completions"):
+            self._send_error(404, f"unknown path: {self.path}", "invalid_request_error")
+            return
+        try:
+            length = int(self.headers.get("Content-Length") or 0)
+            body = json.loads(self.rfile.read(length) or b"{}")
+        except (ValueError, json.JSONDecodeError) as e:
+            self._send_error(400, f"malformed request body: {e}", "invalid_request_error")
+            return
+
+        messages = body.get("messages") or []
+        line = extract_line(messages)
+        if not line:
+            self._send_error(400, "no user message in `messages`", "invalid_request_error")
+            return
+        stream = body.get("stream") is True  # key absent => non-stream (#8)
+
+        try:
+            content, record = enrich(line)
+        except urllib.error.URLError as e:
+            log({"ts": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                 "src": line, "error": f"upstream: {e!r}"})
+            self._send_error(502, f"upstream Ollama call failed: {e}")
+            return
+        except Exception as e:  # exact error recorded before any route switch
+            log({"ts": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                 "src": line, "error": f"{type(e).__name__}: {e}"})
+            self._send_error(500, f"{type(e).__name__}: {e}")
+            return
+
+        record["stream"] = stream
+        log(record)
+        if stream:
+            self._send_sse(content, MODEL)
+        else:
+            self._send_json(200, {
+                "id": f"chatcmpl-{int(time.time() * 1000)}",
+                "object": "chat.completion",
+                "created": int(time.time()),
+                "model": MODEL,
+                "choices": [{"index": 0,
+                             "message": {"role": "assistant", "content": content},
+                             "finish_reason": "stop"}],
+                "usage": {"prompt_tokens": record["prompt_tokens"],
+                          "completion_tokens": record["eval_tokens"],
+                          "total_tokens": record["prompt_tokens"] + record["eval_tokens"]},
+            })
+
+
+def main() -> None:
+    server = ThreadingHTTPServer(("0.0.0.0", PORT), Handler)
+    server.daemon_threads = True
+    log({"ts": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+         "event": "annotation-proxy listening", "port": PORT,
+         "upstream": UPSTREAM, "model": MODEL, "word_cap": WORD_CAP})
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+
+
+if __name__ == "__main__":
+    main()

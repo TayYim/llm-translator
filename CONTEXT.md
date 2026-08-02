@@ -8,7 +8,7 @@ The destination criterion of this effort (wayfinder map #7): LunaTranslator on a
 
 The OpenAI-compatible HTTP interface this machine (MacBook) exposes (base URL ending in `/v1`). The only surface through which LunaTranslator connects to this project; the project itself ships no UI.
 
-Two lines coexist (map #7): the **plain line** (Ollama direct, port 11435) and the **enriched line** (the Annotation proxy, its own port), switchable by repointing LunaTranslator.
+Two lines coexist (map #7): the **plain line** (Ollama direct, port 11435) and the **enriched line** (the Annotation proxy, port 11436), switchable by repointing LunaTranslator.
 
 ## Enriched line
 
@@ -35,6 +35,20 @@ scripts/hymt2-server status   # pid, uptime, resident model, health
 - LunaTranslator endpoint: `http://<mac-lan-ip>:11435/v1`, any non-empty API key, model `hy-mt2-7b-q8` (current LAN IP: `ipconfig getifaddr en0`).
 - Pid + log: `~/.local/state/llm-translator/`.
 - The Ollama desktop app stays installed (the `ollama` CLI symlinks into Ollama.app) but is never launched; 11435 cannot collide with its 11434.
+
+## Running the annotation proxy
+
+The enriched line (wayfinder #12) follows the same pattern — on-demand, agent-operated, never at login; it requires the Hy-MT2 server to be running:
+
+```
+scripts/annotation-server start    # bind 0.0.0.0:11436, requires hymt2-server up
+scripts/annotation-server stop     # SIGTERM
+scripts/annotation-server status   # pid, uptime, upstream health
+```
+
+- LunaTranslator endpoint: `http://<mac-lan-ip>:11436/v1`, any non-empty API key, model `hy-mt2-7b-q8` — same backend (大模型通用接口) as the plain line; repoint the URL to switch lines.
+- Pid: `~/.local/state/llm-translator/proxy.pid`; log: `proxy.log` — one JSON line per request with per-line latency (`wall_s`, `tok_per_s`), the latency watch-line's evidence feed.
+- Tuning (env): `ANNOTATION_PROXY_PORT`, `ANNOTATION_UPSTREAM`, `ANNOTATION_WORD_CAP`; the composite instruction is the `INSTRUCTION` constant in `scripts/annotation-proxy`.
 
 ## Resident tier
 

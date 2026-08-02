@@ -1,0 +1,123 @@
+#!/bin/bash
+# annotation-server — start/stop/status the annotation proxy (enriched line).
+#
+# Same operating pattern as scripts/hymt2-server (user decision 2026-08-01,
+# wayfinder #6): background, on-demand only, never at login; agents run this
+# on the user's behalf. Requires the Hy-MT2 server on 127.0.0.1:11435.
+#
+#   scripts/annotation-server start    bind 0.0.0.0:11436
+#   scripts/annotation-server stop     SIGTERM the proxy
+#   scripts/annotation-server status   pid, port, health
+#
+# LunaTranslator connects to http://<mac-lan-ip>:11436/v1 (any API key,
+# model: hy-mt2-7b-q8). The plain line on 11435 stays untouched as fallback —
+# switch by repointing LunaTranslator. State (pid, log):
+# ~/.local/state/llm-translator/. Per-line latency is logged to proxy.log
+# (one JSON line per request) — the evidence feed for the latency watch-line.
+#
+# Tuning (env, per #11): ANNOTATION_PROXY_PORT, ANNOTATION_UPSTREAM,
+# ANNOTATION_WORD_CAP.
+
+set -euo pipefail
+
+PORT="${ANNOTATION_PROXY_PORT:-11436}"
+STATE_DIR="$HOME/.local/state/llm-translator"
+PID_FILE="$STATE_DIR/proxy.pid"
+LOG_FILE="$STATE_DIR/proxy.log"
+BASE="http://127.0.0.1:$PORT"
+UPSTREAM_BASE="http://127.0.0.1:11435"
+REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+PYTHON="$REPO_ROOT/.venv/bin/python"
+PROXY="$REPO_ROOT/scripts/annotation-proxy"
+
+mkdir -p "$STATE_DIR"
+
+pid_alive() { [[ -f "$PID_FILE" ]] && kill -0 "$(cat "$PID_FILE")" 2>/dev/null; }
+port_owner() { lsof -nP -iTCP:"$PORT" -sTCP:LISTEN -t 2>/dev/null | head -1 || true; }
+
+wait_ready() { # proxy up and answering
+  for _ in $(seq 1 40); do
+    curl -sf --max-time 2 "$BASE/v1/models" >/dev/null 2>&1 && return 0
+    sleep 0.5
+  done
+  echo "error: proxy did not answer on $BASE within 20s — last log lines:" >&2
+  tail -5 "$LOG_FILE" >&2 || true
+  return 1
+}
+
+check_upstream() { # Hy-MT2 server must be up; the proxy only annotates through it
+  if ! curl -sf --max-time 2 "$UPSTREAM_BASE/v1/models" >/dev/null 2>&1; then
+    echo "error: Hy-MT2 server is not answering on $UPSTREAM_BASE — start it first:" >&2
+    echo "  scripts/hymt2-server start" >&2
+    exit 1
+  fi
+}
+
+cmd_start() {
+  if pid_alive; then
+    echo "already running (pid $(cat "$PID_FILE"))"
+  else
+    rm -f "$PID_FILE"
+    local owner; owner="$(port_owner)"
+    if [[ -n "$owner" ]]; then
+      echo "error: port $PORT is held by pid $owner:" >&2
+      ps -p "$owner" -o pid,command >&2
+      exit 1
+    fi
+    check_upstream
+    nohup "$PYTHON" "$PROXY" >>"$LOG_FILE" 2>&1 &
+    echo $! > "$PID_FILE"
+    echo "started annotation proxy on 0.0.0.0:$PORT (pid $(cat "$PID_FILE"))"
+  fi
+  wait_ready
+  cmd_status
+}
+
+cmd_stop() {
+  if ! pid_alive; then
+    rm -f "$PID_FILE"
+    echo "not running"
+    exit 0
+  fi
+  local pid; pid="$(cat "$PID_FILE")"
+  kill "$pid" 2>/dev/null || true
+  for _ in $(seq 1 20); do
+    kill -0 "$pid" 2>/dev/null || break
+    sleep 0.5
+  done
+  if kill -0 "$pid" 2>/dev/null; then
+    kill -9 "$pid" 2>/dev/null || true
+    echo "force-killed $pid"
+  fi
+  rm -f "$PID_FILE"
+  echo "stopped"
+}
+
+cmd_status() {
+  if pid_alive; then
+    local pid etime; pid="$(cat "$PID_FILE")"
+    etime="$(ps -p "$pid" -o etime= | tr -d ' ')"
+    echo "running: pid $pid, up $etime, listening 0.0.0.0:$PORT"
+    if curl -sf --max-time 3 "$UPSTREAM_BASE/v1/models" >/dev/null 2>&1; then
+      echo "upstream: Hy-MT2 server answering on $UPSTREAM_BASE"
+    else
+      echo "upstream: WARNING — Hy-MT2 server not answering on $UPSTREAM_BASE"
+    fi
+  else
+    rm -f "$PID_FILE"
+    local owner; owner="$(port_owner)"
+    if [[ -n "$owner" ]]; then
+      echo "stopped (but port $PORT is held by pid $owner, not under script control)"
+      ps -p "$owner" -o pid,command
+    else
+      echo "stopped"
+    fi
+  fi
+}
+
+case "${1:-}" in
+  start)  cmd_start  ;;
+  stop)   cmd_stop   ;;
+  status) cmd_status ;;
+  *) echo "usage: $0 start|stop|status" >&2; exit 2 ;;
+esac
