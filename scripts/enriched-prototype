@@ -1,0 +1,313 @@
+#!/usr/bin/env python3
+"""PROTOTYPE (throwaway) — enriched-line output format probe.
+
+Wayfinder ticket #10 (map #7): what exact per-line text format and word cap
+does the enriched output use — and is Hy-MT2's one-call
+translation + word-selection + gloss good enough to ship?
+
+Question being prototyped (one paragraph, per /prototype):
+  Per VN-style line, one composite Hy-MT2 call produces translation + selected
+  important words + one-line zh glosses; Sudachi supplies verified readings and
+  needs_review flags; we render candidate plain-text layouts and measure warm
+  per-line latency. The user reacts to real output; the reaction settles the
+  layout, the word cap, and the one-call quality verdict.
+
+Method:
+  1. composite instruction to hy-mt2-7b-q8 at official sampling defaults
+     (temp 0.7, top_p 0.6, top_k 20, rep_penalty 1.05) via Ollama /api/chat;
+  2. Sudachi (mode C) resolves each selected word: reading (hiragana display,
+     raw katakana kept), POS, needs_review =
+       OOV-non-数詞  ∪  固有名詞  ∪  polyphone (dict lookup: >1 reading);
+  3. render layouts A (bullets) / B (inline) / C (numbered), translation first;
+  4. record per-line timings + tokens to a JSON results file.
+
+Run:  .venv/bin/python scripts/enriched-prototype [--cap 5] [--only 0,3,8] [--out FILE]
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import statistics
+import time
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+
+from sudachipy import Dictionary, Tokenizer
+
+BASE = "http://127.0.0.1:11435"
+MODEL = "hy-mt2-7b-q8"
+SAMPLING = {"temperature": 0.7, "top_p": 0.6, "top_k": 20, "repeat_penalty": 1.05, "num_predict": 512}
+
+# Same representative VN-style lines as scripts/sudachi-probe.
+LINES = [
+    "先輩、ちょっと待ってくださいよ!",                    # polite dialogue
+    "マジで言ってんの?うっせぇわ",                        # slang + contractions
+    "桜庭さんは天音学園の三年生です",                     # person name + institution
+    "明日、一緒に海へ行かない?",                          # 明日 polyphone
+    "彼女は楽器が得意で、毎日楽しく練習している",          # 楽 polyphone
+    "コンビニでアイスを買って、ゲームセンターに寄った",     # katakana loanwords
+    "お姉ちゃん、ケーキ食べる?",                          # long vowel ー
+    "霞ヶ丘学園の前で待ち合わせだよ",                     # ヶ in a place name
+    "今夜、魔界転生の儀式が始まる",                       # fantasy coinage (OOV)
+    "知らねーよ、勝手にすれば?",                          # rough slang
+    "ヴィランの正体は幼馴染だった",                       # ヴ + 幼馴染
+]
+
+TRAILING_STRIP = "、。？！?！…‥・ー~～♪♥→「」『』（）()【】 "
+
+INSTRUCTION = """【待翻译文本】
+{line}
+
+【翻译任务】
+1、将【待翻译文本】翻译为简体中文，译文忠实自然；
+2、从【待翻译文本】中选出最多{cap}个最重要、最值得学习的日语词语（名词、动词、形容词、副词、惯用表达优先；不要选助词、助动词、标点、人称代词）；
+3、为每个入选词语写一句不超过20字的简体中文解释。
+
+【输出格式】严格按以下格式输出，不要输出任何其他内容：
+译文：<简体中文译文>
+词语：
+<日语原词1>｜<解释1>
+<日语原词2>｜<解释2>
+
+【严格约束】<日语原词>必须是从【待翻译文本】中逐字照抄的日语原文片段，保持日语写法，绝对不要翻译成中文，不要改写词形。"""
+
+
+def kata_to_hira(text: str) -> str:
+    """Deterministic katakana -> hiragana via unicode offset (see sudachi-probe)."""
+    return "".join(chr(ord(c) - 0x60) if 0x30A1 <= ord(c) <= 0x30F6 else c for c in text)
+
+
+def call_model(line: str, cap: int) -> tuple[str, dict]:
+    """One composite call; returns (raw content, timing/token facts)."""
+    payload = {
+        "model": MODEL,
+        "stream": False,
+        "keep_alive": -1,
+        "messages": [{"role": "user", "content": INSTRUCTION.format(line=line, cap=cap)}],
+        "options": SAMPLING,
+    }
+    req = urllib.request.Request(
+        f"{BASE}/api/chat",
+        data=json.dumps(payload).encode(),
+        headers={"Content-Type": "application/json"},
+    )
+    t0 = time.perf_counter()
+    with urllib.request.urlopen(req, timeout=180) as resp:
+        data = json.loads(resp.read())
+    wall = time.perf_counter() - t0
+    facts = {
+        "wall_s": round(wall, 2),
+        "total_s": round(data.get("total_duration", 0) / 1e9, 2),
+        "prompt_eval_s": round(data.get("prompt_eval_duration", 0) / 1e9, 2),
+        "prompt_tokens": data.get("prompt_eval_count", 0),
+        "eval_s": round(data.get("eval_duration", 0) / 1e9, 2),
+        "eval_tokens": data.get("eval_count", 0),
+    }
+    facts["tok_per_s"] = round(facts["eval_tokens"] / facts["eval_s"], 1) if facts["eval_s"] else None
+    return data["message"]["content"], facts
+
+
+def parse_output(raw: str) -> tuple[str | None, list[tuple[str, str]], bool]:
+    """Parse 译文 / 词语 sections. Tolerates blank lines. Returns (translation, words, parse_ok)."""
+    translation, words, ok = None, [], True
+    lines = [ln.strip() for ln in raw.splitlines()]
+    for i, ln in enumerate(lines):
+        if ln.startswith("译文："):
+            translation = ln.removeprefix("译文：").strip()
+            if not translation:  # translation on the next non-blank line
+                translation = next((x for x in lines[i + 1 :] if x), None)
+        elif ln.startswith("词语："):
+            for entry in lines[i + 1 :]:
+                if not entry:
+                    continue
+                if "｜" not in entry:
+                    break
+                surface, _, gloss = entry.partition("｜")
+                words.append((surface.strip(), gloss.strip()))
+            break
+    if translation is None:
+        ok = False
+    return translation, words, ok
+
+
+# ---------------------------------------------------------------------------
+# Sudachi merge
+# ---------------------------------------------------------------------------
+dic = Dictionary()
+tokenizer = dic.create()
+C = Tokenizer.SplitMode.C
+
+
+def is_proper(pos: tuple) -> bool:
+    return pos[0] == "名詞" and pos[1] == "固有名詞"
+
+
+def review_reasons(m) -> list[str]:
+    """needs_review triggers (map #7 standing decisions): OOV-non-数詞 ∪ 固有名詞 ∪ polyphone."""
+    reasons = []
+    pos = m.part_of_speech()
+    if m.is_oov() and pos[0] != "数詞":
+        reasons.append("OOV")
+    if is_proper(pos):
+        reasons.append("proper noun")
+    key = m.dictionary_form() or m.surface()
+    try:
+        readings = {e.reading_form() for e in dic.lookup(key)}
+    except Exception:
+        readings = set()
+    if len(readings) > 1:
+        reasons.append(f"polyphone ({len(readings)} readings)")
+    return reasons
+
+
+def resolve_word(surface: str, tokens) -> dict:
+    """Match a model-selected surface to Sudachi tokens of the line."""
+    rec = {"surface": surface, "match": None, "needs_review": True, "reasons": [], "reading_hira": None, "reading_raw": None, "pos": None}
+
+    def fill(m, match: str, extra: list[str] | None = None):
+        rec.update(
+            match=match,
+            reading_raw=m.reading_form(),
+            reading_hira=kata_to_hira(m.reading_form()),
+            pos="/".join(p for p in m.part_of_speech()[:2] if p != "*"),
+            reasons=review_reasons(m) + (extra or []),
+        )
+        rec["needs_review"] = bool(rec["reasons"])
+
+    def fill_span(span, match: str):
+        """Multi-token selection: reading = deterministic concat of token readings;
+        needs_review = union of per-token triggers (span alone is NOT a flag)."""
+        rec.update(
+            match=match,
+            reading_raw="".join(m.reading_form() for m in span),
+            reading_hira=kata_to_hira("".join(m.reading_form() for m in span)),
+            pos="/".join(p for p in span[0].part_of_speech()[:2] if p != "*"),
+        )
+        for m in span:
+            for r in review_reasons(m):
+                if r not in rec["reasons"]:
+                    rec["reasons"].append(r)
+        rec["needs_review"] = bool(rec["reasons"])
+
+    # 1. exact token match (longest wins)
+    hits = [m for m in tokens if m.surface() == surface]
+    if hits:
+        fill(max(hits, key=lambda m: len(m.surface())), "token")
+        return rec
+
+    # 2. strip trailing particles/punctuation and retry exact match (benign, no flag)
+    s = surface
+    while s and s[-1] in TRAILING_STRIP:
+        s = s[:-1]
+    if s and s != surface:
+        hits = [m for m in tokens if m.surface() == s]
+        if hits:
+            fill(max(hits, key=lambda m: len(m.surface())), "trimmed")
+            rec["surface_trimmed"] = s
+            return rec
+    target = s or surface
+
+    # 3. contiguous token span (e.g. 海へ = 海+へ): concat readings across the span
+    for i in range(len(tokens)):
+        acc, j = "", i
+        while j < len(tokens) and len(acc) < len(target):
+            acc += tokens[j].surface()
+            j += 1
+            if acc == target:
+                fill_span(list(tokens[i:j]), f"span {i}-{j - 1}")
+                return rec
+
+    # 4. standalone re-analysis (out-of-context; dictionary-default reading)
+    solo = tokenizer.tokenize(target, C)
+    if len(solo) == 1:
+        fill(solo[0], "standalone", ["not matched in source line — out-of-context reading"])
+    else:
+        rec["reasons"].append("not found in source line")
+    return rec
+
+
+# ---------------------------------------------------------------------------
+# Layouts (translation first, annotations after)
+# ---------------------------------------------------------------------------
+def ann_a(w) -> str:
+    star = "※" if w["needs_review"] else ""
+    return f"・{w['surface']}{star}（{w['reading_hira'] or '？'}）{w['gloss']}"
+
+
+def ann_b(w) -> str:
+    star = "※" if w["needs_review"] else ""
+    return f"{w['surface']}{star}【{w['reading_hira'] or '？'}】{w['gloss']}"
+
+
+def render_layouts(translation: str, words: list[dict]) -> dict[str, str]:
+    bar = "―" * 12
+    a = "\n".join([translation, bar] + [ann_a(w) for w in words])
+    b = "\n".join([translation, bar, "　".join(ann_b(w) for w in words)])
+    c = "\n".join([translation, bar] + [f"{i}. {ann_a(w).removeprefix('・')}" for i, w in enumerate(words, 1)])
+    return {"A bullets": a, "B inline": b, "C numbered": c}
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--cap", type=int, default=5, help="max words per line the model may select")
+    ap.add_argument("--only", type=str, default=None, help="comma-separated line indices, e.g. 0,3,8")
+    ap.add_argument("--out", type=str, default="scripts/enriched-prototype.results.json")
+    args = ap.parse_args()
+
+    idx = [int(x) for x in args.only.split(",")] if args.only else range(len(LINES))
+    records = []
+
+    for n, i in enumerate(idx, 1):
+        line = LINES[i]
+        print(f"\n{'=' * 74}\n[{n}/{len(list(idx))}] {line}\n{'=' * 74}")
+
+        raw, facts = call_model(line, args.cap)
+        translation, selected, parse_ok = parse_output(raw)
+
+        t0 = time.perf_counter()
+        tokens = list(tokenizer.tokenize(line, C))
+        words = []
+        for surface, gloss in selected:
+            w = resolve_word(surface, tokens)
+            w["gloss"] = gloss
+            words.append(w)
+        facts["sudachi_us"] = round((time.perf_counter() - t0) * 1e6)
+
+        if not parse_ok:
+            print("!! PARSE FAILURE — raw model output below, layouts skipped")
+            print(raw)
+        else:
+            for name, text in render_layouts(translation, words).items():
+                print(f"\n--- layout {name} ---\n{text}")
+            print("\n--- merge detail ---")
+            for w in words:
+                flag = f"needs_review: {', '.join(w['reasons'])}" if w["needs_review"] else "ok"
+                print(f"  {w['surface']:10s} {w['reading_raw'] or '-':12s} {w['reading_hira'] or '-':10s} "
+                      f"{w['pos'] or '-':10s} match={w['match'] or '-':10s} {flag}")
+        print(f"\n--- latency ---  total {facts['total_s']}s (prompt {facts['prompt_eval_s']}s/"
+              f"{facts['prompt_tokens']}tok + eval {facts['eval_s']}s/{facts['eval_tokens']}tok"
+              f" = {facts['tok_per_s']} tok/s)  sudachi {facts['sudachi_us']}µs")
+        print(f"--- raw model output ---\n{raw}")
+
+        records.append({"line": line, "cap": args.cap, "parse_ok": parse_ok,
+                        "translation": translation, "words": words, "timing": facts, "raw": raw})
+
+    totals = [r["timing"]["total_s"] for r in records]
+    if totals:
+        ts = sorted(totals)
+        print(f"\n{'=' * 74}\nLATENCY SUMMARY (cap={args.cap}, {len(totals)} lines): "
+              f"mean {statistics.mean(ts):.1f}s  p50 {ts[len(ts) // 2]:.1f}s  "
+              f"max {ts[-1]:.1f}s\n{'=' * 74}")
+
+    out = Path(args.out)
+    payload = {"prototype": "enriched-prototype (wayfinder #10)", "cap": args.cap,
+               "model": MODEL, "sampling": SAMPLING,
+               "run_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "records": records}
+    out.write_text(json.dumps(payload, ensure_ascii=False, indent=2))
+    print(f"results -> {out}")
+
+
+if __name__ == "__main__":
+    main()

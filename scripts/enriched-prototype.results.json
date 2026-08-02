@@ -1,0 +1,581 @@
+{
+  "prototype": "enriched-prototype (wayfinder #10)",
+  "cap": 5,
+  "model": "hy-mt2-7b-q8",
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.6,
+    "top_k": 20,
+    "repeat_penalty": 1.05,
+    "num_predict": 512
+  },
+  "run_at": "2026-08-02T01:08:33+00:00",
+  "records": [
+    {
+      "line": "先輩、ちょっと待ってくださいよ!",
+      "cap": 5,
+      "parse_ok": true,
+      "translation": "学长，请稍等一下！",
+      "words": [
+        {
+          "surface": "待ってください",
+          "match": "span 3-5",
+          "needs_review": false,
+          "reasons": [],
+          "reading_hira": "まってください",
+          "reading_raw": "マッテクダサイ",
+          "pos": "動詞/一般",
+          "gloss": "请稍等"
+        },
+        {
+          "surface": "先輩",
+          "match": "token",
+          "needs_review": false,
+          "reasons": [],
+          "reading_hira": "せんぱい",
+          "reading_raw": "センパイ",
+          "pos": "名詞/普通名詞",
+          "gloss": "学长"
+        }
+      ],
+      "timing": {
+        "wall_s": 2.1,
+        "total_s": 2.08,
+        "prompt_eval_s": 0.07,
+        "prompt_tokens": 206,
+        "eval_s": 1.92,
+        "eval_tokens": 30,
+        "tok_per_s": 15.6,
+        "sudachi_us": 18983
+      },
+      "raw": "译文：学长，请稍等一下！\n词语：\n待ってください｜请稍等\n先輩｜学长"
+    },
+    {
+      "line": "マジで言ってんの?うっせぇわ",
+      "cap": 5,
+      "parse_ok": true,
+      "translation": "你认真的吗？闭嘴吧。",
+      "words": [
+        {
+          "surface": "マジで",
+          "match": "span 0-1",
+          "needs_review": false,
+          "reasons": [],
+          "reading_hira": "まじで",
+          "reading_raw": "マジデ",
+          "pos": "形状詞/一般",
+          "gloss": "表示说话人的态度十分认真。"
+        },
+        {
+          "surface": "言ってんの",
+          "match": "span 2-4",
+          "needs_review": true,
+          "reasons": [
+            "polyphone (2 readings)"
+          ],
+          "reading_hira": "いってんの",
+          "reading_raw": "イッテンノ",
+          "pos": "動詞/一般",
+          "gloss": "用于反问，表示对对方发言的质疑。"
+        },
+        {
+          "surface": "うっせぇわ",
+          "match": "span 6-8",
+          "needs_review": false,
+          "reasons": [],
+          "reading_hira": "うっせぇわ",
+          "reading_raw": "ウッセェワ",
+          "pos": "動詞/一般",
+          "gloss": "用于斥责对方，意为“吵死了”。"
+        }
+      ],
+      "timing": {
+        "wall_s": 4.11,
+        "total_s": 4.11,
+        "prompt_eval_s": 0.07,
+        "prompt_tokens": 207,
+        "eval_s": 3.92,
+        "eval_tokens": 60,
+        "tok_per_s": 15.3,
+        "sudachi_us": 9269
+      },
+      "raw": "译文：你认真的吗？闭嘴吧。\n词语：\nマジで｜表示说话人的态度十分认真。\n言ってんの｜用于反问，表示对对方发言的质疑。\nうっせぇわ｜用于斥责对方，意为“吵死了”。"
+    },
+    {
+      "line": "桜庭さんは天音学園の三年生です",
+      "cap": 5,
+      "parse_ok": true,
+      "translation": "樱庭さん是天音学园的三年级学生。",
+      "words": [
+        {
+          "surface": "三年生",
+          "match": "span 6-7",
+          "needs_review": true,
+          "reasons": [
+            "OOV",
+            "polyphone (4 readings)"
+          ],
+          "reading_hira": "さんねんせい",
+          "reading_raw": "サンネンセイ",
+          "pos": "名詞/数詞",
+          "gloss": "指日本的中学三年级学生。"
+        },
+        {
+          "surface": "学園",
+          "match": "token",
+          "needs_review": false,
+          "reasons": [],
+          "reading_hira": "がくえん",
+          "reading_raw": "ガクエン",
+          "pos": "名詞/普通名詞",
+          "gloss": "指日本的教育机构，如学校或学院。"
+        }
+      ],
+      "timing": {
+        "wall_s": 2.93,
+        "total_s": 2.92,
+        "prompt_eval_s": 0.07,
+        "prompt_tokens": 207,
+        "eval_s": 2.73,
+        "eval_tokens": 42,
+        "tok_per_s": 15.4,
+        "sudachi_us": 6865
+      },
+      "raw": "译文：樱庭さん是天音学园的三年级学生。\n词语：\n三年生｜指日本的中学三年级学生。\n学園｜指日本的教育机构，如学校或学院。"
+    },
+    {
+      "line": "明日、一緒に海へ行かない?",
+      "cap": 5,
+      "parse_ok": true,
+      "translation": "明天一起去看海吗？",
+      "words": [
+        {
+          "surface": "一緒に",
+          "match": "span 2-3",
+          "needs_review": false,
+          "reasons": [],
+          "reading_hira": "いっしょに",
+          "reading_raw": "イッショニ",
+          "pos": "名詞/普通名詞",
+          "gloss": "一起"
+        },
+        {
+          "surface": "海へ",
+          "match": "span 4-5",
+          "needs_review": true,
+          "reasons": [
+            "polyphone (2 readings)"
+          ],
+          "reading_hira": "うみへ",
+          "reading_raw": "ウミヘ",
+          "pos": "名詞/普通名詞",
+          "gloss": "去海边"
+        },
+        {
+          "surface": "行かない",
+          "match": "span 6-7",
+          "needs_review": true,
+          "reasons": [
+            "polyphone (2 readings)"
+          ],
+          "reading_hira": "いかない",
+          "reading_raw": "イカナイ",
+          "pos": "動詞/非自立可能",
+          "gloss": "不去"
+        }
+      ],
+      "timing": {
+        "wall_s": 2.26,
+        "total_s": 2.25,
+        "prompt_eval_s": 0.07,
+        "prompt_tokens": 204,
+        "eval_s": 2.06,
+        "eval_tokens": 32,
+        "tok_per_s": 15.5,
+        "sudachi_us": 9128
+      },
+      "raw": "译文：明天一起去看海吗？\n词语：\n一緒に｜一起\n海へ｜去海边\n行かない｜不去"
+    },
+    {
+      "line": "彼女は楽器が得意で、毎日楽しく練習している",
+      "cap": 5,
+      "parse_ok": true,
+      "translation": "她擅长乐器，每天都在开心地练习。",
+      "words": [
+        {
+          "surface": "得意",
+          "match": "token",
+          "needs_review": false,
+          "reasons": [],
+          "reading_hira": "とくい",
+          "reading_raw": "トクイ",
+          "pos": "名詞/普通名詞",
+          "gloss": "指某人擅长或精通某事。"
+        },
+        {
+          "surface": "練習",
+          "match": "token",
+          "needs_review": false,
+          "reasons": [],
+          "reading_hira": "れんしゅう",
+          "reading_raw": "レンシュウ",
+          "pos": "名詞/普通名詞",
+          "gloss": "指为了提升技能而进行的重复训练。"
+        },
+        {
+          "surface": "毎日",
+          "match": "token",
+          "needs_review": false,
+          "reasons": [],
+          "reading_hira": "まいにち",
+          "reading_raw": "マイニチ",
+          "pos": "名詞/普通名詞",
+          "gloss": "每天、每日。"
+        },
+        {
+          "surface": "楽しく",
+          "match": "token",
+          "needs_review": false,
+          "reasons": [],
+          "reading_hira": "たのしく",
+          "reading_raw": "タノシク",
+          "pos": "形容詞/一般",
+          "gloss": "以快乐的心情、愉快地。"
+        },
+        {
+          "surface": "趣味",
+          "match": "standalone",
+          "needs_review": true,
+          "reasons": [
+            "not matched in source line — out-of-context reading"
+          ],
+          "reading_hira": "しゅみ",
+          "reading_raw": "シュミ",
+          "pos": "名詞/普通名詞",
+          "gloss": "指令人感兴趣的爱好或活动。"
+        }
+      ],
+      "timing": {
+        "wall_s": 4.99,
+        "total_s": 4.99,
+        "prompt_eval_s": 0.07,
+        "prompt_tokens": 214,
+        "eval_s": 4.79,
+        "eval_tokens": 73,
+        "tok_per_s": 15.2,
+        "sudachi_us": 8961
+      },
+      "raw": "译文：她擅长乐器，每天都在开心地练习。\n词语：\n得意｜指某人擅长或精通某事。\n練習｜指为了提升技能而进行的重复训练。\n毎日｜每天、每日。\n楽しく｜以快乐的心情、愉快地。\n趣味｜指令人感兴趣的爱好或活动。"
+    },
+    {
+      "line": "コンビニでアイスを買って、ゲームセンターに寄った",
+      "cap": 5,
+      "parse_ok": true,
+      "translation": "在便利店买了冰品，还去了游戏厅。",
+      "words": [
+        {
+          "surface": "コンビニ",
+          "match": "token",
+          "needs_review": false,
+          "reasons": [],
+          "reading_hira": "こんびに",
+          "reading_raw": "コンビニ",
+          "pos": "名詞/普通名詞",
+          "gloss": "指便利店。"
+        },
+        {
+          "surface": "アイス",
+          "match": "token",
+          "needs_review": false,
+          "reasons": [],
+          "reading_hira": "あいす",
+          "reading_raw": "アイス",
+          "pos": "名詞/普通名詞",
+          "gloss": "冰制品。"
+        },
+        {
+          "surface": "ゲームセンター",
+          "match": "token",
+          "needs_review": false,
+          "reasons": [],
+          "reading_hira": "げーむせんたー",
+          "reading_raw": "ゲームセンター",
+          "pos": "名詞/普通名詞",
+          "gloss": "游戏厅。"
+        }
+      ],
+      "timing": {
+        "wall_s": 3.17,
+        "total_s": 3.17,
+        "prompt_eval_s": 0.07,
+        "prompt_tokens": 216,
+        "eval_s": 2.97,
+        "eval_tokens": 46,
+        "tok_per_s": 15.5,
+        "sudachi_us": 6686
+      },
+      "raw": "译文：在便利店买了冰品，还去了游戏厅。\n词语：\nコンビニ｜指便利店。\nアイス｜冰制品。\nゲームセンター｜游戏厅。"
+    },
+    {
+      "line": "お姉ちゃん、ケーキ食べる?",
+      "cap": 5,
+      "parse_ok": true,
+      "translation": "姐姐，要吃蛋糕吗？",
+      "words": [
+        {
+          "surface": "お姉ちゃん",
+          "match": "token",
+          "needs_review": false,
+          "reasons": [],
+          "reading_hira": "おねえちゃん",
+          "reading_raw": "オネエチャン",
+          "pos": "名詞/普通名詞",
+          "gloss": "对年长女性的亲昵称呼"
+        },
+        {
+          "surface": "ケーキ",
+          "match": "token",
+          "needs_review": false,
+          "reasons": [],
+          "reading_hira": "けーき",
+          "reading_raw": "ケーキ",
+          "pos": "名詞/普通名詞",
+          "gloss": "蛋糕"
+        },
+        {
+          "surface": "食べる",
+          "match": "token",
+          "needs_review": false,
+          "reasons": [],
+          "reading_hira": "たべる",
+          "reading_raw": "タベル",
+          "pos": "動詞/一般",
+          "gloss": "吃"
+        }
+      ],
+      "timing": {
+        "wall_s": 2.91,
+        "total_s": 2.91,
+        "prompt_eval_s": 0.07,
+        "prompt_tokens": 207,
+        "eval_s": 2.72,
+        "eval_tokens": 42,
+        "tok_per_s": 15.4,
+        "sudachi_us": 3818
+      },
+      "raw": "译文：姐姐，要吃蛋糕吗？\n词语：\nお姉ちゃん｜对年长女性的亲昵称呼\nケーキ｜蛋糕\n食べる｜吃"
+    },
+    {
+      "line": "霞ヶ丘学園の前で待ち合わせだよ",
+      "cap": 5,
+      "parse_ok": true,
+      "translation": "在霞丘学园前面见面吧。",
+      "words": [
+        {
+          "surface": "待ち合わせ",
+          "match": "token",
+          "needs_review": false,
+          "reasons": [],
+          "reading_hira": "まちあわせ",
+          "reading_raw": "マチアワセ",
+          "pos": "名詞/普通名詞",
+          "gloss": "约定见面的时间地点"
+        },
+        {
+          "surface": "前",
+          "match": "token",
+          "needs_review": true,
+          "reasons": [
+            "polyphone (2 readings)"
+          ],
+          "reading_hira": "まえ",
+          "reading_raw": "マエ",
+          "pos": "名詞/普通名詞",
+          "gloss": "……的前方"
+        },
+        {
+          "surface": "学園",
+          "match": "token",
+          "needs_review": false,
+          "reasons": [],
+          "reading_hira": "がくえん",
+          "reading_raw": "ガクエン",
+          "pos": "名詞/普通名詞",
+          "gloss": "学校"
+        }
+      ],
+      "timing": {
+        "wall_s": 2.77,
+        "total_s": 2.77,
+        "prompt_eval_s": 0.07,
+        "prompt_tokens": 210,
+        "eval_s": 2.58,
+        "eval_tokens": 40,
+        "tok_per_s": 15.5,
+        "sudachi_us": 6714
+      },
+      "raw": "译文：在霞丘学园前面见面吧。\n词语：\n待ち合わせ｜约定见面的时间地点\n前｜……的前方\n学園｜学校"
+    },
+    {
+      "line": "今夜、魔界転生の儀式が始まる",
+      "cap": 5,
+      "parse_ok": true,
+      "translation": "今夜，魔界转生仪式即将开始。",
+      "words": [
+        {
+          "surface": "儀式",
+          "match": "token",
+          "needs_review": false,
+          "reasons": [],
+          "reading_hira": "ぎしき",
+          "reading_raw": "ギシキ",
+          "pos": "名詞/普通名詞",
+          "gloss": "指特定的典礼或仪式活动。"
+        },
+        {
+          "surface": "転生",
+          "match": "token",
+          "needs_review": true,
+          "reasons": [
+            "polyphone (2 readings)"
+          ],
+          "reading_hira": "てんしょう",
+          "reading_raw": "テンショウ",
+          "pos": "名詞/普通名詞",
+          "gloss": "指灵魂或生命从一种形态转换为另一种形态。"
+        },
+        {
+          "surface": "魔界",
+          "match": "token",
+          "needs_review": false,
+          "reasons": [],
+          "reading_hira": "まかい",
+          "reading_raw": "マカイ",
+          "pos": "名詞/普通名詞",
+          "gloss": "魔法生物或邪恶力量所居住的领域。"
+        },
+        {
+          "surface": "今夜",
+          "match": "token",
+          "needs_review": false,
+          "reasons": [],
+          "reading_hira": "こんや",
+          "reading_raw": "コンヤ",
+          "pos": "名詞/普通名詞",
+          "gloss": "指当前的夜晚这个时间点。"
+        },
+        {
+          "surface": "始まる",
+          "match": "token",
+          "needs_review": false,
+          "reasons": [],
+          "reading_hira": "はじまる",
+          "reading_raw": "ハジマル",
+          "pos": "動詞/一般",
+          "gloss": "表示某件事开始发生。"
+        }
+      ],
+      "timing": {
+        "wall_s": 5.42,
+        "total_s": 5.42,
+        "prompt_eval_s": 0.07,
+        "prompt_tokens": 209,
+        "eval_s": 5.23,
+        "eval_tokens": 80,
+        "tok_per_s": 15.3,
+        "sudachi_us": 6632
+      },
+      "raw": "译文：今夜，魔界转生仪式即将开始。\n\n词语：\n儀式｜指特定的典礼或仪式活动。\n転生｜指灵魂或生命从一种形态转换为另一种形态。\n魔界｜魔法生物或邪恶力量所居住的领域。\n今夜｜指当前的夜晚这个时间点。\n始まる｜表示某件事开始发生。"
+    },
+    {
+      "line": "知らねーよ、勝手にすれば?",
+      "cap": 5,
+      "parse_ok": true,
+      "translation": "我不知道啊，随你便吧？",
+      "words": [
+        {
+          "surface": "知らねーよ",
+          "match": "span 0-2",
+          "needs_review": false,
+          "reasons": [],
+          "reading_hira": "しらねーよ",
+          "reading_raw": "シラネーヨ",
+          "pos": "動詞/一般",
+          "gloss": "表示不知道、不在意的口语表达。"
+        },
+        {
+          "surface": "勝手にすれば",
+          "match": "span 4-6",
+          "needs_review": false,
+          "reasons": [],
+          "reading_hira": "かってにすれば",
+          "reading_raw": "カッテニスレバ",
+          "pos": "副詞",
+          "gloss": "意为随自己便处理，别来干涉。"
+        }
+      ],
+      "timing": {
+        "wall_s": 3.26,
+        "total_s": 3.26,
+        "prompt_eval_s": 0.07,
+        "prompt_tokens": 206,
+        "eval_s": 3.06,
+        "eval_tokens": 47,
+        "tok_per_s": 15.4,
+        "sudachi_us": 7735
+      },
+      "raw": "译文：我不知道啊，随你便吧？\n词语：\n知らねーよ｜表示不知道、不在意的口语表达。\n勝手にすれば｜意为随自己便处理，别来干涉。"
+    },
+    {
+      "line": "ヴィランの正体は幼馴染だった",
+      "cap": 5,
+      "parse_ok": true,
+      "translation": "反派的真身竟是青梅竹马。",
+      "words": [
+        {
+          "surface": "正体",
+          "match": "token",
+          "needs_review": true,
+          "reasons": [
+            "polyphone (2 readings)"
+          ],
+          "reading_hira": "しょうたい",
+          "reading_raw": "ショウタイ",
+          "pos": "名詞/普通名詞",
+          "gloss": "指事物的真实身份。"
+        },
+        {
+          "surface": "幼馴染",
+          "match": "token",
+          "needs_review": false,
+          "reasons": [],
+          "reading_hira": "おさななじみ",
+          "reading_raw": "オサナナジミ",
+          "pos": "名詞/普通名詞",
+          "gloss": "从小一起长大的朋友。"
+        },
+        {
+          "surface": "ヴィラン",
+          "match": "token",
+          "needs_review": false,
+          "reasons": [],
+          "reading_hira": "ゔぃらん",
+          "reading_raw": "ヴィラン",
+          "pos": "名詞/普通名詞",
+          "gloss": "反派角色。"
+        }
+      ],
+      "timing": {
+        "wall_s": 3.29,
+        "total_s": 3.29,
+        "prompt_eval_s": 0.07,
+        "prompt_tokens": 208,
+        "eval_s": 3.11,
+        "eval_tokens": 48,
+        "tok_per_s": 15.4,
+        "sudachi_us": 5221
+      },
+      "raw": "译文：反派的真身竟是青梅竹马。\n\n词语：\n正体｜指事物的真实身份。\n幼馴染｜从小一起长大的朋友。\nヴィラン｜反派角色。"
+    }
+  ]
+}
