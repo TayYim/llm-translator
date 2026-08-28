@@ -24,7 +24,7 @@ Regenerate with `.venv/bin/python scripts/extract_hsr_corpus.py`.
 - **`reference-drafts/`** — reviewed Markdown batches. These are the
   human-review source of truth for the working set.
 - **`references.jsonl`** — the generated working-set references. Each record
-  has `{src, zh, expected_picks, forbidden_picks, context_dependent}`; never
+  has `{src, zh, expected_picks, forbidden_picks}`; never
   edit it by hand. Regenerate with `.venv/bin/python
   scripts/compile_references.py` and verify with the same command plus
   `--check`.

@@ -63,7 +63,6 @@ def reviewed_rows(path: Path) -> list[dict[str, object]]:
                 "zh": translation.strip(),
                 "expected_picks": picks,
                 "forbidden_picks": forbidden,
-                "context_dependent": False,
             }
         )
     if len(rows) != 25:
