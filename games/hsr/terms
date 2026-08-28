@@ -1,0 +1,22 @@
+[
+  {"ja": "三月なのか", "reading": "ミツキナノカ", "zh": "三月七", "selection": "suppress"},
+  {"ja": "三月", "reading": "ミツキ", "zh": "三月七", "selection": "suppress"},
+  {"ja": "星穹列車", "reading": "セイキュウレッシャ", "zh": "星穹列车", "selection": "suppress"},
+  {"ja": "列車", "reading": "レッシャ", "zh": "列车", "selection": "ordinary", "gloss": "列车"},
+  {"ja": "仙舟", "reading": "センシュウ", "zh": "仙舟", "selection": "suppress"},
+  {"ja": "丹恒", "reading": "タンコウ", "zh": "丹恒", "selection": "suppress"},
+  {"ja": "奇物", "reading": "キブツ", "zh": "奇物", "selection": "ordinary", "gloss": "奇异物品"},
+  {"ja": "ダリア", "reading": "ダリア", "zh": "大丽花", "selection": "suppress"},
+  {"ja": "リア", "reading": "リア", "zh": "大丽花", "selection": "suppress"},
+  {"ja": "オンパロス", "reading": "オンパロス", "zh": "翁法罗斯", "selection": "suppress"},
+  {"ja": "パム", "reading": "パム", "zh": "帕姆", "selection": "suppress"},
+  {"ja": "ヘルタ", "reading": "ヘルタ", "zh": "黑塔", "selection": "suppress"},
+  {"ja": "ルアン·メエイ", "reading": "ルアンメエイ", "zh": "阮·梅", "selection": "suppress"},
+  {"ja": "ルアン・メエイ", "reading": "ルアンメエイ", "zh": "阮·梅", "selection": "suppress"},
+  {"ja": "スターピースカンパニー", "reading": "スターピースカンパニー", "zh": "星际和平公司", "selection": "suppress"},
+  {"ja": "終焉", "reading": "シュウエン", "zh": "终末", "selection": "ordinary", "gloss": "终结"},
+  {"ja": "ナナシビト", "reading": "ナナシビト", "zh": "无名客", "selection": "suppress"},
+  {"ja": "ピノコニー", "reading": "ピノコニー", "zh": "匹诺康尼", "selection": "suppress"},
+  {"ja": "星核ハンター", "reading": "セイカクハンター", "zh": "星核猎手", "selection": "suppress"},
+  {"ja": "星核", "reading": "セイカク", "zh": "星核", "selection": "suppress"}
+]
