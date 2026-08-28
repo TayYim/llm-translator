@@ -21,8 +21,42 @@ Regenerate with `.venv/bin/python scripts/extract_hsr_corpus.py`.
   inputs), each `{ts, src, seen_at, absorbed_by}` pointing at the longer line
   that superseded it. Kept, not discarded — evidence for a LunaTranslator
   send-policy question, not a reference source.
+- **`reference-drafts/`** — reviewed Markdown batches. These are the
+  human-review source of truth for the working set.
+- **`references.jsonl`** — the generated working-set references. Each record
+  has `{src, zh, expected_picks, forbidden_picks, context_dependent}`; never
+  edit it by hand. Regenerate with `.venv/bin/python
+  scripts/compile_references.py` and verify with the same command plus
+  `--check`.
+- **`gate.jsonl`** — the frozen-assertion gate: behaviours that have gone
+  green and must never regress, one JSON object per line,
+  `{src, note, no_pick?, pick?, zh_contains?}` (`pick` entries `{w, r?, g?}`;
+  `zh_contains` is checked by the `full` speed only — `select` reports it as
+  deferred). Assertions are promoted in only *after* they pass, by a reviewed
+  editorial act, never before — the gate is never red-by-default. An empty
+  file is an empty gate.
+- **`runs/`** — archived benchmark runs, `<utc>-<speed>.jsonl` (typed
+  `run`/`line`/`gate` records) plus the rendered `<utc>-<speed>.md` report.
+  The runner diffs each run against the latest previous run of the same
+  speed.
 
 505 distinct `src` values → 132 dropped as prefixes → 373 lines archived.
+
+## Benchmark runner (ticket #26)
+
+```
+.venv/bin/python scripts/benchmark.py select   # in-process, no model — every code change
+.venv/bin/python scripts/benchmark.py full     # live via :11436/v1 — rarely; needs the proxy up
+```
+
+`select` imports the annotation proxy in-process and scores the working set
+through the deterministic pipeline only: pick-worthiness, readings, kaikki
+glosses. `full` replays the working set as streaming chat completions and
+scores everything, adding translation (hard checks empty/echo/parse plus
+Similarity statistics; no fixed pass bar) and model-fallback glosses. The
+report lists per-axis pass counts and every offending line; exit status is 1
+iff a gate assertion fails. Scoring rules are documented in the runner's
+docstring.
 
 ## Core vs. noisy
 
