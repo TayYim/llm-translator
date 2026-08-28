@@ -49,6 +49,15 @@ Standing decisions implemented here:
   - Streaming layout B with #19's timing amendment: translation streams
     from t=0; separator (12x―) + full ・word※（reading）gloss block lands
     as one final delta when the model stream completes.
+  - Cross-line repeat suppression (#36): a lemma already rendered within
+    the trailing ANNOTATION_REPEAT_WINDOW (default 5) lines is suppressed
+    outright, not merely demoted — it never reaches tier ranking, freeing
+    its slot for a word the reader has not seen. Session-only in-memory
+    state (no scene/session-boundary reset: LunaTranslator sends bare
+    lines with no such signal). Opt-in via `select_line(..., track_history=
+    True)` — the benchmark `select` tier and internal reuse leave it off,
+    scoring each line in isolation like the working set's references were
+    authored.
   - Interface contract (#8, map #7): mirror the client's `stream` mode,
     tolerate unknown body params, accept any/no API key, GET /v1/models.
     The 译文： prefix never appearing -> raw model output passes through
@@ -65,7 +74,8 @@ Run directly:  .venv/bin/python scripts/annotation-proxy
 Tuning (env):  ANNOTATION_PROXY_PORT (11436), ANNOTATION_UPSTREAM
                (http://127.0.0.1:11435), ANNOTATION_WORD_CAP (10),
                ANNOTATION_LEVEL_THRESHOLD (N4),
-               ANNOTATION_GLOSS_FALLBACK_SENSES (3).
+               ANNOTATION_GLOSS_FALLBACK_SENSES (3),
+               ANNOTATION_REPEAT_WINDOW (5).
 """
 
 from __future__ import annotations
@@ -78,6 +88,7 @@ import time
 import unicodedata
 import urllib.error
 import urllib.request
+from collections import deque
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -95,6 +106,7 @@ UPSTREAM = os.environ.get("ANNOTATION_UPSTREAM", "http://127.0.0.1:11435").rstri
 WORD_CAP = int(os.environ.get("ANNOTATION_WORD_CAP", "10"))
 THRESHOLD = os.environ.get("ANNOTATION_LEVEL_THRESHOLD", "N4")
 FALLBACK_SENSES = int(os.environ.get("ANNOTATION_GLOSS_FALLBACK_SENSES", "3"))
+REPEAT_WINDOW = int(os.environ.get("ANNOTATION_REPEAT_WINDOW", "5"))
 MODEL = "hy-mt2-7b-q8"
 GLOSS_MAX_CHARS = 8  # #29 usable-gloss shape (CONTEXT.md): right sense, <=8字 equivalents
 T2S = OpenCC("t2s")  # #29 script normalization for traditional/tautology detection
@@ -325,10 +337,18 @@ def shape_violation(gloss: str | None, lemma: str) -> str | None:
     return None
 
 
-def select(tokens) -> list[dict]:
+def select(tokens, cross_line_seen: set[str] | None = None) -> tuple[list[dict], int]:
     """Spec #16 verbatim + #17's dedupe-by-lemma amendment. Returns the picked
     candidates (capped via tier ranking, then re-sorted into line order for
-    display — live-play amendment), each with reading/gloss/star/flagged."""
+    display — live-play amendment), each with reading/gloss/star/flagged.
+
+    `cross_line_seen` (#36): lemmas already rendered within the trailing
+    ANNOTATION_REPEAT_WINDOW lines — suppressed outright (not merely
+    demoted) so a repeat frees its slot for a word the reader has not
+    seen, rather than occupying a cap slot the same way a fresh pick
+    would. None/empty (the benchmark `select` tier's per-line scoring,
+    which the working set's sparse references were authored against in
+    isolation) reproduces the pre-#36 behaviour exactly."""
     cands = []
     for i, m in enumerate(tokens):
         if not is_candidate(m, tokens[i - 1] if i else None):
@@ -355,6 +375,7 @@ def select(tokens) -> list[dict]:
             "tier": None,
             "flagged": False,
             "flag_reason": "",
+            "repeat_suppressed": False,
         }
         if c["qualifies"]:
             # keyed by dictionary_form only — #17 rejected the normalized_form
@@ -393,6 +414,15 @@ def select(tokens) -> list[dict]:
             else:
                 seen_lemmas.add(c["lemma"])
 
+    # #36: a lemma already rendered in the trailing window is suppressed
+    # outright (not demoted) — it never reaches tier ranking, so it cannot
+    # consume a cap slot a fresh word could have taken.
+    if cross_line_seen:
+        for c in cands:
+            if c["qualifies"] and c["lemma"] in cross_line_seen:
+                c["qualifies"] = False
+                c["repeat_suppressed"] = True
+
     qualifying = [c for c in cands if c["qualifies"]]
     ranked = sorted(qualifying,
                     key=lambda c: (c["tier"], -LEVELS.index(c["level"]) if c["level"] else 0))
@@ -419,15 +449,34 @@ def select(tokens) -> list[dict]:
         c["flag_reason"] = "+".join(reasons)
     # live-play amendment: display in line order (tiers decide ONLY the cap cut)
     picked.sort(key=lambda c: c["idx"])
-    return picked
+    n_repeat_suppressed = sum(1 for c in cands if c.get("repeat_suppressed"))
+    return picked, n_repeat_suppressed
 
 
-def select_line(line: str) -> tuple[list[dict], int]:
+# #36: proxy-side memory of what the last ANNOTATION_REPEAT_WINDOW lines
+# already bulleted. Session-only (never persisted, never reset on a scene
+# or chapter change — LunaTranslator sends bare lines with no such
+# signal, so none is available to reset on); guarded by _sudachi_lock,
+# which already serializes tokenize+select per request.
+_recent_lemmas: deque[set[str]] = deque(maxlen=REPEAT_WINDOW)
+
+
+def select_line(line: str, *, track_history: bool = False) -> tuple[list[dict], int, int]:
+    """`track_history` (#36) opts into cross-line repeat suppression against
+    the live proxy's rolling window; the benchmark `select` tier leaves it
+    False so per-line scoring against the working set's references (each
+    authored in isolation) is unaffected. Returns (picked, n_repeat_suppressed,
+    sudachi_us)."""
     t0 = time.perf_counter()
     with _sudachi_lock:
         tokens = list(_tokenizer.tokenize(line, _C))
-        picked = select(tokens)
-    return picked, round((time.perf_counter() - t0) * 1e6)
+        if track_history:
+            seen = {lemma for window in _recent_lemmas for lemma in window}
+            picked, n_suppressed = select(tokens, cross_line_seen=seen)
+            _recent_lemmas.append({c["lemma"] for c in picked})
+        else:
+            picked, n_suppressed = select(tokens)
+    return picked, n_suppressed, round((time.perf_counter() - t0) * 1e6)
 
 
 BAR = "―" * 12
@@ -739,7 +788,8 @@ class Handler(BaseHTTPRequestHandler):
         # Deterministic selection costs µs and must never 502 the translation —
         # a selection failure degrades the line to plain translation + log.
         try:
-            picked, record["sudachi_us"] = select_line(line)
+            picked, record["n_repeat_suppressed"], record["sudachi_us"] = select_line(
+                line, track_history=True)
         except Exception as e:
             picked = []
             record["select_error"] = f"{type(e).__name__}: {e}"

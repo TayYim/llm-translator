@@ -11,10 +11,14 @@ deterministic pipeline (Sudachi/JLPT/kaikki): pick-worthiness, readings,
 kaikki glosses. No model, sub-second scoring, byte-stable run records —
 the one to run on every code change.
 
-**full** replays the working set through the live proxy exactly as
-LunaTranslator does (streaming chat completions), slices the window out of
-proxy.log, and scores every axis including translation and model-fallback
-glosses. Run rarely; needs `scripts/annotation-server start` first.
+**full** replays the entire 274-line core corpus (not just the ~100
+referenced lines — #36: the live proxy carries a cross-line repeat window,
+so unreferenced lines must still be sent to reproduce true adjacency;
+skipping them would compress the window and misfire suppression) through
+the live proxy exactly as LunaTranslator does (streaming chat completions),
+slices the window out of proxy.log, and scores every axis including
+translation and model-fallback glosses, for the referenced/gated lines only.
+Run rarely; needs `scripts/annotation-server start` first.
 
 Scoring rules (deterministic; calibrated against the 2026-08-28 baseline):
 
@@ -62,6 +66,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CORPUS_DIR = ROOT / "benchmark/hsr"
+LINES = CORPUS_DIR / "lines.jsonl"
 REFERENCES = CORPUS_DIR / "references.jsonl"
 GATE = CORPUS_DIR / "gate.jsonl"
 RUNS = CORPUS_DIR / "runs"
@@ -73,6 +78,14 @@ SIM_SUSPECT = 0.40  # below this a translation is listed for eyeball, not "faile
 
 def load_refs() -> list[dict]:
     return [json.loads(l) for l in REFERENCES.read_text().splitlines() if l.strip()]
+
+
+def load_core_corpus() -> list[str]:
+    """Full core corpus, true chronological order (#36: the live proxy's
+    cross-line repeat window needs genuine adjacency, not just the sparser
+    working set)."""
+    rows = [json.loads(l) for l in LINES.read_text().splitlines() if l.strip()]
+    return [r["src"] for r in rows if r["tier"] == "core"]
 
 
 def load_gate() -> list[dict]:
@@ -186,7 +199,7 @@ def run_select(refs: list[dict], gate: list[dict]) -> tuple[list[dict], list[dic
     t0 = time.perf_counter()
 
     def picks_of(src: str) -> list[dict]:
-        picked, _us = mod.select_line(src)
+        picked, _n_suppressed, _us = mod.select_line(src)
         return [norm_pick(c["display"], c["display_reading"], c["gloss"], c["surface"])
                 for c in picked]
 
@@ -236,7 +249,15 @@ def run_full(refs: list[dict], gate: list[dict]) -> tuple[list[dict], list[dict]
     except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as e:
         raise SystemExit(f"proxy not answering at {ENDPOINT} ({e}) — "
                          f"start it: scripts/annotation-server start")
-    srcs = list(dict.fromkeys([r["src"] for r in refs] + [a["src"] for a in gate]))
+    # #36: replay the FULL core corpus in true order, not just the referenced
+    # lines — the live proxy now carries a cross-line repeat window, and
+    # skipping unreferenced lines would compress adjacency and misfire it.
+    srcs = load_core_corpus()
+    wanted = {r["src"] for r in refs} | {a["src"] for a in gate}
+    missing_wanted = wanted - set(srcs)
+    if missing_wanted:
+        raise SystemExit(f"{len(missing_wanted)} reference/gate sources are not in "
+                         f"the core corpus: {next(iter(missing_wanted))[:40]!r}")
     start = datetime.now(timezone.utc).isoformat(timespec="seconds")
     t0 = time.perf_counter()
     errors = 0

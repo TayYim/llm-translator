@@ -12,6 +12,14 @@ None of these translations needs surrounding-scene context to establish its
 meaning.  The canonical game-term renderings are **大丽花** (both `ダリア` and
 the OCR-truncated `リア`) and **翁法罗斯** (`オンパロス`).
 
+Row 18 carries no `expected_picks` opinion (#36): the unreferenced core
+line `「記憶」のことなら、列車にダリアの右に出る人はいないし...` three
+lines earlier already bullets `記憶`, so the live proxy's cross-line
+repeat window (`ANNOTATION_REPEAT_WINDOW`, 5 lines) correctly suppresses
+it here — but the `select` benchmark tier scores this line in isolation
+(no history) and correctly renders it, so neither `assert: no` nor a
+plain bullet holds unconditionally.
+
 | # | Source | zh-CN reference | Reviewed bullet block |
 | --- | --- | --- | --- |
 | 1 | ...えへへ、嬉しいに決まってるじゃん!やっぱりリアってウチのこと、本当によくわかってるよね。 | ……嘿嘿，当然开心啦！果然，大丽花真的很懂我呢。 | ・嬉しい（うれしい）开心<br>assert: no `リア` bullet |
@@ -31,7 +39,7 @@ the OCR-truncated `リア`) and **翁法罗斯** (`オンパロス`).
 | 15 | 最初に仙舟に行った時、絶滅大君と戦ったでしよ?その時にとどめを刺したのもリアだよ。まさかこんなに大事なことまで、忘れちゃってるとかじゃないよね? | 你第一次去仙舟时，不是和绝灭大君战斗过吗？当时给予最后一击的也是大丽花啊。你该不会连这么重要的事都忘了吧？ | ・とどめ（とどめ）最后一击<br>assert: no `仙`/`舟` fragments or `リア` bullet |
 | 16 | ふふ、わざわざ私たちが教えるまでもないでしょう。この子は列車に乗ってから誰よりもダリアと一緒に過ごしてきたんだから。 | 呵呵，不必我们特意解释吧。这个孩子自从登上列车以来，和大丽花相处的时间比任何人都长。 | ・列車（れっしゃ）列车<br>assert: no `ダリア` bullet |
 | 17 | それなら善は急げだ。ダリアさんの復帰パーティーはその後にしよう。ダリアさん、後は頼んだ。 | 那就抓紧时间吧。大丽花的回归派对之后再办。大丽花，后面的事就拜托你了。 | ・復帰（ふっき）回归<br>assert: no `ダリア` bullet |
-| 18 | そうだな。「記憶」に問題があるなら、早めに手を打った方がいい。 | 没错。如果“记忆”出了问题，还是尽早采取措施为好。 | ・記憶（きおく）记忆 |
+| 18 | そうだな。「記憶」に問題があるなら、早めに手を打った方がいい。 | 没错。如果“记忆”出了问题，还是尽早采取措施为好。 | — |
 | 19 | みんな、どうして ...... | 大家，为什么…… | — |
 | 20 | (いや、違う ...... ) | （不，不对……） | — |
 | 21 | 聞いて。 | 听我说。 | — |
