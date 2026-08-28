@@ -54,8 +54,12 @@ ROMAJI_RE = re.compile(r"[\(（][a-zA-ZāīūēōĀĪŪĒŌ\s]{2,}[\)）]")
 # dictionary metadata leaking as parentheticals (#29): 月 （一年級漢字）, 枠 （常用漢字）
 METADATA_RE = re.compile(r"[（(][^()）]{0,10}[漢汉]字[^()）]{0,10}[)）]")
 # zh-dictionary-style packed entries: "他五 1. 想，认为。 <例>…。 2. 觉得…"
-_POS_UNIT = r"(?:(?:自他|自|他)\s*[五カガサタナバマラワザダ上下一二三四]|名|副|形|形動|感|連体|接頭|接尾|助|代)"
-POS_ABBR_RE = re.compile(rf"^(?:{_POS_UNIT}(?:[·・](?:{_POS_UNIT}))?\s+)+")
+# #28 closed three gaps: 一段 classes are TWO chars (自下一, not 自下), 形动 is
+# written simplified as often as 形動, and the separator arrives mojibake'd as
+# "?" (名?自サ) as well as ·/・.
+_CONJ = r"(?:[五カガサタナバマラワザダ]|[上下][一二三四])"
+_POS_UNIT = rf"(?:(?:自他|自|他)\s*{_CONJ}|名|副|形|形動|形动|感|連体|接頭|接尾|助|代)"
+POS_ABBR_RE = re.compile(rf"^(?:{_POS_UNIT}(?:[·・?](?:{_POS_UNIT}))?\s+)+")
 NUMBERED_RE = re.compile(r"^1\s*[.、]\s*(.+?)(?:\s+2\s*[.、].*)?$")
 
 

@@ -208,6 +208,13 @@ def is_katakana_word(text: str) -> bool:
     return bool(text) and all("ァ" <= ch <= "ヶ" or ch == "ー" for ch in text)
 
 
+def is_hiragana_word(text: str) -> bool:
+    """All-hiragana lemma (ー allowed). #28: a hiragana lemma is a reading with
+    no kanji to disambiguate it, so kaikki's headword collision rate is near
+    total (ほぼ -> 保姆, ふと -> 肥胖, かす -> （酒）糟) — always model-glossed."""
+    return bool(text) and all("ぁ" <= ch <= "ゖ" or ch == "ー" for ch in text)
+
+
 def is_latin_fragment(text: str) -> bool:
     """Pure Latin-script OCR/UI fragments are not Japanese learner vocabulary.
 
@@ -223,10 +230,11 @@ def is_latin_fragment(text: str) -> bool:
             and all(is_latin(ch) or ch.isdigit() or ch in "._-" for ch in text))
 
 
-def is_candidate(m) -> bool:
+def is_candidate(m, prev=None) -> bool:
     """Spec #16 §1: candidate POS classes (verbatim from the #17 prototype),
     amended 2026-08-02 live-play: 固有名詞 removed — name bullets flooded the
-    cap in name-dense games and Sudachi's name readings are unreliable."""
+    cap in name-dense games and Sudachi's name readings are unreliable;
+    amended #28: 動詞,非自立可能 after て/で is auxiliary usage, not vocabulary."""
     surface = m.surface()
     lemma = m.dictionary_form()
     if is_latin_fragment(surface) or is_latin_fragment(lemma):
@@ -247,6 +255,13 @@ def is_candidate(m) -> bool:
                     and m.surface() not in FORMAL_NOUN_DENYLIST)
         return False  # 数詞, 代名詞, サ変接続詞, 接尾辞-ish ...
     if p0 in ("動詞", "形容詞", "副詞", "連体詞", "接続詞"):
+        # #28: ～てくれる/～ておく/～ておる are grammar, not vocabulary — and
+        # kaikki glosses their kana lemma as the wrong homograph every time
+        # (くれる -> 暮れる 天黑). 非自立可能 alone is not enough: Sudachi tags
+        # genuine main verbs with it too, so the て/で precondition carries it.
+        if p0 == "動詞" and p1 == "非自立可能" and prev is not None:
+            if prev.part_of_speech()[0] == "助詞" and prev.surface() in ("て", "で"):
+                return False
         return True
     if p0 == "形状詞":
         return p1 == "一般"  # 助動詞語幹 = よう/そう/みたい excluded
@@ -288,6 +303,12 @@ def lemma_reading(lemma: str, fallback: str) -> str:
 METADATA_LEAK_RE = re.compile(r"[（(][^()）]{0,10}[漢汉]字[^()）]{0,10}[)）]")
 
 
+# the shape_violation reasons — a word flagged for any of these has a known-bad
+# first sense that must never render (#29). Sense-suspect reasons (senses>=N,
+# kana-lemma) let the first sense stand when the model fails.
+SHAPE_REASONS = {"no-gloss", "metadata", "len>8", "traditional", "tautology"}
+
+
 def shape_violation(gloss: str | None, lemma: str) -> str | None:
     """Why this final kaikki-side gloss is not usable (#29), else None.
     Authored game-term plain glosses are exempt (caller checks gloss_note)."""
@@ -310,7 +331,7 @@ def select(tokens) -> list[dict]:
     display — live-play amendment), each with reading/gloss/star/flagged."""
     cands = []
     for i, m in enumerate(tokens):
-        if not is_candidate(m):
+        if not is_candidate(m, tokens[i - 1] if i else None):
             continue
         level = level_of(m)
         lemma = m.dictionary_form() or m.surface()
@@ -388,6 +409,12 @@ def select(tokens) -> list[dict]:
             violation = shape_violation(c["gloss"], c["lemma"])
             if violation:
                 reasons.append(violation)
+            # #28: hiragana-only lemmas have no kanji to disambiguate the
+            # kaikki headword, so the first sense is suspect regardless of
+            # shape. Suspect, not known-bad: on model failure these keep the
+            # first-sense gloss like #19's sense-flagged words.
+            elif is_hiragana_word(c["lemma"]):
+                reasons.append("kana-lemma")
         c["flagged"] = bool(reasons)
         c["flag_reason"] = "+".join(reasons)
     # live-play amendment: display in line order (tiers decide ONLY the cap cut)
@@ -576,7 +603,7 @@ def enrich(prompt: str, flagged: list[dict], emit, record: dict) -> None:
             c["star"] = c["polyphone"]  # filled: the implicit ※ drops (#29)
             continue
         fails += 1
-        if c["flag_reason"] == f"senses>={FALLBACK_SENSES}":
+        if not (set(c["flag_reason"].split("+")) & SHAPE_REASONS):
             c["gloss_src"] = "first-sense"
             continue
         converted = T2S.convert(c["gloss"]) if c["gloss"] else None
