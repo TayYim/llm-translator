@@ -63,10 +63,30 @@ scripts/annotation-server status   # pid, uptime, upstream health
 ```
 
 - LunaTranslator endpoint: `http://<mac-lan-ip>:11436/v1`, any non-empty API key, model `hy-mt2-7b-q8` — same backend (大模型通用接口) as the plain line; repoint the URL to switch lines.
-- Pid: `~/.local/state/llm-translator/proxy.pid`; log: `proxy.log` — one JSON line per request with per-line latency (`wall_s`, `ttfb_s`, `tok_per_s`), pick/flag detail, and gloss-block status — the latency watch-line's evidence feed.
+- Pid: `~/.local/state/llm-translator/proxy.pid`; log: `proxy.log` — one JSON line per request with per-line latency (`wall_s`, `ttfb_s`, `tok_per_s`), pick/flag detail, and gloss-block status, plus the rendered output (`zh`, `tail`, per-pick `r`/`g`) so a quality complaint can be evidenced after the fact (#21) — the latency watch-line's evidence feed.
 - Tuning (env): `ANNOTATION_PROXY_PORT`, `ANNOTATION_UPSTREAM`, `ANNOTATION_WORD_CAP` (10), `ANNOTATION_LEVEL_THRESHOLD` (N4), `ANNOTATION_GLOSS_FALLBACK_SENSES` (3).
 - Datasets (one-time agent setup): stephenmk JLPT `term_meta_bank_{1..5}.json` + kaikki compact index, both in `~/.local/share/llm-translator/`; (re)build the index with `.venv/bin/python scripts/kaikki_index.py build` (needs the kaikki-zh-ja extracts there, ~3s).
 
 ## Resident tier
 
 The quantization tier (e.g. Q8_0 vs Q4_K_M) chosen for day-to-day running, decided from measured on-machine latency, memory, and translation feel.
+
+## Benchmark corpus
+
+The sampled set of real game lines the translator is judged against, taken from live play rather than written by hand. The first and currently only one is the HSR corpus (`benchmark/hsr/`), sampled from the 2026-08-27 evening session ([ticket #20](https://github.com/TayYim/llm-translator/issues/20)). Lines that are strict prefixes of a longer line are dropped as LunaTranslator mid-typewriter sends, not as distinct inputs. Terms:
+
+- **Core corpus** — the clean lines; measures translation and annotation quality.
+- **Noisy corpus** — the OCR-damaged lines (half-kana misreads ニヤー/にやんこ, Latin fragments V/c/Lv/anvi); measures robustness only. Never carries a reference translation — a garbled half-line has no correct output — only defensive assertions.
+- **Working set** — the ~100 core lines carrying reviewed references. The rest of the corpus is archived unlabeled; a line without a reference is not a failure, it is simply unmeasured.
+- **Reference** — the agreed-correct output for one line: a zh translation plus *sparse* `expected_picks` (authored only where someone holds an opinion, never a complete invented pick list). Authored by the agent and reviewed by the user in batches of ~25 as rendered markdown tables, compiled to JSONL; the JSONL is generated, never hand-edited. See [ADR-0001](docs/adr/0001-authored-references.md).
+- **Context-dependent line** — a line whose reference could only be written by reading neighbouring lines, and which the line-at-a-time proxy therefore cannot reach. Flagged, not excluded: the flag is evidence for a rolling context window, and suppressing it would bake the proxy's blindness into the definition of "correct".
+- **Scoring axes** — in order: *pick-worthiness* (should this word be a bullet at all — function words, name fragments and OCR junk are failures), *reading*, *gloss*, *translation*. Ordered because a perfect gloss on a word that should not be there is still a wasted line on screen.
+- **Usable gloss** — right sense, ≤8 characters, comma-separated equivalents. A dictionary definition (列車 → 用火車頭拖動車廂…) and a traditional-character tautology (観察 → 觀察) are failures even when accurate; the reader has two seconds.
+- **Report** — per-axis counts with the offending lines, diffed against the previous run. The thing that gets read.
+- **Frozen assertion** — a specific behaviour that has gone green and must never regress (`三月なのか` never yields a 月 bullet). The gate covers only these; assertions are promoted into it after they pass, never before, so the gate is never red-by-default.
+
+## Game glossary
+
+The per-game term table (`games/hsr/terms`, sourced from the official zh localization and user-verified) that teaches the pipeline this game's proper nouns and coined terms. Feeds two places: a Sudachi user-dictionary, so names stop being shredded into common-noun fragments (三月 → 月, 仙舟 → 仙+舟), and a term table in the translation prompt. Named per-game from the outset; there is exactly one game and no switching mechanism — a second game is a new directory, not a refactor.
+
+A game term that is also an ordinary word keeps its **plain** gloss in the bullet (列車 → 列车) and its game rendering in the translation (星穹列车) — the bullets teach Japanese, not the game's Chinese wiki. Pure names with no linguistic content (三月なのか, ルアン·メエイ) are suppressed from bullets entirely.

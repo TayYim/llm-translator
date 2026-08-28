@@ -599,12 +599,18 @@ class Handler(BaseHTTPRequestHandler):
         else:
             self._handle_json(prompt, picked, flagged, record)
 
-    def _finalize_record(self, record: dict, picked: list[dict]) -> None:
+    def _finalize_record(self, record: dict, picked: list[dict], zh: str = "") -> None:
+        """Record the decisions AND what the user actually saw (#20): without the
+        rendered output the log cannot evidence a translation or gloss complaint
+        after the fact, which is how the 2026-08-27 session's output was lost."""
         record["picks"] = [{"w": c["display"], "lv": c["level"], "star": c["star"],
                             "flagged": c["flagged"], "gloss_src": c["gloss_src"],
                             "note": c["gloss_note"],
+                            "r": c["display_reading"], "g": c["gloss"] or "",
                             **({"surf": c["surface"]} if c["surface"] != c["display"] else {})}
                            for c in picked]
+        record["zh"] = zh
+        record["tail"] = render_tail(picked) if record.get("parse_ok") else ""
 
     def _handle_json(self, prompt: str, picked: list[dict], flagged: list[dict], record: dict) -> None:
         pieces: list[str] = []
@@ -622,10 +628,9 @@ class Handler(BaseHTTPRequestHandler):
             log(record)
             self._send_error(500, f"{type(e).__name__}: {e}")
             return
-        content = "".join(pieces)
-        if record.get("parse_ok"):
-            content += render_tail(picked)
-        self._finalize_record(record, picked)
+        translation = "".join(pieces)
+        self._finalize_record(record, picked, translation)
+        content = translation + record["tail"]
         log(record)
         self._send_json(200, {
             "id": f"chatcmpl-{int(time.time() * 1000)}",
@@ -643,9 +648,12 @@ class Handler(BaseHTTPRequestHandler):
     def _handle_stream(self, prompt: str, picked: list[dict], flagged: list[dict], record: dict) -> None:
         cid = f"chatcmpl-{int(time.time() * 1000)}"
         created = int(time.time())
-        state = {"started": False, "first": True}
+        state = {"started": False, "first": True, "tail": False}
+        zh_parts: list[str] = []
 
         def emit(text: str) -> None:
+            if not state["tail"]:
+                zh_parts.append(text)
             if not state["started"]:
                 self._begin_sse()
                 state["started"] = True
@@ -660,6 +668,7 @@ class Handler(BaseHTTPRequestHandler):
             if record.get("parse_ok"):
                 tail = render_tail(picked)
                 if tail:
+                    state["tail"] = True
                     emit(tail)
             if not state["started"]:
                 emit("")  # model returned no content at all — still answer
@@ -684,7 +693,7 @@ class Handler(BaseHTTPRequestHandler):
                 self._send_error(500, f"{type(e).__name__}: {e}")
                 return
             self._end_sse()
-        self._finalize_record(record, picked)
+        self._finalize_record(record, picked, "".join(zh_parts))
         log(record)
 
 
