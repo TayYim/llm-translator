@@ -32,7 +32,7 @@ from pathlib import Path
 
 DATA = Path(os.environ.get("LLM_TRANSLATOR_DATA", Path.home() / ".local/share/llm-translator"))
 INDEX_PATH = DATA / "kaikki-compact-index.json"
-SCHEMA = 1
+SCHEMA = 2
 
 SOURCES = ("kaikki-zh-ja-simplified.jsonl", "kaikki-zh-ja-traditional.jsonl")
 
@@ -51,6 +51,8 @@ HEADWORD_RUBY_RE = re.compile(r"^[一-鿿぀-ヿー・\d]+【[^】]*】\s*")  # 
 POS_PREFIX_RE = re.compile(r"^[（(][^)）]{1,8}[)）]\s*[：:]\s*")  # (形容詞)： prefix
 ECHO_PREFIX_RE = re.compile(r"^[\wー・]+[：:]\s*")  # headword echo: 大体： / 下さい：
 ROMAJI_RE = re.compile(r"[\(（][a-zA-ZāīūēōĀĪŪĒŌ\s]{2,}[\)）]")
+# dictionary metadata leaking as parentheticals (#29): 月 （一年級漢字）, 枠 （常用漢字）
+METADATA_RE = re.compile(r"[（(][^()）]{0,10}[漢汉]字[^()）]{0,10}[)）]")
 # zh-dictionary-style packed entries: "他五 1. 想，认为。 <例>…。 2. 觉得…"
 _POS_UNIT = r"(?:(?:自他|自|他)\s*[五カガサタナバマラワザダ上下一二三四]|名|副|形|形動|感|連体|接頭|接尾|助|代)"
 POS_ABBR_RE = re.compile(rf"^(?:{_POS_UNIT}(?:[·・](?:{_POS_UNIT}))?\s+)+")
@@ -72,6 +74,7 @@ def clean_gloss(text: str, headword: str | None = None) -> str | None:
         text = HEADWORD_RUBY_RE.sub("", text)
     text = POS_PREFIX_RE.sub("", text)
     text = ROMAJI_RE.sub("", text)
+    text = METADATA_RE.sub("", text)
     if headword:
         text = re.sub(rf"^{re.escape(headword)}\s*[：:]\s*", "", text)
     text = ECHO_PREFIX_RE.sub("", text) if "：" in text[:12] or ":" in text[:12] else text
