@@ -1,0 +1,7 @@
+{"src": "...えへへ、嬉しいに決まってるじゃん!やっぱりリアってウチのこと、本当によくわかってるよね。", "note": "name-fragment candidate denylist (wayfinder #28): リア no longer picked as a bullet", "no_pick": ["リア"]}
+{"src": "あっやっと来た!リアがアンタに会いたがってたんだから!", "note": "name-fragment candidate denylist (wayfinder #28): リア no longer picked as a bullet", "no_pick": ["リア"]}
+{"src": "アンタどうしちゃったの?リアのことを忘れちゃうなんて、まさかオンパロスの後遺症?", "note": "name-fragment candidate denylist (wayfinder #28): リア no longer picked as a bullet", "no_pick": ["リア", "オンパロス"]}
+{"src": "宇宙ステーションで星核の暴走を止めてくれた大恩人だよ !?", "note": "kanji-name-fragment denylist (wayfinder #28): 星/核 no longer picked as bullets", "no_pick": ["星", "核"]}
+{"src": "最初に仙舟に行った時、絶滅大君と戦ったでしよ?その時にとどめを刺したのもリアだよ。まさかこんなに大事なことまで、忘れちゃってるとかじゃないよね?", "note": "kanji-name-fragment and name-fragment denylist (wayfinder #28): 仙/舟/リア no longer picked as bullets", "no_pick": ["仙", "舟", "リア"]}
+{"src": "それについては、三月がインテリアの広告を聞いたところから説明する必要がある。", "note": "kanji-name-fragment denylist (wayfinder #28): 月 no longer picked as a bullet", "no_pick": ["月"]}
+{"src": "「これは『奇物』だよ。だから本来はコレクションルームに置くべきなんだけど、困った特性があるの」", "note": "HSR game glossary wiring (wayfinder #35): 奇物 now a candidate with the authored plain gloss", "pick": [{"w": "奇物", "r": "きぶつ", "g": "奇异物品"}]}
